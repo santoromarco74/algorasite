@@ -45,7 +45,7 @@ Il sito si articola su **6 pagine di contenuto**, servite da PHP, più **1 scrip
 | `config-db.esempio.php` | Modello dei parametri di connessione. Il file vero, `config-db.php`, non sta in repository: va creato copiando questo (§5.5). |
 | `config-admin.php` | Impronta della password dell'area riservata, isolata come i parametri del database. |
 | `crea_db.sql` | Script DDL di creazione di database e tabella. |
-| `style.css` | Foglio di stile unico dell'intero sito (526 righe). |
+| `style.css` | Foglio di stile unico dell'intero sito (528 righe). |
 | `main.js` | Percorso sulla mappa della home (99 righe). |
 | `fonts/` | I due caratteri tipografici in formato WOFF2 (2 file, 46 KB) con le rispettive licenze OFL. |
 | `img/` | Schermate del prodotto, mappa della home e fotogramma poster del filmato, con le istruzioni in `LEGGIMI.md`. |
@@ -514,7 +514,7 @@ The site is built on **6 content pages**, served by PHP, plus **1 server-side sc
 | `config-db.esempio.php` | Template for the connection parameters. The real file, `config-db.php`, is not in the repository: it is created by copying this one (§5.5). |
 | `config-admin.php` | Hash of the reserved area password, isolated like the database parameters. |
 | `crea_db.sql` | DDL script creating the database and the table. |
-| `style.css` | Single stylesheet for the whole site (526 lines). |
+| `style.css` | Single stylesheet for the whole site (528 lines). |
 | `main.js` | Route on the home page map (99 lines). |
 | `fonts/` | The two typefaces in WOFF2 format (2 files, 46 KB) with their OFL licences. |
 | `img/` | Product screenshots, the home page map and the video poster frame, with instructions in `LEGGIMI.md`. |

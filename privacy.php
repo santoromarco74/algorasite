@@ -83,9 +83,9 @@ $active = 'privacy';
          contenuto: sotto i 390px sfonderebbe la pagina. Il contenitore la
          rende scorrevole, ed e' raggiungibile da tastiera (tabindex="0")
          perche' altrimenti chi non usa il mouse non potrebbe scorrerla. -->
-    <div class="scorre" role="region" tabindex="0" aria-labelledby="tab-dati-cap">
-    <table>
-      <caption id="tab-dati-cap">Dati raccolti dal modulo di contatto</caption>
+    <section class="scorre" tabindex="0" aria-labelledby="tab-dati-cap">
+    <h3 id="tab-dati-cap">Dati raccolti dal modulo di contatto</h3>
+    <table aria-labelledby="tab-dati-cap">
       <thead>
         <tr><th scope="col">Dato</th><th scope="col">Obbligatorio</th><th scope="col">Perché lo chiediamo</th></tr>
       </thead>
@@ -97,7 +97,7 @@ $active = 'privacy';
         <tr><td>Categoria di appartenenza</td><td>No</td><td>Per capire il contesto della richiesta</td></tr>
       </tbody>
     </table>
-    </div>
+    </section>
     <p>Al momento dell'invio registriamo anche la data e l'ora della richiesta e il fatto che tu abbia prestato il consenso a questa informativa.</p>
     <p>Non raccogliamo categorie particolari di dati (articolo 9 del Regolamento) e non ti chiediamo di fornirne: ti preghiamo di non inserirne nel campo del messaggio.</p>
 

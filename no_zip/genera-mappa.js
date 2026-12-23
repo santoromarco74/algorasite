@@ -9,7 +9,10 @@
 //   data-t      quota a cui il percorso entra nella particella
 
 let seme = 20;
-const caso = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+const caso = () => {
+  seme = (seme * 16807) % 2147483647;
+  return seme / 2147483647;
+};
 const tra = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const centro = (q) => [0, 1].map((i) => q.reduce((s, p) => s + p[i], 0) / 4);
@@ -40,7 +43,9 @@ function dividi(q, livello) {
     const m = tra(q[0], q[3], t1), n = tra(q[1], q[2], t2);
     a = [q[0], q[1], n, m]; b = [m, n, q[2], q[3]];
   }
-  const strada = livello >= 8 ? 13 : livello >= 6 ? 8 : 0;
+  let strada = 0;
+  if (livello >= 8) strada = 13;
+  else if (livello >= 6) strada = 8;
   if (strada) { a = stringi(a, strada); b = stringi(b, strada); }
   dividi(a, livello - 1);
   dividi(b, livello - 1);
@@ -55,14 +60,14 @@ const dentro = (p, q) => {
   }
   return r;
 };
-const vicina = (p) => particelle.reduce((b, q) => dist(centro(q), p) < dist(centro(b), p) ? q : b);
+const vicina = (p) => particelle.reduce((b, q) => dist(centro(q), p) < dist(centro(b), p) ? q : b, particelle[0]);
 
 const tappe = [[900, 330], [1370, 470], [1330, 900], [1040, 1030]]
   .map((p) => centro(vicina(p)).map(Math.round));
 const linea = [[620, 560], ...tappe, [640, 1240]];
 
 const lunghezze = linea.slice(1).map((p, i) => dist(p, linea[i]));
-const totale = lunghezze.reduce((a, b) => a + b);
+const totale = lunghezze.reduce((a, b) => a + b, 0);
 const quota = new Map(), quoteTappe = [];
 let fatto = 0;
 linea.slice(1).forEach((p, i) => {

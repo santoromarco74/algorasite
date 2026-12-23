@@ -384,11 +384,11 @@ function campiContatto(array $d, array $tipi): void
   <div class="w">
 
   <?php if ($avviso !== null): ?>
-    <?php /* role="status" fa annunciare il messaggio dai lettori di schermo
+    <?php /* <output> (ruolo "status") fa annunciare il messaggio dai lettori di schermo
              appena la pagina si carica, senza rubare il focus. */ ?>
-    <p class="avviso<?= $avviso['tipo'] === 'errore' ? ' errore' : '' ?>" role="status">
+    <output class="avviso<?= $avviso['tipo'] === 'errore' ? ' errore' : '' ?>">
       <?= h($avviso['testo']) ?>
-    </p>
+    </output>
   <?php endif; ?>
 
 <?php if (!$autenticato): ?>
@@ -496,7 +496,7 @@ function campiContatto(array $d, array $tipi): void
     <?php /* La tabella non si comprime sotto una certa larghezza: su schermo
              stretto scorre orizzontalmente dentro il proprio contenitore,
              che e' focalizzabile da tastiera per poterlo scorrere senza mouse. */ ?>
-    <div class="scorre ar-tabella" tabindex="0" role="region" aria-label="Elenco delle richieste">
+    <section class="scorre ar-tabella" tabindex="0" aria-label="Elenco delle richieste">
       <table>
         <caption>Richieste di contatto, dalla più recente</caption>
         <thead>
@@ -547,7 +547,7 @@ function campiContatto(array $d, array $tipi): void
         <?php endforeach; ?>
         </tbody>
       </table>
-    </div>
+    </section>
     <?php /* Il suggerimento riguarda solo lo schermo stretto, dove la tabella
              scorre: il foglio di stile lo nasconde da 1160px in su. */ ?>
     <p class="ar-scorri nota">Scorri la tabella lateralmente per vedere tutte le colonne.</p>

@@ -480,6 +480,7 @@ figcaption ol li { margin-bottom: 8px; }
 .scorre { overflow-x: auto; margin-bottom: 16px; }
 .scorre table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px; }
 .scorre caption { padding: 8px 0; text-align: left; font-weight: 700; }
+.scorre h3 { padding: 8px 0; font-size: 17px; }
 .scorre th, .scorre td { padding: 12px 16px 12px 0; border-top: 1px solid var(--bordo); text-align: left; vertical-align: top; }
 /* Segnaposto da sostituire prima della pubblicazione: devono farsi notare. */
 .da-compilare { padding: 2px 6px; border-radius: 4px; background: var(--sabbia); font-weight: 700; }
@@ -492,6 +493,7 @@ figcaption ol li { margin-bottom: 8px; }
 .servizio .riquadro > form, .servizio .riquadro > blockquote { justify-self: stretch; }
 
 .avviso {
+  display: block;
   margin-bottom: 28px; padding: 14px 18px; border-radius: 10px;
   border: 1px solid var(--ok); background: #e6efe9; color: var(--ink);
 }
