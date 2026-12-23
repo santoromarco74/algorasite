@@ -18,7 +18,8 @@
 <link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4EFE4">
+<meta name="theme-color" content="#17130f">
+<link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,345 +30,304 @@
 
 <main id="contenuto">
 
-<!-- HERO PRODOTTO -->
-<header class="prod-hero">
-  <p class="label mb-20">Un prodotto Algora Studio</p>
-  <div class="prod-hero-inner">
-    <div class="ph-left fade-up">
-      <?php /* alt vuoto: il marchio ripete il nome del prodotto e la sua
-               descrizione, entrambi presenti come testo qui sotto. Con un alt
-               descrittivo un lettore di schermo annuncerebbe "Foliarium" due
-               volte di seguito. */ ?>
-      <img class="ph-marchio" src="img/marchi/foliarium-logo.png" alt=""
-           width="800" height="308" fetchpriority="high" decoding="async">
-      <div class="ph-badge"><span>Versione 1.0 — Attivo</span></div>
-      <h1>Foliarium</h1>
-      <p class="ph-tagline">dove il tempo incontra i dati</p>
-      <p class="desc">Sistema completo per la digitalizzazione, gestione e consultazione degli archivi catastali storici italiani. Sviluppato da Algora Studio su commissione dell'Archivio di Stato di Savona, dove è in uso dalla versione 1.0.</p>
-      <div class="btn-row">
-        <a href="contatti.php" class="btn btn-dark">Richiedi demo gratuita</a>
-        <a href="caso-studio.php" class="btn btn-outline">Caso Studio Savona</a>
+<?php /* Fuori dalle cartelle: il titolo della pagina deve restare
+         disponibile ai lettori di schermo qualunque cartella sia aperta. */ ?>
+<h1 class="solo-lettori">Foliarium</h1>
+
+<div class="pila">
+
+<section class="sk ap">
+  <h2 id="prodotto"><button type="button" aria-expanded="true" aria-controls="c-prodotto">Foliarium</button></h2>
+  <div class="co" id="c-prodotto">
+    <div class="due">
+      <div class="testo">
+        <h3 class="titolone">Foliarium, dove il tempo incontra i dati</h3>
+        <p class="grande">Digitalizza, gestisce e rende consultabili gli archivi catastali storici italiani. Sviluppato su commissione dell'Archivio di Stato di Savona, dove è in uso dalla versione 1.0.</p>
+        <div class="azioni">
+          <a href="#demo" class="btn">Richiedi una demo gratuita</a>
+          <a href="#prezzi" class="btn btn-outline">Vedi i prezzi</a>
+        </div>
       </div>
-    </div>
-    <div class="ph-right fade-up fade-up-2">
-      <div class="pricing-card">
-        <p class="pc-label">Prezzo di lancio</p>
-        <div class="pc-price">€ 1.200</div>
-        <p class="pc-price-note">+ IVA 22% · Licenza singola postazione</p>
-        <ul class="pc-includes">
-          <li>Installazione remota o on-site (vedi note)</li>
-          <li>Database demo precaricato</li>
-          <li>Manuale utente completo</li>
-          <li>Aggiornamenti sicurezza 12 mesi</li>
-          <li>Supporto avvio (prime 4 settimane)</li>
-        </ul>
-        <a href="contatti.php" class="btn btn-gold btn-block">Richiedi preventivo</a>
+      <div class="vista">
+        <img src="img/foliarium-ricerca-partite.png"
+             alt="Elenco delle partite catastali, filtrabile per comune, numero e possessore. In primo piano la scheda della partita 3003 bis di Carcare, impiantata nel 1951, con il nome del possessore e le linguette per immobili, variazioni e documenti allegati."
+             width="1917" height="1032" fetchpriority="high" decoding="async">
       </div>
-    </div>
-  </div>
-</header>
-
-<div class="strip">
-  <span class="strip-item">Piattaforme: <strong>Windows · Linux · macOS</strong></span>
-  <span class="strip-item">Database: <strong>PostgreSQL 15+</strong></span>
-  <span class="strip-item">Interfaccia: <strong>Desktop nativa PyQt6</strong></span>
-  <span class="strip-item">Cliente attivo: <strong>Archivio di Stato di Savona</strong></span>
-</div>
-
-<!-- FUNZIONALITÀ -->
-<section class="features">
-  <div class="feat-intro">
-    <p class="label">Funzionalità</p>
-    <h2>Costruito per la<br><em>complessità del catasto storico.</em></h2>
-    <p>Foliarium non è un gestionale generico adattato. È un sistema progettato specificamente per le peculiarità degli archivi catastali italiani: denominazioni storiche, varianti grafiche dei cognomi, passaggi di proprietà su archi temporali di oltre un secolo.</p>
-  </div>
-
-  <div class="card-grid card-grid-2">
-    <div class="feat-card card-dark">
-      <p class="label-sm">Ricerca</p>
-      <h3>Fuzzy Search multi-entità</h3>
-      <p>Algoritmo Levenshtein con soglia configurabile. Trova possessori e partite anche con errori di battitura, varianti ortografiche storiche dei cognomi, grafie alternative tipiche dei documenti dell'Ottocento.</p>
-      <ul class="feat-detail">
-        <li>Ricerca su tutti i campi contemporaneamente</li>
-        <li>Filtro per tipo entità (Comune, Partita, Possessore)</li>
-        <li>Soglia di similarità regolabile</li>
-        <li>Esportazione risultati in CSV e PDF</li>
-      </ul>
-    </div>
-    <div class="feat-card">
-      <p class="label-sm">Genealogia</p>
-      <h3>Albero delle proprietà</h3>
-      <p>Ricostruisce automaticamente la catena completa dei passaggi di proprietà dal primo impianto catastale ad oggi. Ogni variazione è collegata all'atto notarile corrispondente.</p>
-      <ul class="feat-detail">
-        <li>Visualizzazione ascendente e discendente</li>
-        <li>Contratti notarili: data, notaio, repertorio</li>
-        <li>Trasferimenti parziali e volture complete</li>
-        <li>Export report genealogico in PDF</li>
-      </ul>
-    </div>
-    <div class="feat-card">
-      <p class="label-sm">Gestione dati</p>
-      <h3>Modello dati completo</h3>
-      <p>Schema relazionale progettato per rappresentare fedelmente la struttura del catasto storico italiano: comuni con gestione storica dei nomi, partite, possessori, immobili, variazioni, contratti, consultazioni.</p>
-      <ul class="feat-detail">
-        <li>Workflow guidato per nuove partite</li>
-        <li>Operazioni transazionali sicure</li>
-        <li>Gestione suffissi e partite secondarie</li>
-        <li>Import massivo da CSV</li>
-      </ul>
-    </div>
-    <div class="feat-card card-dark">
-      <p class="label-sm">Report</p>
-      <h3>Reportistica archivistica</h3>
-      <p>Generazione di report PDF e Excel con un click. Ogni output rispetta gli standard archivistici e include metadati di autenticità. Ideale per ricerche storiche, pratiche notarili e documentazione ufficiale.</p>
-      <ul class="feat-detail">
-        <li>Report di partita (dettaglio completo)</li>
-        <li>Report possessore (anagrafica + patrimonio)</li>
-        <li>Albero genealogico della proprietà</li>
-        <li>Esportazione massiva per comune</li>
-      </ul>
-    </div>
-    <div class="feat-card">
-      <p class="label-sm">Sicurezza</p>
-      <h3>Controllo accessi e audit</h3>
-      <p>Gestione multi-utente con tre ruoli distinti. Ogni operazione viene registrata nell'audit trail in modo permanente e non modificabile — fondamentale per la compliance degli archivi pubblici.</p>
-      <ul class="feat-detail">
-        <li>Consultatore · Operatore · Amministratore</li>
-        <li>Audit trail con JSON prima/dopo</li>
-        <li>Log filtrabili per utente, data, operazione</li>
-        <li>Sessioni tracciate con IP e applicazione</li>
-      </ul>
-    </div>
-    <div class="feat-card">
-      <p class="label-sm">Infrastruttura</p>
-      <h3>Backup e manutenzione</h3>
-      <p>Sistema integrato di backup e ripristino. Ottimizzazione database con viste materializzate. Suggerimenti automatici di manutenzione. Tutto accessibile dall'interfaccia senza competenze tecniche.</p>
-      <ul class="feat-detail">
-        <li>Backup completo con un click</li>
-        <li>Ripristino guidato da file</li>
-        <li>Aggiornamento viste materializzate</li>
-        <li>Pulizia automatica log di sistema</li>
-      </ul>
     </div>
   </div>
 </section>
 
-
-<!-- SCHERMATE -->
-<section class="schermate">
-  <div class="feat-intro">
-    <p class="label mb-16">Schermate</p>
-    <h2>Foliarium<br><em>in funzione.</em></h2>
-    <p>Il filmato e le immagini che seguono sono ripresi dall'archivio dimostrativo che usiamo durante le demo: contiene dati storici reali della provincia di Savona, in quantità ridotta rispetto all'archivio in produzione.</p>
-  </div>
-
-  <div class="shot-grid">
-    <?php /* Il filmato sta in prima posizione perche' .shot-grid assegna al
-             primo figlio la larghezza piena: prende lo slot che finora era
-             della schermata iniziale, senza una regola di layout in piu'.
-
-             Nessun autoplay e nessun loop: parte solo se lo si chiede.
-
-             preload="none" e non "metadata": misurando sul log di Apache si
-             vede che per leggere la durata il browser chiede l'intero file
-             (Range: bytes=0- , a cui il server risponde spedendo tutto), e
-             1,5 MB scaricati da chi il filmato non lo guarda sono 1,5 MB
-             sprecati. Cosi' invece parte l'immagine del poster e nient'altro;
-             il file si scarica al primo clic su Riproduci. Il prezzo e' che
-             la durata totale compare solo dopo l'avvio: per questo e' scritta
-             nella didascalia.
-
-             I controlli sono quelli nativi, per la stessa ragione per cui il
-             menu e le FAQ sono <button> e non <div>: sono gia' raggiungibili
-             da tastiera e annunciati correttamente. */ ?>
-    <figure class="shot">
-      <video controls preload="none" playsinline
-             poster="img/foliarium-demo-poster.jpg"
-             width="1280" height="686">
-        <?php /* Due codifiche dello stesso filmato. Il browser prende la prima
-                 che sa riprodurre, quindi il WebM va per primo: pesa poco meno,
-                 ma soprattutto copre i browser costruiti senza i codec
-                 proprietari, che dell'H.264 non sanno che farsene. L'MP4 resta
-                 come rete di sicurezza universale. */ ?>
-        <source src="video/foliarium-demo.webm" type="video/webm">
-        <source src="video/foliarium-demo.mp4"  type="video/mp4">
-        <p>Il browser non riesce a riprodurre il filmato:
-           <a href="video/foliarium-demo.mp4">scaricalo per vederlo</a> (1,6 MB).</p>
-      </video>
-      <figcaption>
-        Un minuto e diciotto di Foliarium in funzione, senza commento sonoro:
-        dalla ricerca di una partita alla sua storia completa, fino
-        all'esportazione dei dati.
-        <?php /* Il filmato non ha parlato, quindi i sottotitoli non si
-                 applicano; serve pero' un'alternativa al contenuto temporale
-                 (WCAG 1.2.1), ed e' questa. Utile anche a chi la pagina la
-                 legge e basta. */ ?>
-        <details class="shot-alt">
-          <summary>Che cosa mostra, passaggio per passaggio</summary>
-          <ol>
-            <li>La schermata iniziale: ricerca rapida su tutto il catasto, i quattro contatori dell'archivio dimostrativo (69 comuni, 330 partite, 120 possessori, 660 immobili), gli ultimi inserimenti e il registro delle attività.</li>
-            <li>L'elenco dei comuni registrati; da Carcare si aprono le partite del comune.</li>
-            <li>La scheda della partita 3003 bis, con le linguette per dati generali, possessori, immobili, variazioni e documenti allegati.</li>
-            <li>L'albero genealogico della partita: predecessori e successori ricostruiti all'indietro nel tempo, con il report testuale che se ne ricava.</li>
-            <li>La ricerca delle partite, filtrabile per comune, numero, possessore e natura dell'immobile.</li>
-            <li>L'esportazione in CSV, Excel e PDF, con il file salvato e riaperto nel foglio di calcolo.</li>
-            <li>Reportistica e statistiche: partite per comune, stato delle partite, variazioni per anno.</li>
-          </ol>
-        </details>
-      </figcaption>
-    </figure>
-
-    <figure class="shot">
-      <img src="img/foliarium-cruscotto.png"
-           alt="Schermata iniziale di Foliarium: una barra di ricerca rapida sull'intero catasto e quattro contatori — 69 comuni, 330 partite, 120 possessori, 660 immobili — seguiti dagli ultimi inserimenti e dal registro delle attività degli utenti."
-           width="1915" height="1031" loading="lazy" decoding="async">
-      <figcaption>Il quadro d'insieme all'apertura: quanto contiene l'archivio, che cosa è stato inserito di recente e chi vi ha lavorato.</figcaption>
-    </figure>
-
-    <figure class="shot">
-      <img src="img/foliarium-ricerca-partite.png"
-           alt="Elenco delle partite catastali, filtrabile per comune, numero e possessore. In primo piano la scheda della partita 3003 bis di Carcare, impiantata nel 1951, con il nome del possessore e le linguette per immobili, variazioni e documenti allegati."
-           width="1917" height="1032" loading="lazy" decoding="async">
-      <figcaption>Dalla ricerca alla scheda della singola partita, con possessori, immobili e variazioni raccolti in un'unica vista.</figcaption>
-    </figure>
-
-    <figure class="shot">
-      <img src="img/foliarium-albero-genealogico.png"
-           alt="Ricostruzione della storia di una proprietà: l'albero della partita 1001 di Savona mostra la partita che l'ha preceduta, estinta da una vendita del 1891. Accanto, il report testuale con intestatari, predecessori e successori."
-           width="1908" height="996" loading="lazy" decoding="async">
-      <figcaption>La catena delle variazioni ricostruita all'indietro nel tempo: è la ricerca che sui registri cartacei costava giorni di lavoro.</figcaption>
-    </figure>
-
-    <figure class="shot">
-      <img src="img/foliarium-statistiche.png"
-           alt="Tre grafici: le partite per comune nei primi dieci comuni, la quota di partite attive e inattive — 84,8 per cento contro 15,2 — e il numero di variazioni registrate anno per anno dal 1876 al 1984."
-           width="1908" height="978" loading="lazy" decoding="async">
-      <figcaption>Una lettura d'insieme del fondo archivistico, difficile da ricavare quando i dati stanno solo sui volumi.</figcaption>
-    </figure>
-
-    <figure class="shot">
-      <img src="img/foliarium-esportazione.png"
-           alt="La stessa selezione esportata in un foglio di calcolo: il registro dell'operazione riporta 33 partite, 12 possessori, 66 immobili e 9 variazioni, e il file aperto mostra la scheda delle partite con numero, stato e data di impianto."
-           width="1910" height="999" loading="lazy" decoding="async">
-      <figcaption>Ogni selezione può uscire dall'archivio in CSV, Excel o PDF, pronta per essere allegata a una risposta.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- LICENZE -->
-<section class="licenze">
-  <p class="label mb-16">Licenze software</p>
-  <h2 class="mb-12">Scegli il tipo<br><em>di licenza.</em></h2>
-  <p class="pricing-lead">La licenza è un acquisto una tantum che include installazione, onboarding e documentazione. Il canone di assistenza è separato e facoltativo.</p>
-
-  <div class="card-grid lic-grid">
-    <div class="lic-card">
-      <p class="label-sm">Singola postazione</p>
-      <div class="card-price">€ 1.200</div>
-      <p class="lic-note">+ IVA · una tantum</p>
-      <p class="lic-desc">1 postazione. Ideale per studi professionali, genealogisti, piccoli archivi.</p>
-      <p class="lic-upsell">Con assistenza Standard: <strong>€ 3.600</strong></p>
-    </div>
-    <div class="lic-card card-dark">
-      <p class="label-sm">Multi-postazione</p>
-      <div class="card-price">€ 1.800</div>
-      <p class="lic-note">+ IVA · una tantum · fino a 5 postazioni</p>
-      <p class="lic-desc">Fino a 5 postazioni. Per studi strutturati e archivi con più operatori.</p>
-      <p class="lic-upsell">Con assistenza Standard: <strong>€ 4.200</strong></p>
-    </div>
-    <div class="lic-card">
-      <p class="label-sm">Sito</p>
-      <div class="card-price">€ 3.600</div>
-      <p class="lic-note">+ IVA · una tantum · postazioni illimitate</p>
-      <p class="lic-desc">Postazioni illimitate. Per enti, archivi di Stato, PA strutturate.</p>
-      <p class="lic-upsell">Con assistenza Standard: <strong>€ 4.800</strong></p>
-    </div>
-  </div>
-
-  <div class="note-box pa-note">
-    <div class="pa-note-icon">i</div>
+<section class="sk">
+  <h2 id="funzioni"><button type="button" aria-expanded="true" aria-controls="c-funzioni">Funzioni</button></h2>
+  <div class="co" id="c-funzioni">
     <div>
-      <p class="pa-note-title">Nota per la Pubblica Amministrazione</p>
-      <p class="pa-note-body">Tutti i pacchetti Foliarium sono studiati per rientrare nella soglia di <strong>€ 4.999 imponibile</strong> che consente l'affidamento diretto semplificato ai sensi del Codice degli Appalti — senza necessità di procedure di gara. La combinazione massima (Licenza Sito + Assistenza Standard) raggiunge <strong>€ 4.800 + IVA</strong>, entro soglia. Per la Pubblica Amministrazione si applica lo split payment ex art. 17-ter DPR 633/1972: l'IVA viene versata direttamente dall'ente all'Erario.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PACCHETTI -->
-<section class="pacchetti" id="prezzi">
-  <p class="label mb-16">Assistenza e manutenzione</p>
-  <h2 class="mb-12">Scegli il livello<br><em>di supporto.</em></h2>
-  <p class="pricing-lead">I contratti di assistenza garantiscono continuità operativa, aggiornamenti e formazione. Si rinnovano automaticamente con 30 giorni di preavviso per la disdetta.</p>
-
-  <div class="card-grid">
-    <div class="pack-card">
-      <p class="label-sm">Base</p>
-      <div class="card-price">€ 1.200</div>
-      <p class="pack-cadence">+ IVA / anno</p>
-      <ul class="pack-feats">
-        <li>Supporto email</li>
-        <li>Risposta entro 72h lavorative</li>
-        <li>1 sessione formazione/anno</li>
-        <li>Fix bug critici garantiti</li>
+      <div class="due alto blocco">
+        <h3>Costruito per la complessità del catasto storico</h3>
+        <div class="testo">
+          <p class="grande">Non è un gestionale generico adattato. Conosce le denominazioni storiche dei comuni, le varianti grafiche dei cognomi e i passaggi di proprietà lungo più di un secolo.</p>
+        </div>
+      </div>
+      <ul class="righe tris blocco">
+        <li>
+          <h4>Ricerca tollerante</h4>
+          <p>Trova possessori e partite anche con errori di battitura e grafie tipiche dei documenti dell'Ottocento, grazie all'algoritmo di Levenshtein.</p>
+          <ul class="punti">
+            <li>Ricerca su tutti i campi insieme</li>
+            <li>Filtro per comune, partita o possessore</li>
+            <li>Soglia di similarità regolabile</li>
+            <li>Risultati esportabili in CSV e PDF</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Albero delle proprietà</h4>
+          <p>Ricostruisce la catena completa dei passaggi dal primo impianto catastale a oggi. Ogni variazione è collegata al suo atto notarile.</p>
+          <ul class="punti">
+            <li>Vista ascendente e discendente</li>
+            <li>Contratti: data, notaio, repertorio</li>
+            <li>Trasferimenti parziali e volture complete</li>
+            <li>Report genealogico in PDF</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Modello dati completo</h4>
+          <p>Uno schema relazionale fedele alla struttura del catasto storico: comuni con i loro nomi nel tempo, partite, possessori, immobili, variazioni, contratti, consultazioni.</p>
+          <ul class="punti">
+            <li>Percorso guidato per le nuove partite</li>
+            <li>Operazioni transazionali sicure</li>
+            <li>Suffissi e partite secondarie</li>
+            <li>Importazione massiva da CSV</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Report archivistici</h4>
+          <p>Report PDF ed Excel con un clic, secondo gli standard archivistici e con metadati di autenticità. Per ricerche storiche, pratiche notarili e documentazione ufficiale.</p>
+          <ul class="punti">
+            <li>Dettaglio completo della partita</li>
+            <li>Possessore: anagrafica e patrimonio</li>
+            <li>Albero genealogico della proprietà</li>
+            <li>Esportazione massiva per comune</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Accessi e registro delle operazioni</h4>
+          <p>Tre ruoli distinti per lavorare in più persone. Ogni operazione resta registrata in modo permanente e non modificabile, come serve agli archivi pubblici.</p>
+          <ul class="punti">
+            <li>Consultatore, operatore, amministratore</li>
+            <li>Dati prima e dopo ogni modifica, in JSON</li>
+            <li>Log filtrabili per utente, data, operazione</li>
+            <li>Sessioni tracciate con IP e applicazione</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Backup e manutenzione</h4>
+          <p>Backup, ripristino e ottimizzazione del database si fanno dall'interfaccia, senza competenze tecniche. Il programma suggerisce quando serve intervenire.</p>
+          <ul class="punti">
+            <li>Backup completo con un clic</li>
+            <li>Ripristino guidato da file</li>
+            <li>Aggiornamento delle viste materializzate</li>
+            <li>Pulizia automatica dei log di sistema</li>
+          </ul>
+        </li>
       </ul>
-      <a href="contatti.php" class="pack-cta">Richiedi info</a>
-    </div>
-    <div class="pack-card card-dark">
-      <p class="label-sm">★ Standard · Più scelto</p>
-      <div class="card-price">€ 2.400</div>
-      <p class="pack-cadence">+ IVA / anno</p>
-      <ul class="pack-feats">
-        <li>Tutto di Base, più:</li>
-        <li>Risposta prioritaria 24h</li>
-        <li>Aggiornamenti funzionali</li>
-        <li>2 sessioni formazione/anno</li>
-        <li>Accesso remoto assistito</li>
-      </ul>
-      <a href="contatti.php" class="pack-cta">Richiedi preventivo</a>
-    </div>
-    <div class="pack-card">
-      <p class="label-sm">Premium</p>
-      <div class="card-price">€ 3.600</div>
-      <p class="pack-cadence">+ IVA / anno</p>
-      <ul class="pack-feats">
-        <li>Tutto di Standard, più:</li>
-        <li>Risposta in 4h lavorative</li>
-        <li>Interventi on-site (max 2/anno)</li>
-        <li>Sviluppo funzionalità custom</li>
-        <li>Priorità assoluta</li>
-      </ul>
-      <a href="contatti.php" class="pack-cta">Richiedi info</a>
     </div>
   </div>
 </section>
 
-<!-- REQUISITI -->
-<section class="requisiti">
-  <p class="label mb-16">Requisiti di sistema</p>
-  <h2 class="mb-40"><em>Cosa serve</em><br>per installare Foliarium.</h2>
-
-  <div class="card-grid card-grid-2 req-grid">
-    <div class="req-cell"><strong>Sistema operativo</strong><span>Windows 10/11, Linux, macOS</span></div>
-    <div class="req-cell"><strong>RAM minima</strong><span>4 GB (consigliati 8 GB)</span></div>
-    <div class="req-cell"><strong>PostgreSQL</strong><span>Versione 15 o superiore</span></div>
-    <div class="req-cell"><strong>Python</strong><span>Versione 3.11 o superiore</span></div>
-    <div class="req-cell"><strong>Spazio disco</strong><span>Minimo 10 GB liberi</span></div>
-    <div class="req-cell"><strong>Risoluzione schermo</strong><span>Minimo 1366 x 768</span></div>
+<section class="sk">
+  <h2 id="in-funzione"><button type="button" aria-expanded="true" aria-controls="c-in-funzione">In funzione</button></h2>
+  <div class="co" id="c-in-funzione">
+    <div>
+      <div class="due alto blocco">
+        <h3>Guardalo lavorare</h3>
+        <div class="testo">
+          <p class="grande">Filmato e schermate vengono dall'archivio che usiamo durante le demo: dati storici reali della provincia di Savona, in quantità ridotta rispetto all'archivio in produzione.</p>
+        </div>
+      </div>
+      <div class="galleria blocco">
+        <?php /* Nessun autoplay. preload="none" e non "metadata": per leggere
+                 la durata il browser scaricherebbe l'intero file (1,5 MB)
+                 anche a chi il filmato non lo guarda. */ ?>
+        <figure class="larga">
+          <video controls preload="none" playsinline poster="img/foliarium-demo-poster.jpg" width="1280" height="686">
+            <?php /* Il WebM va per primo: pesa meno e copre i browser senza
+                     codec proprietari. L'MP4 resta come rete di sicurezza. */ ?>
+            <source src="video/foliarium-demo.webm" type="video/webm">
+            <source src="video/foliarium-demo.mp4" type="video/mp4">
+            <p>Il browser non riesce a riprodurre il filmato:
+               <a href="video/foliarium-demo.mp4">scaricalo per vederlo</a> (1,6 MB).</p>
+          </video>
+          <figcaption>
+            Un minuto e diciotto, senza sonoro: dalla ricerca di una partita alla sua storia completa, fino all'esportazione dei dati.
+            <?php /* Il filmato e' muto: questa e' l'alternativa testuale al
+                     contenuto temporale (WCAG 1.2.1). */ ?>
+            <details>
+              <summary>Che cosa mostra, passaggio per passaggio</summary>
+              <ol class="passaggi">
+                <li>La schermata iniziale: ricerca rapida su tutto il catasto, i quattro contatori dell'archivio dimostrativo (69 comuni, 330 partite, 120 possessori, 660 immobili), gli ultimi inserimenti e il registro delle attività.</li>
+                <li>L'elenco dei comuni registrati; da Carcare si aprono le partite del comune.</li>
+                <li>La scheda della partita 3003 bis, con le linguette per dati generali, possessori, immobili, variazioni e documenti allegati.</li>
+                <li>L'albero genealogico della partita: predecessori e successori ricostruiti all'indietro nel tempo, con il report testuale che se ne ricava.</li>
+                <li>La ricerca delle partite, filtrabile per comune, numero, possessore e natura dell'immobile.</li>
+                <li>L'esportazione in CSV, Excel e PDF, con il file salvato e riaperto nel foglio di calcolo.</li>
+                <li>Reportistica e statistiche: partite per comune, stato delle partite, variazioni per anno.</li>
+              </ol>
+            </details>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="img/foliarium-cruscotto.png"
+               alt="Schermata iniziale di Foliarium: una barra di ricerca rapida sull'intero catasto e quattro contatori, 69 comuni, 330 partite, 120 possessori e 660 immobili, seguiti dagli ultimi inserimenti e dal registro delle attività degli utenti."
+               width="1915" height="1031" loading="lazy" decoding="async">
+          <figcaption>All'apertura: quanto contiene l'archivio, che cosa è stato inserito di recente e chi vi ha lavorato.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/foliarium-albero-genealogico.png"
+               alt="Ricostruzione della storia di una proprietà: l'albero della partita 1001 di Savona mostra la partita che l'ha preceduta, estinta da una vendita del 1891. Accanto, il report testuale con intestatari, predecessori e successori."
+               width="1908" height="996" loading="lazy" decoding="async">
+          <figcaption>La catena delle variazioni, ricostruita all'indietro nel tempo: sui registri cartacei costava giorni di lavoro.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/foliarium-statistiche.png"
+               alt="Tre grafici: le partite per comune nei primi dieci comuni, la quota di partite attive e inattive, 84,8 per cento contro 15,2, e il numero di variazioni registrate anno per anno dal 1876 al 1984."
+               width="1908" height="978" loading="lazy" decoding="async">
+          <figcaption>Una lettura d'insieme del fondo, difficile da ricavare quando i dati stanno solo sui volumi.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/foliarium-esportazione.png"
+               alt="La stessa selezione esportata in un foglio di calcolo: il registro dell'operazione riporta 33 partite, 12 possessori, 66 immobili e 9 variazioni, e il file aperto mostra la scheda delle partite con numero, stato e data di impianto."
+               width="1910" height="999" loading="lazy" decoding="async">
+          <figcaption>Ogni selezione esce in CSV, Excel o PDF, pronta da allegare a una risposta.</figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
-
-  <p class="req-note">L'installazione può essere effettuata da remoto (se il cliente è autonomo nell'uso degli strumenti di accesso remoto) oppure on-site presso la sede del cliente. Tempi e costi variano in base alla modalità scelta — contattateci per un preventivo personalizzato.</p>
 </section>
 
-<!-- CTA -->
-<section class="cta-final">
-  <div>
-    <p class="label">Passo successivo</p>
-    <h2><em>Una demo vale</em><br>più di mille parole.</h2>
-    <p class="cta-lead">Offriamo una dimostrazione gratuita di 45 minuti, su dati realistici della Provincia di Savona. Vedrai Foliarium in azione su un archivio catasto storico completo.</p>
-    <a href="contatti.php" class="btn btn-gold">Prenota la demo</a>
-    <a href="caso-studio.php" class="btn btn-outline-light">Caso Studio Savona</a>
+<section class="sk">
+  <h2 id="prezzi"><button type="button" aria-expanded="true" aria-controls="c-prezzi">Prezzi</button></h2>
+  <div class="co" id="c-prezzi">
+    <div>
+      <div class="blocco">
+        <h3>La licenza si paga una volta</h3>
+        <div class="testo"><p class="grande">Prezzi di lancio, IVA 22% esclusa.</p></div>
+      </div>
+      <div class="tre blocco">
+        <div>
+          <p class="prezzo">€ 1.200</p>
+          <h4>Una postazione</h4>
+          <p>Studi professionali, genealogisti, piccoli archivi.</p>
+        </div>
+        <div>
+          <p class="prezzo">€ 1.800</p>
+          <h4>Fino a 5 postazioni</h4>
+          <p>Studi strutturati e archivi con più operatori.</p>
+        </div>
+        <div>
+          <p class="prezzo">€ 3.600</p>
+          <h4>Postazioni illimitate</h4>
+          <p>Licenza Sito, per enti, archivi di Stato e PA strutturate.</p>
+        </div>
+      </div>
+      <div class="due alto blocco">
+        <h4>Che cosa comprende ogni licenza</h4>
+        <ul class="punti">
+          <li>Installazione, da remoto o in sede (<a href="#requisiti">vedi le condizioni</a>)</li>
+          <li>Database dimostrativo precaricato</li>
+          <li>Manuale utente completo</li>
+          <li>Aggiornamenti di sicurezza per 12 mesi</li>
+          <li>Supporto all'avvio nelle prime 4 settimane</li>
+        </ul>
+      </div>
+      <div class="blocco">
+        <h3>L'assistenza è facoltativa</h3>
+        <div class="testo"><p class="grande">Continuità operativa, aggiornamenti e formazione. Il contratto è annuale e si rinnova da solo; per disdirlo bastano 30 giorni di preavviso.</p></div>
+      </div>
+      <div class="tre blocco">
+        <div>
+          <p class="prezzo">€ 1.200</p>
+          <h4>Base, all'anno</h4>
+          <ul class="punti mt-15">
+            <li>Supporto via email</li>
+            <li>Risposta entro 72 ore lavorative</li>
+            <li>1 sessione di formazione all'anno</li>
+            <li>Correzione garantita dei bug critici</li>
+          </ul>
+        </div>
+        <div>
+          <p class="prezzo">€ 2.400</p>
+          <h4>Standard, all'anno</h4>
+          <p>Il più scelto. Tutto il piano Base, più:</p>
+          <ul class="punti mt-15">
+            <li>Risposta prioritaria in 24 ore</li>
+            <li>Aggiornamenti funzionali</li>
+            <li>2 sessioni di formazione all'anno</li>
+            <li>Accesso remoto assistito</li>
+          </ul>
+        </div>
+        <div>
+          <p class="prezzo">€ 3.600</p>
+          <h4>Premium, all'anno</h4>
+          <p>Tutto il piano Standard, più:</p>
+          <ul class="punti mt-15">
+            <li>Risposta in 4 ore lavorative</li>
+            <li>Interventi in sede (massimo 2 all'anno)</li>
+            <li>Sviluppo di funzioni su misura</li>
+            <li>Priorità assoluta</li>
+          </ul>
+        </div>
+      </div>
+      <div class="nota blocco">
+        <h4>Per la Pubblica Amministrazione</h4>
+        <p>Si applica lo split payment (art. 17-ter DPR 633/1972): l'IVA viene versata direttamente dall'ente all'Erario. Per la procedura di acquisto e un preventivo sulla combinazione che ti serve, <a href="contatti.php">scrivici</a>.</p>
+      </div>
+    </div>
   </div>
 </section>
+
+<section class="sk">
+  <h2 id="requisiti"><button type="button" aria-expanded="true" aria-controls="c-requisiti">Requisiti</button></h2>
+  <div class="co" id="c-requisiti">
+    <div class="due alto">
+      <div class="testo">
+        <h3>Che cosa serve per installarlo</h3>
+        <p class="grande">All'installazione pensiamo noi.</p>
+        <p>Si può fare da remoto, se hai dimestichezza con gli strumenti di accesso remoto, oppure presso la tua sede. Tempi e costi dipendono dalla modalità: <a href="contatti.php">chiedici un preventivo</a>.</p>
+      </div>
+      <dl class="dati">
+        <dt>Sistema operativo</dt><dd>Windows 10/11, Linux, macOS</dd>
+        <dt>RAM</dt><dd>4 GB, consigliati 8 GB</dd>
+        <dt>Disco</dt><dd>Almeno 10 GB liberi</dd>
+        <dt>Schermo</dt><dd>Almeno 1366 × 768</dd>
+        <dt>Database</dt><dd>PostgreSQL 15 o superiore</dd>
+        <dt>Python</dt><dd>3.11 o superiore</dd>
+        <dt>Interfaccia</dt><dd>Desktop nativa (PyQt6)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sk">
+  <h2 id="demo"><button type="button" aria-expanded="true" aria-controls="c-demo">Demo</button></h2>
+  <div class="co" id="c-demo">
+    <div class="due alto">
+      <div class="testo">
+        <?php /* alt vuoto: il nome del prodotto e' gia' nel testo. */ ?>
+        <img class="marchio" src="img/marchi/foliarium-logo.png" alt="" width="800" height="308" loading="lazy" decoding="async">
+        <h3>Vedilo in 45 minuti</h3>
+        <p class="grande">In videochiamata, gratis e senza installare nulla. Usiamo dati storici realistici della provincia di Savona, non dati di fantasia.</p>
+        <ol class="passi mt-25">
+          <li><div><h4>Ci scrivi</h4><p>Bastano due righe sulla tua situazione, qui o via email.</p></div></li>
+          <li><div><h4>Scegliamo un orario</h4><p>Ti proponiamo 2 o 3 orari entro la settimana successiva.</p></div></li>
+          <li><div><h4>Vedi Foliarium in azione</h4><p>Puoi fare tutte le domande che vuoi.</p></div></li>
+          <li><div><h4>Ricevi un preventivo</h4><p>Se ti convince, lo prepariamo su misura entro 48 ore.</p></div></li>
+        </ol>
+      </div>
+      <?php $provenienza = 'demo'; include 'modulo.php'; ?>
+    </div>
+  </div>
+</section>
+
+</div>
 
 </main>
 

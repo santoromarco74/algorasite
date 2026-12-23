@@ -18,7 +18,8 @@
 <link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4EFE4">
+<meta name="theme-color" content="#17130f">
+<link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,223 +30,185 @@
 
 <main id="contenuto">
 
-<!-- HERO -->
-<header class="cs-hero">
-  <div class="cs-hero-inner">
-    <p class="label fade-up">Caso Studio</p>
-    <h1 class="fade-up fade-up-1">Archivio di Stato<br><em>di Savona.</em></h1>
-    <p class="fade-up fade-up-2">Come Foliarium ha digitalizzato 190 anni di storia catastale, trasformando settimane di ricerca manuale in pochi secondi di consultazione digitale.</p>
-  </div>
-</header>
+<?php /* Fuori dalle cartelle: il titolo della pagina deve restare
+         disponibile ai lettori di schermo qualunque cartella sia aperta. */ ?>
+<h1 class="solo-lettori">Caso studio: Archivio di Stato di Savona</h1>
 
-<div class="cs-stat-band">
-  <div class="cs-sband-inner">
-    <div class="cs-stat"><strong>69</strong><span>Comuni gestiti</span></div>
-    <div class="cs-stat"><strong>12.000+</strong><span>Partite catastali</span></div>
-    <div class="cs-stat"><strong>8.500+</strong><span>Possessori</span></div>
-    <div class="cs-stat"><strong>Dal 1830</strong><span>Copertura storica</span></div>
-  </div>
-</div>
+<div class="pila">
 
-<div class="strip">
-  <span class="strip-item">Cliente: <strong>Ministero della Cultura — Archivio di Stato di Savona</strong></span>
-  <span class="strip-item">Prodotto: <strong>Foliarium v1.0</strong></span>
-  <span class="strip-item">Territorio: <strong>Provincia di Savona, Liguria</strong></span>
-</div>
-
-<!-- IL PROBLEMA -->
-<section class="problema">
-  <div class="section-title">
-    <p class="label">Il problema</p>
-    <h2>190 anni di storia<br><em>inaccessibile.</em></h2>
-    <p>L'Archivio di Stato di Savona custodisce i registri catastali storici dell'intera provincia — una documentazione che risale al primo impianto catastale post-unitario del 1830. Un patrimonio immenso, conservato in volumi cartacei, praticamente impossibile da consultare in modo efficiente.</p>
-  </div>
-
-  <div class="card-grid card-grid-2 before-after">
-    <div class="ba-col before">
-      <p class="label-sm">Prima di Foliarium</p>
-      <h3>Ricerca manuale tra i volumi</h3>
-      <ul class="ba-list">
-        <li><span class="ba-icon">—</span> Giorni o settimane per ricostruire la storia di una proprietà</li>
-        <li><span class="ba-icon">—</span> Nessuna possibilità di incrociare dati tra comuni diversi</li>
-        <li><span class="ba-icon">—</span> Errori di lettura per grafia antica o deterioramento</li>
-        <li><span class="ba-icon">—</span> Impossibile cercare per possessore su più partite</li>
-        <li><span class="ba-icon">—</span> Nessuna reportistica strutturata per le richieste esterne</li>
-        <li><span class="ba-icon">—</span> Rischio di deterioramento progressivo dei documenti originali</li>
+<section class="sk ap">
+  <h2 id="savona"><button type="button" aria-expanded="true" aria-controls="c-savona">Savona</button></h2>
+  <div class="co" id="c-savona">
+    <div class="due">
+      <div class="testo">
+        <h3 class="titolone">190 anni di catasto, consultabili in pochi secondi</h3>
+        <p class="grande">Come Foliarium ha digitalizzato i registri catastali storici dell'Archivio di Stato di Savona, dove una ricerca poteva richiedere settimane.</p>
+        <p>Cliente: Ministero della Cultura, Archivio di Stato di Savona. Territorio: provincia di Savona.</p>
+      </div>
+      <ul class="numeri">
+        <li><strong>69</strong>comuni gestiti</li>
+        <li><strong>12.000+</strong>partite catastali</li>
+        <li><strong>8.500+</strong>possessori</li>
+        <li><strong>1830</strong>inizio della copertura</li>
       </ul>
     </div>
-    <div class="ba-col after card-dark">
-      <p class="label-sm">Con Foliarium</p>
-      <h3>Consultazione digitale immediata</h3>
-      <ul class="ba-list">
-        <li><span class="ba-icon">+</span> Ricerca in pochi secondi su 12.000+ partite</li>
-        <li><span class="ba-icon">+</span> Ricerca fuzzy per varianti grafiche storiche dei cognomi</li>
-        <li><span class="ba-icon">+</span> Albero genealogico automatico della proprietà</li>
-        <li><span class="ba-icon">+</span> Incroci tra comuni, possessori e periodi storici</li>
-        <li><span class="ba-icon">+</span> Report PDF e Excel in un click</li>
-        <li><span class="ba-icon">+</span> Audit trail completo di ogni consultazione</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="quote-block">
-    <blockquote>"In pochi secondi troviamo qualsiasi partita catastale. Quello che prima richiedeva ore di ricerca manuale oggi è immediato."</blockquote>
-    <cite>Archivio di Stato di Savona — Provincia di Savona, Liguria</cite>
   </div>
 </section>
 
-<!-- LA SOLUZIONE -->
-<section class="soluzione">
-  <div class="grid-2 grid-2-tight">
-    <div class="sol-text">
-      <p class="label mb-16">La soluzione</p>
-      <h2>Foliarium: progettato<br><em>per il catasto storico.</em></h2>
-      <p>Algora Studio ha affrontato il progetto partendo da un'analisi approfondita delle specificità del catasto storico italiano — non adattando uno strumento generico, ma progettando dall'inizio un sistema che rispecchiasse la struttura reale dell'archivio.</p>
-      <p>Il modello dati gestisce le peculiarità del sistema catastale post-unitario: comuni con denominazioni storiche diverse, partite con suffissi e partite secondarie, possessori con paternità, variazioni di proprietà con atti notarili collegati, immobili con classificazioni d'epoca.</p>
-      <p>La ricerca fuzzy è stata progettata specificamente per gestire le varianti grafiche dei cognomi liguri dell'Ottocento — uno dei problemi più critici nella ricerca archivistica storica.</p>
-
-      <div class="sol-features">
-        <ul class="feat-list">
-          <li>
-            <div class="feat-dot"></div>
-            <div class="ft">
-              <strong>Schema relazionale su misura</strong>
-              <p>15 tabelle normalizzate che rispecchiano la struttura reale del catasto storico italiano.</p>
-            </div>
-          </li>
-          <li>
-            <div class="feat-dot"></div>
-            <div class="ft">
-              <strong>Ricerca Levenshtein configurabile</strong>
-              <p>L'archivista può regolare la soglia di similarità in base alla specificità della ricerca.</p>
-            </div>
-          </li>
-          <li>
-            <div class="feat-dot"></div>
-            <div class="ft">
-              <strong>Genealogia automatica delle proprietà</strong>
-              <p>Ricostruzione in un click della catena completa di passaggi di proprietà dal 1830.</p>
-            </div>
-          </li>
-          <li>
-            <div class="feat-dot"></div>
-            <div class="ft">
-              <strong>Formazione inclusa nel progetto</strong>
-              <p>Sessioni di formazione per tutto il personale archivistico, con documentazione completa.</p>
-            </div>
-          </li>
-        </ul>
+<section class="sk">
+  <h2 id="problema"><button type="button" aria-expanded="true" aria-controls="c-problema">Problema</button></h2>
+  <div class="co" id="c-problema">
+    <div>
+      <div class="due alto blocco">
+        <h3>Un patrimonio immenso, quasi inaccessibile</h3>
+        <div class="testo">
+          <p class="grande">L'Archivio custodisce i registri catastali storici dell'intera provincia, dal primo impianto del 1830. Erano consultabili solo su carta, un volume alla volta.</p>
+        </div>
+      </div>
+      <div class="quattro blocco">
+        <div>
+          <h4>Prima: ricerca manuale tra i volumi</h4>
+          <ul class="punti mt-15">
+            <li>Giorni o settimane per ricostruire la storia di una proprietà</li>
+            <li>Nessun incrocio di dati tra comuni diversi</li>
+            <li>Errori di lettura per grafia antica o deterioramento</li>
+            <li>Impossibile cercare un possessore su più partite</li>
+            <li>Nessun report strutturato per le richieste esterne</li>
+            <li>Rischio di deterioramento dei documenti originali</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Con Foliarium: consultazione immediata</h4>
+          <ul class="punti mt-15">
+            <li>Ricerca in pochi secondi su oltre 12.000 partite</li>
+            <li>Incroci tra comuni, possessori e periodi storici</li>
+            <li>Cognomi trovati anche nelle varianti grafiche storiche</li>
+            <li>Albero genealogico automatico della proprietà</li>
+            <li>Report PDF ed Excel con un clic</li>
+            <li>Registro completo di ogni consultazione</li>
+          </ul>
+        </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sk">
+  <h2 id="soluzione"><button type="button" aria-expanded="true" aria-controls="c-soluzione">Soluzione</button></h2>
+  <div class="co" id="c-soluzione">
     <div>
-      <ul class="timeline">
-        <li>
-          <span class="tl-label">Fase 1 — Analisi</span>
-          <p>Raccolta dettagliata dei requisiti con il personale dell'Archivio. Studio dei registri cartacei originali per capire la struttura del dato. Progettazione del modello relazionale.</p>
-        </li>
-        <li>
-          <span class="tl-label">Fase 2 — Sviluppo</span>
-          <p>Sviluppo del database PostgreSQL e dell'interfaccia PyQt6. Implementazione delle procedure stored, delle funzioni di ricerca fuzzy e del sistema di audit. Test su dati reali.</p>
-        </li>
-        <li>
-          <span class="tl-label">Fase 3 — Impianto dati</span>
-          <p>Caricamento e strutturazione dell'intero archivio catastale della provincia di Savona: 69 comuni, 12.000+ partite, 8.500+ possessori, documentazione dal 1830.</p>
-        </li>
-        <li>
-          <span class="tl-label">Fase 4 — Formazione</span>
-          <p>Sessioni di formazione dedicate per archivisti e funzionari. Il sistema è stato operativo da subito, senza periodo di transizione problematico.</p>
-        </li>
-        <li>
-          <span class="tl-label">Fase 5 — Aggiornamenti continui</span>
-          <p>Rapporto attivo con l'Archivio. Da Foliarium v1.0 in poi: ogni nuova versione nasce da feedback concreti del cliente. Il sistema evolve con le esigenze.</p>
-        </li>
-      </ul>
+      <div class="due blocco">
+        <div class="testo">
+          <h3>Progettato da zero per il catasto storico</h3>
+          <p class="grande">Non uno strumento generico adattato, ma un sistema che rispecchia la struttura reale dell'archivio.</p>
+          <p>Gestisce comuni con denominazioni storiche diverse, partite con suffissi e partite secondarie, possessori con paternità, variazioni collegate agli atti notarili, immobili con classificazioni d'epoca.</p>
+          <p>Dentro c'è l'intero archivio catastale della provincia, caricato e strutturato: 69 comuni, oltre 12.000 partite e 8.500 possessori.</p>
+        </div>
+        <div class="vista">
+          <img src="img/foliarium-albero-genealogico.png" alt="Foliarium: l'albero della partita 1001 di Savona, con la partita precedente estinta da una vendita del 1891 e il report testuale" width="1908" height="996" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="quattro blocco">
+        <div>
+          <h4>Schema relazionale su misura</h4>
+          <p>15 tabelle normalizzate che seguono la struttura del catasto storico italiano.</p>
+        </div>
+        <div>
+          <h4>Ricerca tollerante e regolabile</h4>
+          <p>Pensata per le varianti dei cognomi liguri dell'Ottocento. L'archivista decide la soglia di similarità.</p>
+        </div>
+        <div>
+          <h4>Genealogia delle proprietà</h4>
+          <p>La catena completa dei passaggi dal 1830, ricostruita con un clic.</p>
+        </div>
+        <div>
+          <h4>Formazione inclusa</h4>
+          <p>Sessioni per tutto il personale archivistico, con documentazione completa.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- LO SVILUPPO -->
-<section class="sviluppo">
-  <div class="section-title">
-    <p class="label">Il progetto in numeri</p>
-    <h2>Sei fasi.<br><em>Un sistema completo.</em></h2>
-    <p>Il progetto si è sviluppato in fasi sequenziali, dalla raccolta dei requisiti alla messa in produzione, con un approccio iterativo che ha coinvolto il personale dell'Archivio in ogni passaggio chiave.</p>
-  </div>
-  <div class="card-grid">
-    <div class="fase-card">
-      <p class="label-sm">01</p>
-      <h3>Analisi preliminare</h3>
-      <p>Raccolta dati e analisi dettagliata dello schema ER. Setup dell'ambiente di sviluppo e del database di test.</p>
-      <p class="fase-period">Aprile 2025 — 2 settimane</p>
-    </div>
-    <div class="fase-card">
-      <p class="label-sm">02</p>
-      <h3>Struttura dati</h3>
-      <p>Progettazione e implementazione delle tabelle gerarchiche, delle relazioni e dei vincoli di integrità referenziale.</p>
-      <p class="fase-period">Aprile 2025 — 1 settimana</p>
-    </div>
-    <div class="fase-card">
-      <p class="label-sm">03</p>
-      <h3>Implementazione core</h3>
-      <p>Sviluppo dei trigger di audit, delle stored procedure e di tutta la logica di business del catasto storico.</p>
-      <p class="fase-period">Aprile 2025 — 1 settimana</p>
-    </div>
-    <div class="fase-card">
-      <p class="label-sm">04</p>
-      <h3>Sistema di ricerca</h3>
-      <p>Implementazione degli indici GIN, delle funzioni fuzzy e delle viste materializzate per le query frequenti.</p>
-      <p class="fase-period">Aprile–Maggio 2025 — 1 settimana</p>
-    </div>
-    <div class="fase-card">
-      <p class="label-sm">05</p>
-      <h3>Test e ottimizzazione</h3>
-      <p>Test con dati estesi, stress test del database e ottimizzazione delle performance. Documentazione tecnica completa.</p>
-      <p class="fase-period">Maggio 2025 — 2 settimane</p>
-    </div>
-    <div class="fase-card">
-      <p class="label-sm">06</p>
-      <h3>Pilota e formazione</h3>
-      <p>Implementazione sul sistema dell'Archivio, formazione del personale, aggiustamenti finali e verifica.</p>
-      <p class="fase-period">Maggio–Giugno 2025 — 2 settimane</p>
+<section class="sk">
+  <h2 id="fasi"><button type="button" aria-expanded="true" aria-controls="c-fasi">Sei fasi</button></h2>
+  <div class="co" id="c-fasi">
+    <div>
+      <div class="due alto blocco">
+        <h3>Da aprile a giugno 2025</h3>
+        <div class="testo"><p class="grande">Dalla raccolta dei requisiti alla messa in produzione, con il personale dell'Archivio coinvolto in ogni passaggio chiave.</p></div>
+      </div>
+      <ol class="righe tris blocco">
+        <li>
+          <h4>1. Analisi preliminare</h4>
+          <p>Requisiti raccolti con il personale, studio dei registri cartacei originali, schema dei dati. Preparazione dell'ambiente di sviluppo e del database di prova.</p>
+          <p><strong>Aprile, 2 settimane</strong></p>
+        </li>
+        <li>
+          <h4>2. Struttura dei dati</h4>
+          <p>Tabelle gerarchiche, relazioni e vincoli di integrità referenziale.</p>
+          <p><strong>Aprile, 1 settimana</strong></p>
+        </li>
+        <li>
+          <h4>3. Logica del catasto</h4>
+          <p>Trigger di audit, stored procedure e regole del catasto storico, con l'interfaccia PyQt6.</p>
+          <p><strong>Aprile, 1 settimana</strong></p>
+        </li>
+        <li>
+          <h4>4. Sistema di ricerca</h4>
+          <p>Indici GIN, funzioni di ricerca tollerante e viste materializzate per le interrogazioni frequenti.</p>
+          <p><strong>Aprile e maggio, 1 settimana</strong></p>
+        </li>
+        <li>
+          <h4>5. Test e ottimizzazione</h4>
+          <p>Prove con dati reali estesi, stress test del database, miglioramento delle prestazioni e documentazione tecnica.</p>
+          <p><strong>Maggio, 2 settimane</strong></p>
+        </li>
+        <li>
+          <h4>6. Pilota e formazione</h4>
+          <p>Installazione in Archivio, formazione di archivisti e funzionari, aggiustamenti finali. Il sistema è stato operativo da subito.</p>
+          <p><strong>Maggio e giugno, 2 settimane</strong></p>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
-<!-- RISULTATI -->
-<section class="risultati">
-  <p class="label mb-16">I risultati</p>
-  <h2>L'archivio storico<br><em>è ora vivo.</em></h2>
-  <p class="ris-lead">Foliarium ha trasformato un patrimonio documentale quasi inaccessibile in un sistema consultabile in tempo reale da tutto il personale autorizzato dell'Archivio.</p>
-
-  <div class="card-grid ris-grid">
-    <div class="ris-card">
-      <p class="label-sm">Efficienza</p>
-      <strong class="card-price">Secondi</strong>
-      <p>Da giorni di ricerca manuale a pochi secondi di ricerca digitale per trovare qualsiasi partita catastale.</p>
-    </div>
-    <div class="ris-card">
-      <p class="label-sm">Copertura</p>
-      <strong class="card-price">190 anni</strong>
-      <p>L'intero patrimonio catastale dal 1830 ad oggi è accessibile in un unico sistema strutturato e consultabile.</p>
-    </div>
-    <div class="ris-card">
-      <p class="ris-n">Affidabilità</p>
-      <strong>v 1.0</strong>
-      <p>Da Foliarium 1.0 in poi: il software è in uso continuativo e migliora ad ogni versione su feedback reali.</p>
+<section class="sk">
+  <h2 id="risultati"><button type="button" aria-expanded="true" aria-controls="c-risultati">Risultati</button></h2>
+  <div class="co" id="c-risultati">
+    <div>
+      <div class="blocco">
+        <blockquote>«In pochi secondi troviamo qualsiasi partita catastale. Quello che prima richiedeva ore di ricerca manuale oggi è immediato.»</blockquote>
+        <p class="fonte">Archivio di Stato di Savona</p>
+      </div>
+      <div class="tre blocco">
+        <div>
+          <p class="prezzo">Secondi</p>
+          <p>Invece di giorni, per trovare qualsiasi partita catastale.</p>
+        </div>
+        <div>
+          <p class="prezzo">190 anni</p>
+          <p>Il patrimonio catastale dal 1830 in un unico sistema, aperto a tutto il personale autorizzato.</p>
+        </div>
+        <div>
+          <p class="prezzo">Ogni giorno</p>
+          <p>Il software è in uso continuativo e migliora a ogni versione, sui riscontri dell'Archivio.</p>
+        </div>
+      </div>
+      <div class="testo blocco">
+        <h3 class="piccolo">Hai un archivio storico da rendere consultabile?</h3>
+        <p>Raccontaci la tua situazione: capiamo insieme se Foliarium fa per te.</p>
+        <div class="azioni">
+          <a href="contatti.php" class="btn">Parliamone</a>
+          <a href="foliarium.php" class="btn btn-outline">Scopri Foliarium</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-final">
-  <div>
-    <p class="label">Il tuo archivio</p>
-    <h2>Hai un archivio storico<br><em>da rendere consultabile?</em></h2>
-    <p class="cta-lead">Il metodo che ha funzionato per Savona può funzionare per il tuo archivio. Il primo passo è una conversazione: raccontaci la tua situazione e capiamo insieme se Foliarium fa per te.</p>
-    <a href="contatti.php" class="btn btn-gold">Parliamo</a>
-    <a href="foliarium.php" class="btn btn-outline-light">Scopri Foliarium</a>
-  </div>
-</section>
+</div>
 
 </main>
 

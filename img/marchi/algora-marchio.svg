@@ -7,9 +7,8 @@
   Il blu e il rame dell'originale non appartengono alla palette del sito;
   questa variante prende invece il colore del testo che la circonda.
 
-  fill="currentColor" fa si' che un solo file basti sia sulla pergamena
-  chiara della barra di navigazione sia sull'inchiostro del pie' di pagina:
-  non ci sono due varianti da tenere allineate fra loro.
+  fill="currentColor" fa si' che il marchio prenda il colore del testo che lo
+  circonda: bianco sulla barra di navigazione.
 
   aria-hidden="true" perche' il marchio e' decorativo: il nome dello studio
   e' gia' presente come testo accanto, ed e' quello che i lettori di schermo

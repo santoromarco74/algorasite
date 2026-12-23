@@ -53,7 +53,8 @@ $active = 'privacy';
 <link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4EFE4">
+<meta name="theme-color" content="#17130f">
+<link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -64,14 +65,14 @@ $active = 'privacy';
 
 <main id="contenuto">
 
-<header class="doc-hero">
-  <p class="label">Informativa</p>
-  <h1>Privacy<br><em>e trattamento dei dati.</em></h1>
+<article class="foglio">
+
+<header>
+  <h1>Privacy e trattamento dei dati</h1>
   <p class="doc-lead">Questa pagina spiega quali dati personali raccogliamo attraverso il sito, perché li raccogliamo, per quanto tempo li conserviamo e quali diritti puoi esercitare. È redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679.</p>
-  <p class="doc-date">Ultimo aggiornamento: agosto 2026</p>
+  <p class="doc-date">Ultimo aggiornamento: dicembre 2026</p>
 </header>
 
-<section class="doc">
   <div class="doc-body">
 
     <h2>1. Titolare del trattamento</h2>
@@ -80,7 +81,7 @@ $active = 'privacy';
     <p>Il titolare non ha nominato un Responsabile della protezione dei dati (DPO), non ricorrendone i presupposti previsti dall'articolo 37 del Regolamento.</p>
 
     <h2 id="dati">2. Quali dati raccogliamo</h2>
-    <p>Il sito raccoglie dati personali in un solo punto: il modulo di contatto della pagina <a href="contatti.php">Contatti</a>. I dati sono quelli che inserisci tu:</p>
+    <p>Il sito raccoglie dati personali soltanto attraverso il modulo di contatto, presente nelle pagine <a href="contatti.php">Contatti</a> e <a href="foliarium.php#demo">Foliarium</a> (richiesta di demo). I dati sono quelli che inserisci tu:</p>
     <!-- Una tabella non si comprime sotto la larghezza minima del proprio
          contenuto: sotto i 390px sfonderebbe la pagina. Il contenitore la
          rende scorrevole, ed e' raggiungibile da tastiera (tabindex="0")
@@ -142,7 +143,8 @@ $active = 'privacy';
     <p>Se cambieranno le modalità di trattamento, aggiorneremo questa pagina e ne modificheremo la data di ultimo aggiornamento indicata in apertura.</p>
 
   </div>
-</section>
+
+</article>
 
 </main>
 

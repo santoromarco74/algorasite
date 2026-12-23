@@ -24,6 +24,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $successo = false;
 $errore   = '';
 
+// Il modulo compare in due pagine: se l'invio non riesce si torna a quella
+// di partenza. Si confronta con un valore noto, senza mai usare come
+// indirizzo cio' che arriva dalla richiesta.
+$ritorno = ($_POST['provenienza'] ?? '') === 'demo'
+    ? 'foliarium.php#demo'
+    : 'contatti.php#scrivici';
+
 // ── Validazione ───────────────────────────────────────────────────────
 // I dati restano grezzi: nessun escaping in questa fase.
 $nome      = trim($_POST['nome']      ?? '');
@@ -101,7 +108,8 @@ if ($nome === '' || $messaggio === '') {
 <link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4EFE4">
+<meta name="theme-color" content="#17130f">
+<link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -112,7 +120,7 @@ if ($nome === '' || $messaggio === '') {
 
 <main id="contenuto">
 
-<section class="esito-section">
+<section class="foglio">
   <div class="esito-card">
     <?php if ($successo): ?>
       <p class="label msg-success">Messaggio ricevuto</p>
@@ -126,12 +134,12 @@ if ($nome === '' || $messaggio === '') {
         <em><?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?></em>
         entro 24 ore lavorative.
       </p>
-      <a href="index.php" class="btn btn-dark mt-25">Torna alla home</a>
+      <a href="index.php" class="btn mt-25">Torna alla home</a>
     <?php else: ?>
       <p class="label msg-error">Invio non riuscito</p>
       <h1 class="mt-10">Si è verificato un problema</h1>
       <p class="mt-15 text-mid"><?= htmlspecialchars($errore, ENT_QUOTES, 'UTF-8') ?></p>
-      <a href="contatti.php" class="btn btn-outline mt-25">Torna al modulo</a>
+      <a href="<?= $ritorno ?>" class="btn btn-outline mt-25">Torna al modulo</a>
     <?php endif; ?>
   </div>
 </section>

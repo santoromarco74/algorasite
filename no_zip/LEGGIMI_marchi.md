@@ -15,11 +15,9 @@ la cercano anche senza che sia dichiarata.
 ## Come è stata ricavata la variante monocromatica
 
 Il marchio ufficiale è blu navy e rame. Nessuno dei due colori appartiene alla
-palette del sito (pergamena, inchiostro, oro, verde archivio): inserito così
-com'è nella barra di navigazione, sembrerebbe il marchio di un'altra azienda
-appoggiato sopra questo sito. La strada consueta in questi casi non è cambiare
-il marchio, ma affiancargli una variante monocromatica per gli usi in cui il
-colore pieno non funziona.
+palette del sito (vedi §3.2 della relazione): inserito così com'è nella barra
+scura sarebbe anche poco leggibile. Per questi usi gli si affianca una variante
+monocromatica.
 
 Il procedimento, riproducibile:
 
@@ -38,15 +36,9 @@ Il procedimento, riproducibile:
 
 ## Perché `currentColor` e non due file
 
-Il marchio compare su fondo pergamena nella barra e su fondo inchiostro nel piè
-di pagina. Invece di tenere due file da mantenere allineati, l'SVG dichiara
-`fill="currentColor"`: eredita il colore del testo che lo circonda, esattamente
-come fa il lettering accanto.
-
-Perché funzioni, l'elemento contenitore deve avere un colore dichiarato. Nella
-barra il marchio sta dentro un `<a>`, e senza una regola esplicita erediterebbe
-il **blu predefinito dei collegamenti** — proprio il colore che si voleva
-evitare. Per questo `.nav-logo` porta `color: var(--ink)`.
+L'SVG dichiara `fill="currentColor"`: eredita il colore del testo che lo
+circonda, oggi il bianco della barra di navigazione, esattamente come fa il
+lettering accanto. Se la barra cambia colore, il file non va toccato.
 
 Per la stessa ragione l'SVG viene **incorporato nella pagina** con `readfile()`
 invece che richiamato con `<img>`: un'immagine esterna non può ereditare il
@@ -56,7 +48,7 @@ colore del contesto.
 
 L'SVG porta `aria-hidden="true"`: il marchio è decorativo, il nome dello studio
 è già presente come testo accanto ed è quello che i lettori di schermo devono
-annunciare. Il collegamento alla home si annuncia come "ALGORA STUDIO", non
+annunciare. Il collegamento alla home si annuncia come "Algora Studio", non
 come "logo".
 
 ## Marchio Foliarium: ancora da inserire

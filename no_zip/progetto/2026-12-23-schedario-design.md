@@ -1,6 +1,6 @@
 # Nuovo layout "Schedario" — progetto
 
-Stato: in attesa di approvazione.
+Stato: approvato da Marco e realizzato il 23/12/2026.
 Bozza di riferimento: concept "Schedario" (Home e Foliarium), scelto da Marco il 23/12/2026.
 
 ## Perché
@@ -51,7 +51,7 @@ altre restano visibili sopra e sotto. Clic sulla linguetta: la scheda si apre.
 | Pagina | Schede |
 |---|---|
 | Home | Studio · Metodo · Foliarium · Savona · Chi siamo |
-| Foliarium | Foliarium · Funzioni · Filmato e schermate · Prezzi · Requisiti · Demo |
+| Foliarium | Foliarium · Funzioni · In funzione (filmato e schermate) · Prezzi · Requisiti · Demo |
 | Chi siamo | Studio · Valori · Approccio · Strumenti · Futuro |
 | Caso studio | Savona · Problema · Soluzione · Sei fasi · Risultati |
 | Contatti | Scrivici · Perché noi · Domande frequenti |

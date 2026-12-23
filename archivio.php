@@ -373,7 +373,8 @@ function campiContatto(array $d, array $tipi): void
 <link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4EFE4">
+<meta name="theme-color" content="#17130f">
+<link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -384,7 +385,7 @@ function campiContatto(array $d, array $tipi): void
 
 <main id="contenuto">
 
-<section class="area-riservata">
+<section class="foglio">
 
   <?php if ($avviso !== null): ?>
     <?php /* role="status" fa annunciare il messaggio dai lettori di schermo

@@ -21,7 +21,8 @@
 <link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4EFE4">
+<meta name="theme-color" content="#17130f">
+<link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,159 +33,133 @@
 
 <main id="contenuto">
 
-<!-- HERO -->
-<header class="hero">
-  <p class="label hero-label fade-up">Software · Formazione · Consulenza IT</p>
-  <h1 class="fade-up fade-up-1">Strumenti digitali<br><em>per chi custodisce<br>la conoscenza.</em></h1>
+<?php /* Fuori dalle cartelle: il titolo della pagina deve restare
+         disponibile ai lettori di schermo qualunque cartella sia aperta. */ ?>
+<h1 class="solo-lettori">Algora Studio</h1>
 
-  <div class="hero-grid">
-    <div class="hero-body fade-up fade-up-2">
-      <p>Algora Studio è uno studio di sviluppo software che progetta applicazioni verticali per domini specifici. Costruiamo strumenti precisi e duraturi — software pensato per rispettare la complessità reale di ciò che gestisce. Il nostro primo prodotto, Foliarium, è dedicato agli archivi catastali storici italiani.</p>
-      <div class="btn-row">
-        <a href="foliarium.php" class="btn btn-dark">Il nostro prodotto</a>
-        <a href="contatti.php" class="btn btn-outline">Richiedi una demo</a>
-      </div>
-    </div>
-    <div class="hero-aside fade-up fade-up-3">
-      <div class="manifesto">
-        <p>"Nasce per colmare il vuoto tra la ricchezza del patrimonio storico italiano e la povertà degli strumenti digitali disponibili per gestirlo."</p>
-        <cite>Marco Santoro — Fondatore</cite>
-      </div>
-      <div class="hero-meta">
-        <div class="meta-item"><strong>1</strong><span>Prodotto attivo</span></div>
-        <div class="meta-item"><strong>Savona</strong><span>Cliente di riferimento</span></div>
-        <div class="meta-item"><strong>v 1.0</strong><span>Release corrente</span></div>
-        <div class="meta-item"><strong>2025</strong><span>Anno di lancio</span></div>
-      </div>
-    </div>
-  </div>
-</header>
+<div class="pila">
 
-<div class="strip">
-  <span class="strip-item">Prodotto attivo: <strong>Foliarium</strong></span>
-  <span class="strip-item">Cliente: <strong>Archivio di Stato di Savona</strong></span>
-  <span class="strip-item">Stack: <strong>Python · PostgreSQL · PyQt6</strong></span>
-  <span class="strip-item">Demo: <strong>su appuntamento, gratuita</strong></span>
-</div>
-
-<!-- PRODOTTI -->
-<section class="prod-home">
-  <div class="ph-intro">
-    <p class="label">I nostri prodotti</p>
-    <h2>Software verticale.<br><em>Per domini precisi.</em></h2>
-    <p>Non facciamo tutto. Ogni prodotto Algora Studio nasce da un problema reale, costruito su misura per chi lavora quotidianamente in un settore specifico. Il software generico non basta quando il dominio ha la complessità della storia.</p>
-  </div>
-
-  <div class="card-grid">
-    <div class="ph-card active card-dark">
-      <p class="label-sm">01 — Attivo</p>
-      <h3>Foliarium</h3>
-      <p>Sistema completo per la gestione e consultazione degli archivi catastali storici italiani. In uso presso l'Archivio di Stato di Savona dalla versione 1.0.</p>
-      <span class="ph-tag">Disponibile · v1.0</span><br>
-      <a href="foliarium.php" class="link-arrow">Scopri il prodotto →</a>
-    </div>
-    <div class="ph-card">
-      <p class="label-sm">02 — In definizione</p>
-      <h3>Prossimo prodotto</h3>
-      <p>Il secondo prodotto Algora Studio nascerà dall'ascolto del mercato. Se hai un'esigenza specifica nel settore archivistico o documentale, raccontacela.</p>
-      <span class="ph-tag">In ascolto</span>
-    </div>
-    <div class="ph-card">
-      <p class="label-sm">03 — In esplorazione</p>
-      <h3>Formazione digitale</h3>
-      <p>Percorsi formativi su digitalizzazione archivistica e intelligenza artificiale applicata per professionisti del patrimonio culturale.</p>
-      <span class="ph-tag">Prossimamente</span>
-    </div>
-  </div>
-</section>
-
-<!-- CASO STUDIO TEASER -->
-<section class="caso-home">
-  <p class="label mb-16">Riferimento attivo</p>
-  <div class="grid-2">
-    <div class="ch-left">
-      <div class="quote-block">
-        <blockquote>"In pochi secondi troviamo qualsiasi partita catastale. Quello che prima richiedeva ore di ricerca manuale oggi è immediato."</blockquote>
-        <cite>Archivio di Stato di Savona — Liguria</cite>
-      </div>
-      <div class="ch-stat-band">
-        <div class="ch-stat"><strong>69</strong><span>Comuni</span></div>
-        <div class="ch-stat"><strong>12.000+</strong><span>Partite</span></div>
-        <div class="ch-stat"><strong>8.500+</strong><span>Possessori</span></div>
-        <div class="ch-stat"><strong>Dal 1830</strong><span>Copertura</span></div>
-      </div>
-    </div>
-    <div class="ch-right">
-      <h2>Come Foliarium è<br><em>nato da un problema reale.</em></h2>
-      <p>L'Archivio di Stato di Savona custodisce i registri catastali storici di tutta la provincia. Prima di Foliarium, ogni ricerca richiedeva la consultazione manuale di volumi cartacei. La storia di una singola proprietà poteva richiedere giorni di lavoro.</p>
-      <p>Algora Studio ha progettato e sviluppato Foliarium su commissione diretta dell'Archivio, trasformando un archivio cartaceo in un sistema digitale consultabile in pochi secondi.</p>
-      <p>Questo è il nostro metodo: partire da un problema reale, costruire una soluzione su misura, mantenere un rapporto continuativo con il cliente.</p>
-      <a href="caso-studio.php" class="btn btn-dark mt-8">Leggi il caso studio</a>
-    </div>
-  </div>
-</section>
-
-<!-- APPROCCIO -->
-<section class="approccio">
-  <div class="grid-2 grid-2-tight">
-    <div class="app-text">
-      <p class="label mb-16">Il nostro approccio</p>
-      <h2>Specializzazione.<br><em>Non generalismo.</em></h2>
-      <p>Algora Studio non è una software house generalista. Siamo uno studio piccolo, preciso, che lavora in profondità su un numero limitato di domini — uno alla volta, bene.</p>
-      <p>Ogni strumento che costruiamo deve rispettare la complessità reale del dominio che gestisce. Il software generico non basta quando le regole del settore hanno sfumature che nessun gestionale preconfezionato ha mai previsto.</p>
-      <ul class="val-list">
-        <li>
-          <span class="val-n">01</span>
-          <div class="val-text">
-            <strong>Verticale prima di tutto</strong>
-            <p>Software costruito per domini precisi. La profondità conta più della larghezza.</p>
-          </div>
-        </li>
-        <li>
-          <span class="val-n">02</span>
-          <div class="val-text">
-            <strong>Il cliente come co-progettista</strong>
-            <p>Ogni prodotto nasce lavorando a fianco di chi userà il software ogni giorno.</p>
-          </div>
-        </li>
-        <li>
-          <span class="val-n">03</span>
-          <div class="val-text">
-            <strong>Tecnologie durevoli</strong>
-            <p>Stack open source consolidato. Niente hype, tutto manutenibile nel tempo.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-    <div class="app-aside">
-      <div class="stack-box">
-        <h3>Stack tecnologico</h3>
-        <div class="stack-grid">
-          <div class="stack-item"><strong>Python 3.11+</strong><span>Logica applicativa</span></div>
-          <div class="stack-item"><strong>PostgreSQL 15+</strong><span>Database relazionale</span></div>
-          <div class="stack-item"><strong>PyQt6</strong><span>Interfaccia desktop</span></div>
-          <div class="stack-item"><strong>Open source</strong><span>Stack completo</span></div>
+<section class="sk ap">
+  <h2 id="studio"><button type="button" aria-expanded="true" aria-controls="c-studio">Studio</button></h2>
+  <div class="co" id="c-studio">
+    <div class="due">
+      <div class="testo">
+        <h3 class="titolone">Strumenti digitali per chi custodisce la conoscenza</h3>
+        <p class="grande">Algora Studio progetta software per domini precisi, pensato per rispettare la complessità reale di ciò che gestisce. Il primo prodotto, Foliarium, è dedicato al catasto storico italiano.</p>
+        <div class="azioni">
+          <a href="foliarium.php" class="btn">Scopri Foliarium</a>
+          <a href="caso-studio.php" class="btn btn-outline">Leggi il caso Savona</a>
         </div>
       </div>
-      <div class="note-box founder-box">
-        <p class="fn">Marco Santoro — Fondatore</p>
-        <p>Sviluppatore software specializzato in applicazioni gestionali per enti pubblici e privati. Ha progettato e sviluppato Foliarium su commissione dell'Archivio di Stato di Savona. Specializzato in Python, database relazionali e interfacce desktop native.</p>
-        <a href="chi-siamo.php" class="link-arrow">Chi siamo →</a>
+      <div class="ventaglio" role="img" aria-label="Scheda di una partita catastale dell'archivio dimostrativo: partita 1001 di Savona, impianto 1870, intestatario Bruzzone Giovanni, attiva">
+        <div></div>
+        <div></div>
+        <div>
+          <p class="nome">Partita 1001</p>
+          <dl class="dati">
+            <dt>Comune</dt><dd>Savona</dd>
+            <dt>Impianto</dt><dd>1870</dd>
+            <dt>Intestatario</dt><dd>Bruzzone Giovanni</dd>
+            <dt>Stato</dt><dd>attiva</dd>
+          </dl>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA FINALE -->
-<section class="cta-final">
-  <div class="cta-wide">
-    <p class="label">Iniziamo una conversazione</p>
-    <h2>Hai un archivio da digitalizzare?</h2>
-    <p class="cta-lead">Che tu sia un archivio pubblico, uno studio notarile o un ente culturale, il primo passo è una conversazione. Offriamo una demo gratuita di Foliarium su appuntamento, senza impegno.</p>
-    <a href="contatti.php" class="btn btn-gold">Scrivici</a>
-    <a href="foliarium.php" class="btn btn-outline-light">Scopri Foliarium</a>
+<section class="sk">
+  <h2 id="metodo"><button type="button" aria-expanded="true" aria-controls="c-metodo">Metodo</button></h2>
+  <div class="co" id="c-metodo">
+    <div>
+      <div class="due alto blocco">
+        <h3>Pochi domini, uno alla volta, bene</h3>
+        <div class="testo">
+          <p class="grande">Non siamo una software house generalista. Siamo uno studio piccolo che lavora in profondità, perché certi settori hanno regole e sfumature che nessun gestionale preconfezionato ha mai previsto.</p>
+          <p>Partiamo da un problema reale, costruiamo una soluzione su misura e manteniamo un rapporto continuativo con chi la usa.</p>
+        </div>
+      </div>
+      <div class="tre blocco">
+        <div>
+          <h4>Ascolto prima del codice</h4>
+          <p>Prima di scrivere una riga passiamo tempo sul campo, con gli archivisti, a capire come funziona davvero il dominio.</p>
+        </div>
+        <div>
+          <h4>Iterazioni brevi</h4>
+          <p>Il cliente vede il prodotto mentre si costruisce. Niente sorprese alla consegna.</p>
+        </div>
+        <div>
+          <h4>Rapporto continuativo</h4>
+          <p>Ogni nuova versione nasce dai riscontri di chi usa il software ogni giorno.</p>
+        </div>
+      </div>
+      <div class="azioni"><a href="chi-siamo.php#approccio" class="btn btn-outline">Il nostro approccio</a></div>
+    </div>
   </div>
 </section>
+
+<section class="sk">
+  <h2 id="foliarium"><button type="button" aria-expanded="true" aria-controls="c-foliarium">Foliarium</button></h2>
+  <div class="co" id="c-foliarium">
+    <div class="due">
+      <div class="testo">
+        <h3>Il catasto storico, in pochi secondi</h3>
+        <p class="grande">Digitalizza, gestisce e rende consultabili gli archivi catastali storici italiani. È in uso all'Archivio di Stato di Savona dalla versione 1.0.</p>
+        <div class="azioni">
+          <a href="foliarium.php" class="btn">Apri Foliarium</a>
+          <a href="foliarium.php#prezzi" class="btn btn-outline">Vedi i prezzi</a>
+        </div>
+        <p>È il nostro primo prodotto, non l'unico che faremo: <a href="chi-siamo.php#futuro">che cosa viene dopo</a>.</p>
+      </div>
+      <div class="vista">
+        <img src="img/foliarium-ricerca-partite.png" alt="Foliarium: elenco delle partite e, in primo piano, la scheda della partita 3003 bis di Carcare" width="1917" height="1032" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sk">
+  <h2 id="savona"><button type="button" aria-expanded="true" aria-controls="c-savona">Savona</button></h2>
+  <div class="co" id="c-savona">
+    <div class="due">
+      <div class="testo">
+        <blockquote>«In pochi secondi troviamo qualsiasi partita catastale. Quello che prima richiedeva ore di ricerca manuale oggi è immediato.»</blockquote>
+        <p class="fonte">Archivio di Stato di Savona</p>
+        <p>L'Archivio custodisce i registri catastali storici di tutta la provincia. Prima di Foliarium si consultavano solo a mano, volume per volume: ricostruire la storia di una singola proprietà poteva richiedere giorni.</p>
+        <div class="azioni"><a href="caso-studio.php" class="btn">Leggi il caso studio</a></div>
+      </div>
+      <ul class="numeri">
+        <li><strong>69</strong>comuni</li>
+        <li><strong>12.000+</strong>partite</li>
+        <li><strong>8.500+</strong>possessori</li>
+        <li><strong>1830</strong>inizio della copertura</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sk">
+  <h2 id="chi-siamo"><button type="button" aria-expanded="true" aria-controls="c-chi-siamo">Chi siamo</button></h2>
+  <div class="co" id="c-chi-siamo">
+    <div class="due">
+      <div>
+        <blockquote>«Nasce per colmare il vuoto tra la ricchezza del patrimonio storico italiano e la povertà degli strumenti digitali disponibili per gestirlo.»</blockquote>
+        <p class="fonte">Marco Santoro, fondatore</p>
+      </div>
+      <div class="testo">
+        <h3 class="piccolo">Parli con chi scrive il codice</h3>
+        <p>Marco Santoro sviluppa applicazioni gestionali per enti pubblici e privati. Ha progettato e realizzato Foliarium su commissione dell'Archivio di Stato di Savona.</p>
+        <p>Hai un archivio da digitalizzare? Che tu sia un archivio pubblico, uno studio notarile o un ente culturale, il primo passo è una conversazione.</p>
+        <div class="azioni">
+          <a href="contatti.php" class="btn">Scrivici</a>
+          <a href="chi-siamo.php" class="btn btn-outline">Conosci lo studio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
 
 </main>
 
