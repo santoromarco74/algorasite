@@ -20,7 +20,7 @@ Il prodotto attorno a cui ruota la comunicazione del sito è **Foliarium**, un g
 
 La maggior parte dei siti per software house si appoggia a template generici o a CMS che frammentano il controllo sul codice. Realizzare un portale ad hoc risponde all'obiettivo di dimostrare che la programmazione web nativa (**HTML5, CSS3, JavaScript Vanilla, PHP e MySQL/MariaDB**) permette di ottenere:
 
-1. un'estetica caratterizzata ("Archivio Caldo") coerente con il dominio trattato;
+1. un'estetica caratterizzata ("Mappa e percorso", §3.2) coerente con il dominio trattato;
 2. un carico di rete ridotto, con un solo foglio di stile e un solo file JavaScript;
 3. conformità alla validazione W3C e alle regole di base di usabilità e accessibilità viste a lezione.
 
@@ -32,23 +32,23 @@ Il sito si articola su **6 pagine di contenuto**, servite da PHP, più **1 scrip
 
 | File | Ruolo |
 | :--- | :--- |
-| `index.php` | **Home.** Vision dello studio, manifesto, metriche di sintesi, anteprima del caso studio, sezione approccio, call to action finale. |
+| `index.php` | **Home.** Il percorso di una proprietà su una mappa catastale illustrativa in quattro tappe, i numeri di Savona, il confronto fra carta e Foliarium, i destinatari, lo studio, invito alla demo. |
 | `chi-siamo.php` | **Profilo dello studio.** Filosofia dello sviluppo verticale, i tre valori guida, profilo del fondatore, stack tecnologico, prospettive future. |
 | `foliarium.php` | **Scheda prodotto.** Funzionalità di Foliarium (ricerca fuzzy, albero delle proprietà, audit trail, esportazione report), requisiti di sistema, licenze e pacchetti di assistenza. |
-| `caso-studio.php` | **Caso studio Archivio di Stato di Savona.** Risultati quantitativi (69 comuni, 12.000+ partite, 8.500+ possessori), confronto "prima e dopo", fasi del progetto. |
-| `contatti.php` | **Contatti e demo.** Guida in quattro fasi, modulo di contatto con consenso al trattamento, FAQ a fisarmonica. |
+| `caso-studio.php` | **Caso studio Archivio di Stato di Savona.** Risultati quantitativi (69 comuni, 12.000+ partite, 8.500+ possessori), confronto fra lavoro sulla carta e con Foliarium, sei fasi del progetto. |
+| `contatti.php` | **Contatti e demo.** Guida in quattro fasi, modulo di contatto con consenso al trattamento, domande frequenti. |
 | `privacy.php` | **Informativa privacy.** Dati raccolti, finalità, base giuridica, conservazione, diritti dell'interessato, sezione sui cookie. |
-| `nav.php` | Include: barra di navigazione, generata da un array PHP che marca automaticamente la voce attiva. |
+| `nav.php` | Include: logo e menu fisso in basso, generato da un array PHP che marca automaticamente la pagina corrente. |
 | `footer.php` | Include: piè di pagina comune a tutte le pagine. |
 | `invia-contatto.php` | **Backend.** Riceve il POST del modulo, valida, inserisce nel database con istruzione preparata, restituisce la pagina di esito. |
 | `archivio.php` | **Area riservata.** Schermata di servizio protetta da password: elenco delle richieste, inserimento manuale, modifica ed eliminazione (§5.7). |
 | `config-db.esempio.php` | Modello dei parametri di connessione. Il file vero, `config-db.php`, non sta in repository: va creato copiando questo (§5.5). |
 | `config-admin.php` | Impronta della password dell'area riservata, isolata come i parametri del database. |
 | `crea_db.sql` | Script DDL di creazione di database e tabella. |
-| `style.css` | Foglio di stile unico dell'intero sito (1.518 righe, ~60 KB). |
-| `main.js` | Comportamenti client-side (63 righe). |
-| `fonts/` | I due caratteri tipografici in formato WOFF2 (8 file, 300 KB). |
-| `img/` | Schermate del prodotto e fotogramma poster del filmato, con le istruzioni in `LEGGIMI.md`. |
+| `style.css` | Foglio di stile unico dell'intero sito (528 righe). |
+| `main.js` | Percorso sulla mappa della home (99 righe). |
+| `fonts/` | I due caratteri tipografici in formato WOFF2 (2 file, 46 KB) con le rispettive licenze OFL. |
+| `img/` | Schermate del prodotto, mappa della home e fotogramma poster del filmato, con le istruzioni in `LEGGIMI.md`. |
 | `video/` | Il filmato dimostrativo nelle due codifiche (§3.5). |
 
 ### 2.1 Perché PHP anche sulle pagine di contenuto
@@ -61,7 +61,7 @@ Le sei pagine di contenuto non contengono logica applicativa, ma hanno estension
 <?php include 'nav.php'; ?>
 ```
 
-Barra di navigazione e piè di pagina esistono così in **un'unica copia**. La voce di menu corrispondente alla pagina corrente viene evidenziata confrontando la variabile `$active` con le chiavi dell'array che descrive il menu:
+Menu e piè di pagina esistono così in **un'unica copia**. La voce di menu corrispondente alla pagina corrente viene evidenziata confrontando la variabile `$active` con le chiavi dell'array che descrive il menu:
 
 ```php
 $navItems = [
@@ -70,7 +70,7 @@ $navItems = [
   /* ... */
 ];
 foreach ($navItems as $key => $item) {
-  /* class="active" quando $active === $key */
+  /* aria-current="page" quando $active === $key */
 }
 ```
 
@@ -86,93 +86,34 @@ Il codice è scritto interamente a mano, senza editor WYSIWYG e senza framework 
 
 L'intero contenuto di ogni pagina è racchiuso in `<main id="contenuto">`: questo definisce il *landmark* principale e permette il funzionamento del collegamento di salto descritto in §6.
 
-### 3.2 Design system "Archivio Caldo"
+### 3.2 Design system "Mappa e percorso"
 
-La palette e la tipografia sono definite con **variabili CSS** (custom properties) raccolte in `:root`, così che un cambio di tonalità si propaghi a tutto il sito modificando una riga sola:
+Nel dicembre 2026 il layout è stato rifatto da capo: la veste precedente, "Archivio Caldo" (pergamena, inchiostro e oro), non è più in uso. L'idea guida è il mestiere di Foliarium: seguire una proprietà attraverso il catasto. La home apre su una mappa catastale illustrativa e, scorrendo, l'inquadratura segue una linea in quattro tappe: registrare, cercare, ricostruire, consegnare.
 
-* **Colori:** fondo pergamena (`--parchment: #F4EFE4`, `--cream: #F9F6EF`), testo e contenitori inchiostro (`--ink: #1E150A`), accenti dorati (`--gold: #B8821A`), verde archivio per le conferme (`--green: #1A3A28`).
-* **Tipografia:** *Cormorant Garamond* per i titoli display e *Libre Baskerville* per il testo corrente, entrambi da Google Fonts; *Trebuchet MS / Calibri* in maiuscolo spaziato per etichette e micro-testi.
+I valori sono raccolti in **variabili CSS** in `:root`:
 
-I due caratteri erano inizialmente caricati con un `@import` da `fonts.googleapis.com`. Era l'**unica richiesta a un dominio terzo** dell'intero sito, e non è un dettaglio tecnico: ogni visita comunicava l'indirizzo IP dell'utente a un server esterno, senza che ne fosse informato e senza che avesse modo di opporsi.
+* **Colori:** campiture piene, una per argomento: zafferano (`#f7ac12`) per Foliarium, cielo (`#a7d4ea`) per Savona, corallo (`#f4806f`) per lo studio, melanzana (`#3a0f33`) per la richiesta di demo e il menu. Il testo è `#2b0a26`, bianco sul melanzana.
+* **Tipografia:** *Gloock* per i titoli e *Figtree* per il testo corrente, entrambi con licenza SIL OFL.
 
-I file WOFF2 sono quindi stati **scaricati e ospitati sul sito stesso**, in `fonts/`, e l'`@import` è stato sostituito da otto dichiarazioni `@font-face`:
+I caratteri sono **ospitati sul sito**, in `fonts/`: due file WOFF2, 46 KB in tutto, nel solo subset `latin`. Il sito non effettua **nessuna richiesta a domini esterni**: è la premessa di quanto descritto in §6.6. La direttiva `font-display: swap` mostra subito il testo con il carattere di ripiego.
 
-```css
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('fonts/cormorant-garamond-400.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, /* ... */;
-}
-```
-
-Sono inclusi soltanto gli otto tagli effettivamente usati dal foglio di stile e soltanto il subset `latin`, che copre l'italiano accentato e la punteggiatura tipografica: in tutto 300 KB. I quattro segni presenti nelle pagine che escono da quel subset (`→ ● ○ ★`) ricadono sul carattere di sistema, esattamente come accadeva prima, perché nessun subset servito da Google li conteneva.
-
-La direttiva `font-display: swap` mostra subito il testo con il carattere di ripiego e lo sostituisce a caricamento concluso, evitando l'intervallo di pagina vuota che si avrebbe con il comportamento predefinito.
-
-Il sito non effettua oggi **nessuna richiesta a domini esterni**: è la premessa che rende possibile quanto descritto in §6.6.
-
-Come descritto in §6.2, l'oro di marca è usato per filetti, bordi e sfondi, mentre **come colore di testo** il foglio di stile ricorre a due varianti calibrate sul fondo, perché la tonalità originale non raggiungeva il contrasto minimo richiesto.
-
-Al design system appartengono anche i **nomi delle classi**. Nella prima stesura ogni pagina aveva battezzato a modo suo componenti identici: la stessa griglia di card compariva con undici nomi diversi (`.ph-grid`, `.val-grid`, `.feat-grid`, `.lic-grid`, `.ris-grid`…), l'occhiello sopra il titolo con altrettanti (`.ph-num`, `.vn`, `.feat-n`, `.ris-n`…), e la card in evidenza era marcata di volta in volta `.active`, `.dark`, `.featured`, `.after` o — su *chi siamo* — da un `:nth-child(2)` che dipendeva dalla posizione nella griglia. Il foglio pagava quella traduzione a ogni regola, sotto forma di elenchi di selettori lunghi cinque o sei voci.
-
-I componenti che si ripetono hanno ora un nome solo: `.card-grid` (con `.card-grid-2` per le griglie a due colonne), `.label-sm` per l'occhiello — la stessa idea di `.label`, un gradino più in piccolo — `.card-dark` per la variante scura, `.card-price` per la cifra in caratteri display, `.note-box` per il riquadro su fondo oro tenue. Sono rimaste le classi che dicono *cosa* è un elemento e non solo come è colorato (`.active` per la fase in corso, `.before` e `.after` per il confronto prima e dopo), mentre quelle puramente descrittive (`.dark`, `.featured`) sono sparite. Restano al loro posto anche i nomi delle sezioni (`.valori`, `.problema`, `.faq`…): raggruppano più sezioni sotto uno stesso sfondo, ma descrivono il contenuto, e sostituirli con classi come `.sfondo-crema` sposterebbe nell'HTML una decisione che appartiene al foglio di stile.
-
-Il consolidamento ha reso visibile una dipendenza dalla specificità che i nomi lunghi tenevano nascosta. `.ph-card.active` (due classi) vinceva su `.ph-card` (una) a prescindere dalla posizione nel foglio; `.card-dark` da sola perderebbe invece contro il fondo che ogni pagina assegna alla propria card, dichiarato più avanti. Le due regole che dipingono la card scura sono perciò scritte a partire dalla griglia che la contiene, `.card-grid .card-dark`, che è esattamente il gradino di specificità mancante. Lo stesso vale per l'occhiello: essendo un `<p>`, perde il confronto con la regola che colora tutti i paragrafi della card, e dove quella regola esiste il colore va dichiarato un livello più in profondità.
+I componenti hanno un nome solo in tutte le pagine: `.fascia` per le sezioni, `.due` per le due colonne, `.listino` per i prezzi, `.tragitto` per i passi in sequenza, `.modulo` e `.campo` per i moduli. Le classi `.zafferano`, `.cielo`, `.corallo`, `.melanzana` e `.tinta` assegnano il fondo.
 
 ### 3.3 Layout non lineare
 
-Il requisito di un layout non semplicemente lineare è soddisfatto da tre tecniche, tutte fuori dal flusso normale del documento:
+1. **Mappa ferma, tappe in movimento.** `.scena` usa `position: sticky` e occupa tutto lo schermo; le schede di `.sopra` le scorrono davanti grazie a un margine negativo pari alla sua altezza.
+2. **Menu in basso.** `.dock` usa `position: fixed` ed è uguale su telefono e desktop: cinque voci sempre visibili, senza pannello a scomparsa. `scroll-padding-bottom` evita che copra l'elemento che riceve il focus.
+3. **Griglie CSS** per le sezioni a due e tre colonne, il listino e il percorso verticale delle fasi.
 
-1. **Barra di navigazione ancorata:** `#nav` usa `position: fixed; top: 0; left: 0; right: 0; z-index: 200`, restando visibile durante lo scorrimento.
-2. **Griglie asimmetriche con CSS Grid:** la hero e il caso studio usano colonne di larghezza diversa (`grid-template-columns: 1fr 400px`) e griglie a `gap: 1px` su fondo colorato, che producono l'effetto di "caselle" archivistiche separate da un filetto. In tutto il foglio di stile sono presenti 13 contesti di griglia: erano 18 prima che il consolidamento descritto in §3.2 riducesse a una sola le undici griglie di card.
-3. **Confronto "prima e dopo":** in `caso-studio.php`, due colonne a contrasto invertito (pergamena contro inchiostro) affiancano il processo manuale e quello digitalizzato.
-
-A questi si aggiungono elementi in `position: absolute` usati come decorazione (la lettera "A" in filigrana nella hero, i punti della timeline).
+La mappa è il file `img/mappa-percorso.svg`, generato una volta da `no_zip/genera-mappa.js` e incorporato nella pagina: non riproduce un foglio catastale vero, e la pagina lo dichiara.
 
 ### 3.4 Comportamento responsive: impostazione mobile-first
 
-Il foglio di stile è scritto **mobile-first**: le regole di base descrivono lo schermo stretto, e un unico punto di rottura a `961px` introduce la disposizione desktop tramite `@media (min-width: 961px)`.
+Il foglio di stile è scritto **mobile-first**: le regole di base descrivono lo schermo stretto e la disposizione larga arriva a `861px` con `@media (min-width: 861px)`. Punti di rottura minori riguardano singoli componenti: la tabella di confronto, i campi del modulo, il menu, il suggerimento di scorrimento nell'area riservata. Ogni blocco `@media` sta accanto ai componenti che riguarda.
 
-Concretamente, ogni griglia nasce a colonna singola:
+La soglia di `861px` è ripetuta in `main.js`, che sul telefono centra la mappa sopra la scheda invece che di fianco.
 
-```css
-.card-grid {
-  display: grid; grid-template-columns: 1fr;
-  gap: 24px; background: var(--border);
-}
-```
-
-e le colonne multiple arrivano dal blocco desktop della sezione:
-
-```css
-@media (min-width: 961px) {
-  .card-grid { grid-template-columns: repeat(3,1fr); gap: 2px; }
-}
-```
-
-I blocchi `@media` non sono raccolti in coda al file ma collocati **al termine della sezione che riguardano** — uno per le griglie comuni, uno per il piè di pagina, uno per ciascuna pagina — così che la variante desktop di un componente si legga accanto alla sua definizione di base.
-
-Il passo orizzontale delle fasce a tutta larghezza è centralizzato in una variabile, ridichiarata una sola volta per il desktop:
-
-```css
-:root { --pad-x: 20px; }
-@media (min-width: 961px) {
-  :root { --pad-x: clamp(24px, 5vw, 72px); }
-}
-```
-
-Dodici regole (barra di navigazione, sezioni, fasce, piè di pagina, intestazioni di pagina, area riservata) usano `var(--pad-x)`: il margine di pagina si modifica in un punto solo.
-
-#### Perché non uno strato correttivo `max-width`
-
-L'impostazione precedente definiva il layout desktop nelle regole di base e lo correggeva a valle con un blocco `@media (max-width: 960px)` che riportava a colonna singola tutte le griglie. Quel blocco aveva bisogno di **nove dichiarazioni `!important`** per vincere sulle regole che stava annullando, ed è un difetto strutturale, non estetico: `!important` scavalca la specificità, quindi una regola mirata perde contro una regola generica dichiarata dopo di essa.
-
-Il caso concreto emerso in questo progetto: i titoli di colonna del piè di pagina sono governati da `.footer-col h2 { font-size: 10px }`, ma lo strato correttivo conteneva `h2 { font-size: clamp(28px, 6vw, 36px) !important }`. Su schermo stretto vinceva quest'ultima, e le etichette "Studio", "Prodotti", "Contatti" venivano rese a 28px anziché a 10px — visibile solo sotto i 960px. Rimosso lo strato, la regola specifica torna a valere e il difetto sparisce senza alcun intervento mirato.
-
-Nel foglio di stile non resta oggi nessun `!important` di layout: gli unici tre superstiti sono quelli, idiomatici, del blocco `prefers-reduced-motion`, dove servono proprio a scavalcare qualunque animazione dichiarata altrove.
+Gli unici `!important` sono quelli del blocco `prefers-reduced-motion`, dove servono a scavalcare qualunque animazione dichiarata altrove.
 
 ### 3.5 Contenuti multimediali: il filmato dimostrativo
 
@@ -191,25 +132,19 @@ La scheda prodotto ospita un filmato di un minuto e diciotto che mostra Foliariu
 
 Per leggere la durata il browser chiede `Range: bytes=0-`, e il server gli spedisce tutto. Un megabyte e mezzo scaricato da chi il filmato non lo guarda è un megabyte e mezzo sprecato, e su hosting condiviso è banda che si paga. Con `preload="none"` si carica il solo fotogramma poster (67 KB) e il file arriva al primo clic su *Riproduci*. Il prezzo è che la durata totale compare solo dopo l'avvio: per questo è scritta nella didascalia.
 
-La scheda prodotto pesa così **352 KB** al caricamento, contro i 183 KB di una pagina senza immagini: il filmato non incide finché non lo si chiede.
+La scheda prodotto pesa così **352 KB** al caricamento, contro i 183 KB di una pagina senza immagini (misure prese con il layout precedente): il filmato non incide finché non lo si chiede.
 
-**Accessibilità.** I controlli sono quelli nativi di `<video controls>`, per la stessa ragione per cui il menu e le FAQ sono `<button>` e non `<div>` (§6.1): sono già nell'ordine di tabulazione, rispondono a `Barra spaziatrice` e alle frecce, e vengono annunciati correttamente senza una riga di JavaScript. Il filmato è muto, quindi il criterio sui sottotitoli (WCAG 1.2.2) non si applica; si applica però quello sull'alternativa al contenuto temporale (1.2.1), risolto con una descrizione passo per passo dentro un elemento `<details>` nella didascalia — apribile da tastiera e senza JavaScript, e utile anche a chi la pagina la legge soltanto. Non c'è autoplay né loop, `width` e `height` sono dichiarati contro lo slittamento del layout, e il poster evita il rettangolo nero.
+**Accessibilità.** I controlli sono quelli nativi di `<video controls>`, per la stessa ragione per cui le domande frequenti sono `<details>` nativi (§6.1): sono già nell'ordine di tabulazione, rispondono a `Barra spaziatrice` e alle frecce, e vengono annunciati correttamente senza una riga di JavaScript. Il filmato è muto, quindi il criterio sui sottotitoli (WCAG 1.2.2) non si applica; si applica però quello sull'alternativa al contenuto temporale (1.2.1), risolto con una descrizione passo per passo dentro un elemento `<details>` nella didascalia — apribile da tastiera e senza JavaScript, e utile anche a chi la pagina la legge soltanto. Non c'è autoplay né loop, `width` e `height` sono dichiarati contro lo slittamento del layout, e il poster evita il rettangolo nero.
 
 **Il taglio.** La registrazione originale durava 84 secondi e nei suoi ultimi istanti passava dalla schermata delle statistiche a quella di gestione degli utenti, dove è leggibile un indirizzo email personale. Il filmato pubblicato si ferma a 78,2 secondi: chiude sui grafici, che è anche un finale migliore, e non pubblica un recapito privato su una pagina indicizzabile.
-
-**Nel foglio di stile** il filmato non ha introdotto un componente nuovo: la regola che vestiva le schermate è diventata `.shot img, .shot video`, perché è la stessa figura con un media diverso. È la disciplina descritta in §3.2.
 
 ---
 
 ## 4. CLIENT-SIDE: JAVASCRIPT VANILLA
 
-`main.js` contiene tre comportamenti, scritti in JavaScript ES6+ senza librerie.
+`main.js` è caricato solo dalla home e contiene un comportamento, scritto in JavaScript ES6+ senza librerie: il percorso sulla mappa. A ogni scorrimento calcola quale tappa è al centro dello schermo, sposta e ingrandisce la mappa di conseguenza, allunga la linea e colora le particelle che ha raggiunto. Il ricalcolo passa da `requestAnimationFrame`, quindi avviene al più una volta per fotogramma.
 
-* **Menu di navigazione (mobile).** Il pulsante apre e chiude l'elenco dei collegamenti, aggiornando l'attributo `aria-expanded`; il tasto `Esc` chiude il menu e riporta il focus sul pulsante che lo aveva aperto.
-* **Ombra della barra allo scorrimento.** Un listener su `scroll` aggiunge la classe `.scrolled` a `#nav` oltre i 20 px, staccando visivamente la barra dal contenuto.
-* **FAQ a fisarmonica.** Al clic su una domanda le altre risposte si chiudono; l'apertura è animata sulla proprietà `max-height` e comunicata alle tecnologie assistive tramite `aria-expanded`.
-
-Entrambi i comandi interattivi sono elementi **`<button>` nativi**: la scelta è discussa in §6.1.
+Senza JavaScript la mappa mostra il percorso intero e tutti i testi restano leggibili. Il menu e le domande frequenti usano elementi HTML nativi e non richiedono script.
 
 ---
 
@@ -397,53 +332,39 @@ L'accessibilità è stata trattata come requisito di progetto e non come rifinit
 
 ### 6.1 Comandi interattivi azionabili da tastiera
 
-Il menu a scomparsa e la fisarmonica delle FAQ erano inizialmente `<div>` con un gestore `onclick`. Un `<div>` non è raggiungibile con il tasto `Tab` e non risponde a `Invio` o `Barra spaziatrice`: entrambi i comandi funzionavano solo con il mouse. L'aggiunta di `role="button"` e `tabindex="0"` al solo elemento del menu peggiorava anzi la situazione, perché faceva annunciare l'elemento come pulsante a uno screen reader senza renderlo effettivamente azionabile.
+Tutti i comandi sono elementi nativi: collegamenti, pulsanti, campi e, per le domande frequenti, `<details>` con `<summary>`. Sono già nell'ordine di tabulazione, rispondono a `Invio` e `Barra spaziatrice` e comunicano da soli lo stato aperto o chiuso, senza attributi ARIA da mantenere allineati. Ogni domanda è racchiusa in un `<h3>`, così che l'elenco sia percorribile anche per intestazioni.
 
-Entrambi sono stati riscritti come elementi **`<button type="button">` nativi**. Un pulsante nativo è già nell'ordine di tabulazione, risponde a `Invio` e `Barra spaziatrice` senza codice aggiuntivo, viene annunciato correttamente e riceve gli stili di focus del sistema. Lo stato di apertura è esposto con `aria-expanded`, e `aria-controls` collega il comando al blocco che governa:
-
-```html
-<button type="button" class="faq-trigger"
-        aria-expanded="false" aria-controls="faq-a1">
-  <span>Quanto tempo ci vuole per installare Foliarium?</span>
-  <span class="faq-toggle" aria-hidden="true">+</span>
-</button>
-```
-
-Il segno `+` che ruota in `×` è decorativo e duplicherebbe l'informazione già data da `aria-expanded`: è quindi marcato `aria-hidden="true"`. Ogni domanda è inoltre racchiusa in un `<h3>`, così che la lista delle FAQ sia percorribile anche navigando per intestazioni.
-
-Quando una risposta è chiusa, oltre a `max-height: 0` le viene applicato `visibility: hidden`, con la transizione ritardata a fine animazione: il testo non resta leggibile agli screen reader mentre `aria-expanded` dichiara il blocco chiuso.
+La pagina corrente è indicata nel menu con `aria-current="page"`. La mappa della home è decorativa (`aria-hidden="true"`): ciò che racconta è scritto per esteso nelle schede.
 
 ### 6.2 Contrasto cromatico
 
-L'analisi automatica ha inizialmente rilevato **200 violazioni** del criterio WCAG 2.1 AA sul contrasto (1.4.3), distribuite su tutte e cinque le pagine. Le cause erano tre:
+Rapporti fra testo e fondo, calcolati con la formula WCAG (minimo richiesto 4,5:1):
 
-| Causa | Rapporto misurato | Richiesto |
-| :--- | :--- | :--- |
-| Oro `#B8821A` come testo su fondo pergamena (tutte le etichette in maiuscoletto) | 2,93:1 | 4,5:1 |
-| Testo avorio semitrasparente su fondo scuro con opacità troppo bassa (piè di pagina a `.25`) | 2,07:1 | 4,5:1 |
-| Testo avorio sul pulsante oro | 3,30:1 | 4,5:1 |
+| Coppia | Rapporto |
+| :--- | :--- |
+| Testo su bianco | 17,8:1 |
+| Testo su zafferano | 9,2:1 |
+| Testo su corallo | 6,9:1 |
+| Testo su cielo | 11,2:1 |
+| Testo su tinta chiara | 16,0:1 |
+| Bianco su melanzana | 16,2:1 |
+| Rosso di errore su bianco | 7,5:1 |
+| Testo segnaposto nei campi | 6,6:1 |
 
-Gli interventi hanno preservato l'identità visiva invece di appiattire la palette:
-
-* l'oro di marca `--gold` resta invariato per **filetti, bordi, pallini e sfondi**, dove il criterio sul contrasto del testo non si applica;
-* per il **testo** sono state introdotte due varianti calibrate sul fondo: `--gold-text: #845C10` sui fondi chiari (minimo 4,84:1) e `--gold-on-dark: #C9942B` sui fondi scuri (minimo 5,93:1);
-* le opacità del testo chiaro su fondo scuro sono state portate al valore minimo che soddisfa il criterio (0,62 sull'inchiostro, 0,72 sul verde archivio);
-* il pulsante oro ha ora testo color inchiostro (5,35:1), lo stesso trattamento già usato dalle altre etichette su fondo oro.
-
-Al termine, le violazioni rilevate sono **0** su tutte le pagine e su entrambe le larghezze di viewport.
+I bordi dei campi raggiungono 4,5:1, sopra il 3:1 richiesto agli elementi dell'interfaccia. L'analisi con axe-core non rileva violazioni in nessuna pagina a 1440 e 390 px.
 
 ### 6.3 Struttura, landmark e collegamento di salto
 
 Il contenuto di ogni pagina è racchiuso in `<main id="contenuto">`; con `<nav>` e `<footer>` questo garantisce che nessuna porzione di pagina resti fuori da un landmark, e permette agli utenti di screen reader di saltare direttamente al contenuto.
 
-La prima tabulazione di ogni pagina incontra un **collegamento di salto**, nascosto fuori dallo schermo con `transform: translateY(-120%)` e reso visibile da `.skip-link:focus`. Senza di esso, un utente che naviga da tastiera dovrebbe attraversare l'intero menu su ogni pagina prima di raggiungere il testo.
+La prima tabulazione di ogni pagina incontra un **collegamento di salto**, nascosto fuori dallo schermo e reso visibile da `.salta:focus`. Senza di esso, un utente che naviga da tastiera dovrebbe attraversare l'intero menu su ogni pagina prima di raggiungere il testo.
 
 La gerarchia delle intestazioni è continua su tutte le pagine: un solo `<h1>`, sezioni `<h2>`, blocchi `<h3>`, senza salti di livello.
 
 ### 6.4 Focus, movimento e modulo
 
-* **Focus visibile.** Una regola `:focus-visible` unica applica un contorno oro a ogni elemento attivabile, con una variante più chiara sui fondi scuri. I campi del modulo avevano `outline: none` e affidavano il segnale di focus al solo colore del bordo: la dichiarazione è stata rimossa.
-* **Movimento.** Le animazioni di ingresso e lo scorrimento morbido sono racchiusi in `@media (prefers-reduced-motion: no-preference)`; a chi ha richiesto meno animazioni nelle impostazioni di sistema il sito risponde senza transizioni.
+* **Focus visibile.** Una regola `:focus-visible` unica applica un contorno melanzana a ogni elemento attivabile, zafferano sui fondi scuri. I campi del modulo avevano `outline: none` e affidavano il segnale di focus al solo colore del bordo: la dichiarazione è stata rimossa.
+* **Movimento.** A chi ha richiesto meno animazioni nelle impostazioni di sistema il sito risponde senza transizioni, e la mappa della home salta da una tappa all'altra invece di scorrere.
 * **Modulo.** Le etichette sono associate ai campi tramite `for`/`id`. Il campo del messaggio, obbligatorio lato server, porta ora anche l'attributo `required`, così l'errore viene segnalato dal browser prima dell'invio invece di costare un cambio di pagina. Nella scheda dei recapiti alcuni `<label>` erano usati come testo decorativo, senza alcun controllo da etichettare: sono stati sostituiti da `<span>`.
 
 ### 6.5 Validazione W3C
@@ -509,16 +430,17 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 | Richiesta del filmato con intestazione `Range` | `206 Partial Content`, quindi barra di avanzamento funzionante | Superato |
 | Browser privo di codec proprietari | Ricade sul WebM e riproduce | Superato |
 
-### 7.2 Verifica del passaggio a mobile-first
+### 7.2 Verifica del nuovo layout
 
-La riscrittura del foglio di stile non doveva cambiare il risultato a video. Per dimostrarlo sono state acquisite le schermate a pagina intera delle cinque pagine a `390`, `768`, `960`, `961` e `1440` px prima e dopo l'intervento, e confrontate pixel per pixel:
+Sul layout "Mappa e percorso" sono stati verificati, in locale con PHP 8.3 e MariaDB:
 
-* a `961` e `1440` px le immagini sono risultate **identiche**, a conferma che la disposizione desktop è invariata;
-* a `390`, `768` e `960` px l'unica differenza misurata riguarda l'altezza del piè di pagina, cioè esattamente la correzione descritta in §3.4; l'altezza di ogni altro elemento è rimasta invariata.
+* validazione W3C senza errori né avvisi su HTML di tutte le pagine, pagina di errore del modulo e viste dell'area riservata comprese, e sul foglio di stile;
+* nessuna violazione axe-core a 1440 e 390 px e nessuno scorrimento orizzontale a 1440, 390 e 320 px;
+* nessuna richiesta a domini esterni al caricamento;
+* percorso della home nelle quattro tappe, menu, categoria preselezionata nel modulo;
+* invio del modulo, errori di email e consenso, accesso, inserimento, modifica, eliminazione e uscita nell'area riservata.
 
-È stata inoltre verificata l'assenza di scorrimento orizzontale da `320` a `1920` px.
-
-Lo stesso metodo è stato applicato al consolidamento dei nomi di classe descritto in §3.2, che per definizione non doveva cambiare nulla a video: ventotto schermate a pagina intera (le sette pagine per quattro larghezze) sono state confrontate pixel per pixel prima e dopo l'intervento e sono risultate **tutte identiche**, insieme alle due schermate di stato — FAQ aperta e menu mobile aperto — e alle tre larghezze estreme. I primi confronti avevano invece segnalato differenze reali, tutte dovute a regole che avevano perso il confronto di specificità: sono state la guida per correggere il consolidamento prima di considerarlo concluso.
+I casi di §7.1 non compresi in questo elenco sono stati eseguiti sulla versione precedente; la logica PHP che verificano non è cambiata.
 
 ---
 
@@ -567,7 +489,7 @@ The product the site's communication revolves around is **Foliarium**, a managem
 
 Most software-house websites rely on generic templates or on CMSs that fragment control over the code. Building a bespoke site serves the goal of demonstrating that native web programming (**HTML5, CSS3, Vanilla JavaScript, PHP and MySQL/MariaDB**) is enough to obtain:
 
-1. a distinctive aesthetic ("Warm Archive") consistent with the subject matter;
+1. a distinctive aesthetic ("Map and route", §3.2) consistent with the subject matter;
 2. a light network payload, with a single stylesheet and a single JavaScript file;
 3. compliance with W3C validation and with the basic usability and accessibility rules covered in the course.
 
@@ -579,23 +501,23 @@ The site is built on **6 content pages**, served by PHP, plus **1 server-side sc
 
 | File | Role |
 | :--- | :--- |
-| `index.php` | **Home.** Studio vision, manifesto, summary metrics, case study preview, approach section, closing call to action. |
+| `index.php` | **Home.** The route of a property across an illustrative cadastral map in four stops, the Savona figures, the comparison between paper and Foliarium, the intended users, the studio, invitation to the demo. |
 | `chi-siamo.php` | **Studio profile.** The philosophy of vertical development, the three guiding values, founder profile, technology stack, future prospects. |
 | `foliarium.php` | **Product page.** Foliarium's features (fuzzy search, property tree, audit trail, report export), system requirements, licences and support packages. |
-| `caso-studio.php` | **Case study: State Archive of Savona.** Quantitative results (69 municipalities, 12,000+ land registry entries, 8,500+ owners), "before and after" comparison, project phases. |
-| `contatti.php` | **Contact and demo.** Four-step guide, contact form with consent to data processing, accordion FAQ. |
+| `caso-studio.php` | **Case study: State Archive of Savona.** Quantitative results (69 municipalities, 12,000+ land registry entries, 8,500+ owners), comparison between working on paper and with Foliarium, six project phases. |
+| `contatti.php` | **Contact and demo.** Four-step guide, contact form with consent to data processing, frequently asked questions. |
 | `privacy.php` | **Privacy notice.** Data collected, purposes, legal basis, retention, data subject rights, cookie section. |
-| `nav.php` | Include: navigation bar, generated from a PHP array that automatically marks the current item. |
+| `nav.php` | Include: logo and menu fixed at the bottom, generated from a PHP array that automatically marks the current page. |
 | `footer.php` | Include: footer shared by every page. |
 | `invia-contatto.php` | **Backend.** Receives the form POST, validates, inserts into the database with a prepared statement, returns the outcome page. |
 | `archivio.php` | **Reserved area.** Password-protected service screen: list of requests, manual insertion, editing and deletion (§5.7). |
 | `config-db.esempio.php` | Template for the connection parameters. The real file, `config-db.php`, is not in the repository: it is created by copying this one (§5.5). |
 | `config-admin.php` | Hash of the reserved area password, isolated like the database parameters. |
 | `crea_db.sql` | DDL script creating the database and the table. |
-| `style.css` | Single stylesheet for the whole site (1,518 lines, ~60 KB). |
-| `main.js` | Client-side behaviours (63 lines). |
-| `fonts/` | The two typefaces in WOFF2 format (8 files, 300 KB). |
-| `img/` | Product screenshots and the video poster frame, with instructions in `LEGGIMI.md`. |
+| `style.css` | Single stylesheet for the whole site (528 lines). |
+| `main.js` | Route on the home page map (99 lines). |
+| `fonts/` | The two typefaces in WOFF2 format (2 files, 46 KB) with their OFL licences. |
+| `img/` | Product screenshots, the home page map and the video poster frame, with instructions in `LEGGIMI.md`. |
 | `video/` | The demo video in its two encodings (§3.5). |
 
 ### 2.1 Why PHP on the content pages too
@@ -608,7 +530,7 @@ The six content pages contain no application logic, but carry the `.php` extensi
 <?php include 'nav.php'; ?>
 ```
 
-Navigation bar and footer therefore exist in **a single copy**. The menu item matching the current page is highlighted by comparing the `$active` variable against the keys of the array that describes the menu:
+Menu and footer therefore exist in **a single copy**. The menu item matching the current page is highlighted by comparing the `$active` variable against the keys of the array that describes the menu:
 
 ```php
 $navItems = [
@@ -617,7 +539,7 @@ $navItems = [
   /* ... */
 ];
 foreach ($navItems as $key => $item) {
-  /* class="active" when $active === $key */
+  /* aria-current="page" when $active === $key */
 }
 ```
 
@@ -633,93 +555,34 @@ The code is written entirely by hand, without WYSIWYG editors and without CSS fr
 
 The entire content of each page is wrapped in `<main id="contenuto">`: this defines the main *landmark* and makes the skip link described in §6 work.
 
-### 3.2 The "Warm Archive" design system
+### 3.2 The "Map and route" design system
 
-Palette and typography are defined with **CSS variables** (custom properties) collected in `:root`, so that a change of shade propagates across the whole site by editing a single line:
+In December 2026 the layout was redone from scratch: the previous look, "Warm Archive" (parchment, ink and gold), is no longer in use. The guiding idea is what Foliarium does: following a property through the land registry. The home page opens on an illustrative cadastral map and, on scrolling, the view follows a line through four stops: record, search, reconstruct, deliver.
 
-* **Colours:** parchment backgrounds (`--parchment: #F4EFE4`, `--cream: #F9F6EF`), ink text and containers (`--ink: #1E150A`), golden accents (`--gold: #B8821A`), archive green for confirmations (`--green: #1A3A28`).
-* **Typography:** *Cormorant Garamond* for display headings and *Libre Baskerville* for body text, both from Google Fonts; *Trebuchet MS / Calibri* in letter-spaced uppercase for labels and micro-copy.
+The values are collected as **CSS variables** in `:root`:
 
-The two typefaces were initially loaded with an `@import` from `fonts.googleapis.com`. That was the **only request to a third-party domain** in the entire site, and it is not a technical detail: every visit disclosed the user's IP address to an external server, without their being informed and without any way to object.
+* **Colours:** solid fields, one per subject: saffron (`#f7ac12`) for Foliarium, sky (`#a7d4ea`) for Savona, coral (`#f4806f`) for the studio, aubergine (`#3a0f33`) for the demo request and the menu. Text is `#2b0a26`, white on aubergine.
+* **Typography:** *Gloock* for headings and *Figtree* for body text, both under the SIL OFL licence.
 
-The WOFF2 files were therefore **downloaded and self-hosted**, under `fonts/`, and the `@import` was replaced by eight `@font-face` declarations:
+The typefaces are **self-hosted**, under `fonts/`: two WOFF2 files, 46 KB in all, in the `latin` subset only. The site makes **no request to any external domain**: that is the premise of §6.6. The `font-display: swap` directive shows the text immediately in the fallback face.
 
-```css
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('fonts/cormorant-garamond-400.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, /* ... */;
-}
-```
-
-Only the eight weights actually used by the stylesheet are included, and only the `latin` subset, which covers accented Italian and typographic punctuation: 300 KB in total. The four characters used in the pages that fall outside that subset (`→ ● ○ ★`) fall back to the system font, exactly as they did before, because no subset served by Google contained them either.
-
-The `font-display: swap` directive shows the text immediately in the fallback face and swaps it once loading completes, avoiding the blank interval that the default behaviour would produce.
-
-The site today makes **no request to any external domain**: that is the premise which makes §6.6 possible.
-
-As described in §6.2, the brand gold is used for rules, borders and backgrounds, whereas **as a text colour** the stylesheet falls back on two variants calibrated for the background, because the original shade did not reach the required minimum contrast.
-
-The design system also covers the **class names**. In the first draft each page had christened identical components in its own way: the same card grid appeared under eleven different names (`.ph-grid`, `.val-grid`, `.feat-grid`, `.lic-grid`, `.ris-grid`…), the eyebrow above the heading under just as many (`.ph-num`, `.vn`, `.feat-n`, `.ris-n`…), and the highlighted card was marked variously `.active`, `.dark`, `.featured`, `.after` or — on *chi siamo* — by a `:nth-child(2)` that depended on its position in the grid. The stylesheet paid for that translation in every rule, in the form of selector lists five or six entries long.
-
-Repeated components now have a single name each: `.card-grid` (with `.card-grid-2` for two-column grids), `.label-sm` for the eyebrow — the same idea as `.label`, one step smaller — `.card-dark` for the dark variant, `.card-price` for the display-face figure, `.note-box` for the panel on a faint gold background. The classes that say *what* an element is, and not merely how it is coloured, have been kept (`.active` for the phase under way, `.before` and `.after` for the before/after comparison), while the purely descriptive ones (`.dark`, `.featured`) are gone. The section names also stay (`.valori`, `.problema`, `.faq`…): they group several sections under a shared background, but they describe the content, and replacing them with classes such as `.sfondo-crema` would move into the HTML a decision that belongs to the stylesheet.
-
-The consolidation made visible a dependency on specificity that the long names had kept hidden. `.ph-card.active` (two classes) beat `.ph-card` (one) regardless of position in the file; `.card-dark` on its own would instead lose against the background each page assigns to its own card, declared further down. The two rules that paint the dark card are therefore written starting from the grid that contains it, `.card-grid .card-dark`, which supplies exactly the missing step of specificity. The same holds for the eyebrow: being a `<p>`, it loses against the rule that colours every paragraph of the card, and wherever that rule exists the colour has to be declared one level deeper.
+Components have a single name across all pages: `.fascia` for sections, `.due` for two columns, `.listino` for prices, `.tragitto` for sequential steps, `.modulo` and `.campo` for forms. The classes `.zafferano`, `.cielo`, `.corallo`, `.melanzana` and `.tinta` assign the background.
 
 ### 3.3 Non-linear layout
 
-The requirement for a layout that is not merely linear is met by three techniques, all of them outside the document's normal flow:
+1. **Still map, moving stops.** `.scena` uses `position: sticky` and fills the screen; the cards in `.sopra` scroll in front of it thanks to a negative margin equal to its height.
+2. **Menu at the bottom.** `.dock` uses `position: fixed` and is the same on phone and desktop: five items always visible, with no collapsible panel. `scroll-padding-bottom` prevents it from covering the focused element.
+3. **CSS grids** for the two- and three-column sections, the price list and the vertical route of the phases.
 
-1. **Pinned navigation bar:** `#nav` uses `position: fixed; top: 0; left: 0; right: 0; z-index: 200`, staying visible while scrolling.
-2. **Asymmetric CSS Grid layouts:** the hero and the case study use columns of different widths (`grid-template-columns: 1fr 400px`) and `gap: 1px` grids over a coloured background, producing the effect of archival "boxes" separated by a hairline. The stylesheet contains 13 grid contexts in all: there were 18 before the consolidation described in §3.2 reduced eleven card grids to one.
-3. **"Before and after" comparison:** in `caso-studio.php`, two columns in inverted contrast (parchment against ink) set the manual process alongside the digitised one.
-
-To these are added `position: absolute` elements used as decoration (the watermark letter "A" in the hero, the timeline dots).
+The map is the file `img/mappa-percorso.svg`, generated once by `no_zip/genera-mappa.js` and embedded in the page: it does not reproduce a real cadastral sheet, and the page says so.
 
 ### 3.4 Responsive behaviour: a mobile-first stylesheet
 
-The stylesheet is written **mobile-first**: the base rules describe the narrow screen, and a single breakpoint at `961px` introduces the desktop layout through `@media (min-width: 961px)`.
+The stylesheet is written **mobile-first**: the base rules describe the narrow screen and the wide layout arrives at `861px` with `@media (min-width: 861px)`. Minor breakpoints concern single components: the comparison table, the form fields, the menu, the scrolling hint in the reserved area. Each `@media` block sits next to the components it concerns.
 
-Concretely, every grid starts as a single column:
+The `861px` threshold is repeated in `main.js`, which on phones centres the map above the card instead of beside it.
 
-```css
-.card-grid {
-  display: grid; grid-template-columns: 1fr;
-  gap: 24px; background: var(--border);
-}
-```
-
-and the multiple columns arrive from the section's desktop block:
-
-```css
-@media (min-width: 961px) {
-  .card-grid { grid-template-columns: repeat(3,1fr); gap: 2px; }
-}
-```
-
-The `@media` blocks are not gathered at the end of the file but placed **at the end of the section they concern** — one for the shared grids, one for the footer, one for each page — so that the desktop variant of a component reads next to its base definition.
-
-The horizontal padding of the full-width bands is centralised in a variable, redeclared just once for desktop:
-
-```css
-:root { --pad-x: 20px; }
-@media (min-width: 961px) {
-  :root { --pad-x: clamp(24px, 5vw, 72px); }
-}
-```
-
-Twelve rules (navigation bar, sections, bands, footer, page headers, reserved area) use `var(--pad-x)`: the page margin is changed in a single place.
-
-#### Why not a corrective `max-width` layer
-
-The previous arrangement defined the desktop layout in the base rules and corrected it downstream with a `@media (max-width: 960px)` block that pushed every grid back to a single column. That block needed **nine `!important` declarations** to win against the rules it was undoing, and that is a structural flaw rather than a cosmetic one: `!important` bypasses specificity, so a targeted rule loses against a generic rule declared after it.
-
-The concrete case that surfaced in this project: the footer column headings are governed by `.footer-col h2 { font-size: 10px }`, but the corrective layer contained `h2 { font-size: clamp(28px, 6vw, 36px) !important }`. On narrow screens the latter won, and the labels "Studio", "Prodotti", "Contatti" were rendered at 28px instead of 10px — visible only below 960px. With the layer removed, the specific rule applies again and the defect disappears with no targeted fix.
-
-No layout `!important` remains in the stylesheet today: the only three survivors are the idiomatic ones inside the `prefers-reduced-motion` block, where their whole purpose is to override any animation declared elsewhere.
+The only `!important` declarations are those in the `prefers-reduced-motion` block, where they override any animation declared elsewhere.
 
 ### 3.5 Multimedia content: the demo video
 
@@ -738,25 +601,19 @@ The product page hosts a one-minute-eighteen video showing Foliarium at work: th
 
 To read the duration the browser asks for `Range: bytes=0-`, and the server sends everything. A megabyte and a half downloaded by someone who never watches the video is a megabyte and a half wasted, and on shared hosting it is bandwidth that costs money. With `preload="none"` only the poster frame loads (67 KB) and the file arrives on the first click of *Play*. The price is that the total duration appears only after playback starts: hence it is stated in the caption.
 
-The product page therefore weighs **352 KB** on load, against the 183 KB of a page with no images: the video costs nothing until it is asked for.
+The product page therefore weighs **352 KB** on load, against the 183 KB of a page with no images (measured on the previous layout): the video costs nothing until it is asked for.
 
-**Accessibility.** The controls are the native ones of `<video controls>`, for the same reason the menu and the FAQ are `<button>` rather than `<div>` (§6.1): they are already in the tab order, they respond to `Space` and to the arrow keys, and they are announced correctly without a line of JavaScript. The video is silent, so the captions criterion (WCAG 1.2.2) does not apply; the one on an alternative for time-based media (1.2.1) does, and it is met with a step-by-step description inside a `<details>` element in the caption — operable from the keyboard and without JavaScript, and useful to anyone who merely reads the page. There is no autoplay and no loop, `width` and `height` are declared against layout shift, and the poster avoids a black rectangle.
+**Accessibility.** The controls are the native ones of `<video controls>`, for the same reason the frequently asked questions are native `<details>` elements (§6.1): they are already in the tab order, they respond to `Space` and to the arrow keys, and they are announced correctly without a line of JavaScript. The video is silent, so the captions criterion (WCAG 1.2.2) does not apply; the one on an alternative for time-based media (1.2.1) does, and it is met with a step-by-step description inside a `<details>` element in the caption — operable from the keyboard and without JavaScript, and useful to anyone who merely reads the page. There is no autoplay and no loop, `width` and `height` are declared against layout shift, and the poster avoids a black rectangle.
 
 **The trim.** The original recording ran 84 seconds and in its final moments moved from the statistics screen to user management, where a personal email address is legible. The published video stops at 78.2 seconds: it closes on the charts, which is also a better ending, and it does not publish a private contact detail on an indexable page.
-
-**In the stylesheet** the video introduced no new component: the rule that dressed the screenshots became `.shot img, .shot video`, because it is the same figure with a different medium. It is the discipline described in §3.2.
 
 ---
 
 ## 4. CLIENT SIDE: VANILLA JAVASCRIPT
 
-`main.js` contains three behaviours, written in ES6+ JavaScript without libraries.
+`main.js` is loaded by the home page only and contains one behaviour, written in ES6+ JavaScript without libraries: the route on the map. On every scroll it works out which stop is at the centre of the screen, pans and zooms the map accordingly, extends the line and colours the parcels it has reached. The computation goes through `requestAnimationFrame`, so it runs at most once per frame.
 
-* **Navigation menu (mobile).** The button opens and closes the list of links, updating the `aria-expanded` attribute; the `Esc` key closes the menu and returns focus to the button that opened it.
-* **Navigation bar shadow on scroll.** A `scroll` listener adds the `.scrolled` class to `#nav` beyond 20 px, visually detaching the bar from the content.
-* **Accordion FAQ.** Clicking a question closes the other answers; opening is animated on the `max-height` property and communicated to assistive technologies through `aria-expanded`.
-
-Both interactive controls are native **`<button>` elements**: the reasoning is discussed in §6.1.
+Without JavaScript the map shows the whole route and all the text remains readable. The menu and the frequently asked questions use native HTML elements and need no script.
 
 ---
 
@@ -944,53 +801,39 @@ Accessibility was treated as a project requirement rather than as a finishing to
 
 ### 6.1 Interactive controls operable from the keyboard
 
-The collapsible menu and the FAQ accordion were initially `<div>`s with an `onclick` handler. A `<div>` cannot be reached with `Tab` and does not respond to `Enter` or `Space`: both controls worked with the mouse only. Adding `role="button"` and `tabindex="0"` to the menu element alone actually made things worse, because it made a screen reader announce the element as a button without making it genuinely operable.
+All controls are native elements: links, buttons, fields and, for the frequently asked questions, `<details>` with `<summary>`. They are already in the tab order, respond to `Enter` and `Space` and communicate their open or closed state on their own, with no ARIA attributes to keep in step. Each question is wrapped in an `<h3>`, so that the list can also be traversed by headings.
 
-Both were rewritten as native **`<button type="button">`** elements. A native button is already in the tab order, responds to `Enter` and `Space` with no extra code, is announced correctly and receives the system focus styles. The open state is exposed with `aria-expanded`, and `aria-controls` ties the control to the block it governs:
-
-```html
-<button type="button" class="faq-trigger"
-        aria-expanded="false" aria-controls="faq-a1">
-  <span>Quanto tempo ci vuole per installare Foliarium?</span>
-  <span class="faq-toggle" aria-hidden="true">+</span>
-</button>
-```
-
-The `+` sign that rotates into `×` is decorative and would duplicate the information already carried by `aria-expanded`: it is therefore marked `aria-hidden="true"`. Each question is moreover wrapped in an `<h3>`, so that the FAQ list can also be traversed by navigating through headings.
-
-When an answer is closed, besides `max-height: 0` it also receives `visibility: hidden`, with the transition delayed to the end of the animation: the text does not stay readable to screen readers while `aria-expanded` declares the block closed.
+The current page is marked in the menu with `aria-current="page"`. The home page map is decorative (`aria-hidden="true"`): what it tells is written out in the cards.
 
 ### 6.2 Colour contrast
 
-Automated analysis initially reported **200 violations** of WCAG 2.1 AA contrast (1.4.3), spread across all five pages. There were three causes:
+Text to background ratios, computed with the WCAG formula (required minimum 4.5:1):
 
-| Cause | Measured ratio | Required |
-| :--- | :--- | :--- |
-| Gold `#B8821A` as text on parchment (all the small-caps labels) | 2.93:1 | 4.5:1 |
-| Semi-transparent ivory text on a dark background with too low an opacity (footer at `.25`) | 2.07:1 | 4.5:1 |
-| Ivory text on the gold button | 3.30:1 | 4.5:1 |
+| Pair | Ratio |
+| :--- | :--- |
+| Text on white | 17.8:1 |
+| Text on saffron | 9.2:1 |
+| Text on coral | 6.9:1 |
+| Text on sky | 11.2:1 |
+| Text on light tint | 16.0:1 |
+| White on aubergine | 16.2:1 |
+| Error red on white | 7.5:1 |
+| Placeholder text in fields | 6.6:1 |
 
-The fixes preserved the visual identity instead of flattening the palette:
-
-* the brand gold `--gold` is unchanged for **rules, borders, dots and backgrounds**, where the text contrast criterion does not apply;
-* for **text**, two variants calibrated for the background were introduced: `--gold-text: #845C10` on light backgrounds (4.84:1 minimum) and `--gold-on-dark: #C9942B` on dark ones (5.93:1 minimum);
-* the opacities of light text on dark backgrounds were raised to the lowest value that satisfies the criterion (0.62 on ink, 0.72 on archive green);
-* the gold button now has ink-coloured text (5.35:1), the same treatment already used by the other labels on gold.
-
-Afterwards the violations detected are **0** on every page and at both viewport widths.
+Field borders reach 4.5:1, above the 3:1 required of interface elements. Analysis with axe-core reports no violations on any page at 1440 and 390 px.
 
 ### 6.3 Structure, landmarks and skip link
 
 The content of each page is wrapped in `<main id="contenuto">`; together with `<nav>` and `<footer>` this guarantees that no portion of the page falls outside a landmark, and lets screen reader users jump straight to the content.
 
-The first tab stop on every page is a **skip link**, hidden off-screen with `transform: translateY(-120%)` and revealed by `.skip-link:focus`. Without it, a keyboard user would have to traverse the entire menu on every page before reaching the text.
+The first tab stop on every page is a **skip link**, hidden off-screen and revealed by `.salta:focus`. Without it, a keyboard user would have to traverse the entire menu on every page before reaching the text.
 
 The heading hierarchy is continuous across all pages: a single `<h1>`, `<h2>` sections, `<h3>` blocks, with no skipped levels.
 
 ### 6.4 Focus, motion and the form
 
-* **Visible focus.** A single `:focus-visible` rule applies a gold outline to every actionable element, with a lighter variant on dark backgrounds. The form fields had `outline: none` and entrusted the focus signal to the border colour alone: that declaration was removed.
-* **Motion.** The entrance animations and the smooth scrolling are wrapped in `@media (prefers-reduced-motion: no-preference)`; anyone who has asked for less motion in their system settings gets the site without transitions.
+* **Visible focus.** A single `:focus-visible` rule applies an aubergine outline to every actionable element, saffron on dark backgrounds. The form fields had `outline: none` and entrusted the focus signal to the border colour alone: that declaration was removed.
+* **Motion.** Anyone who has asked for less motion in their system settings gets the site without transitions, and the home page map jumps from one stop to the next instead of scrolling.
 * **Form.** Labels are tied to fields through `for`/`id`. The message field, mandatory server-side, now also carries the `required` attribute, so the error is flagged by the browser before submission instead of costing a page change. In the contact details panel some `<label>`s were being used as decorative text, with no control to label: they were replaced by `<span>`s.
 
 ### 6.5 W3C validation
@@ -1056,16 +899,17 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 | Video request with a `Range` header | `206 Partial Content`, so the progress bar works | Passed |
 | Browser without proprietary codecs | Falls back to WebM and plays | Passed |
 
-### 7.2 Verifying the move to mobile-first
+### 7.2 Verifying the new layout
 
-Rewriting the stylesheet was not supposed to change anything on screen. To demonstrate it, full-page screenshots of the five pages were captured at `390`, `768`, `960`, `961` and `1440` px before and after the change, and compared pixel by pixel:
+On the "Map and route" layout the following were checked locally, with PHP 8.3 and MariaDB:
 
-* at `961` and `1440` px the images came out **identical**, confirming that the desktop layout is unchanged;
-* at `390`, `768` and `960` px the only measured difference concerns the height of the footer, which is exactly the fix described in §3.4; the height of every other element stayed the same.
+* W3C validation with neither errors nor warnings on the HTML of all pages, including the form error page and the reserved area views, and on the stylesheet;
+* no axe-core violations at 1440 and 390 px and no horizontal scrolling at 1440, 390 and 320 px;
+* no request to external domains on load;
+* the home page route through its four stops, the menu, the preselected category in the form;
+* form submission, email and consent errors, login, insertion, editing, deletion and logout in the reserved area.
 
-The absence of horizontal scrolling was also verified from `320` to `1920` px.
-
-The same method was applied to the class-name consolidation described in §3.2, which by definition was not supposed to change anything on screen: twenty-eight full-page screenshots (the seven pages at four widths) were compared pixel by pixel before and after, and came out **all identical**, together with the two state screenshots — FAQ open and mobile menu open — and the three extreme widths. The first comparisons had instead reported real differences, all of them caused by rules that had lost the specificity contest: they were the guide for correcting the consolidation before considering it finished.
+The cases in §7.1 not included in this list were run on the previous version; the PHP logic they verify has not changed.
 
 ---
 

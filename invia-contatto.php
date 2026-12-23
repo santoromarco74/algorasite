@@ -101,45 +101,43 @@ if ($nome === '' || $messaggio === '') {
 <link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4EFE4">
+<meta name="theme-color" content="#3a0f33">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
 
 <?php include 'nav.php'; ?>
 
 <main id="contenuto">
 
-<section class="esito-section">
-  <div class="esito-card">
+<section class="servizio">
+  <div class="w">
+  <div class="riquadro">
     <?php if ($successo): ?>
-      <p class="label msg-success">Messaggio ricevuto</p>
-      <h1 class="mt-10">Grazie, <?= htmlspecialchars($nome, ENT_QUOTES, 'UTF-8') ?>!</h1>
-      <p class="mt-15 text-mid">
+      <h1>Grazie, <?= htmlspecialchars($nome, ENT_QUOTES, 'UTF-8') ?>!</h1>
+      <p>
         La tua richiesta<?= $ente !== '' ? ' per ' . htmlspecialchars($ente, ENT_QUOTES, 'UTF-8') : '' ?>
         è stata registrata correttamente.
       </p>
-      <p class="mt-10 text-mid">
+      <p>
         Ti rispondiamo all'indirizzo
         <em><?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?></em>
         entro 24 ore lavorative.
       </p>
-      <a href="index.php" class="btn btn-dark mt-25">Torna alla home</a>
+      <a href="index.php" class="btn">Torna alla home</a>
     <?php else: ?>
-      <p class="label msg-error">Invio non riuscito</p>
-      <h1 class="mt-10">Si è verificato un problema</h1>
-      <p class="mt-15 text-mid"><?= htmlspecialchars($errore, ENT_QUOTES, 'UTF-8') ?></p>
-      <a href="contatti.php" class="btn btn-outline mt-25">Torna al modulo</a>
+      <h1>La richiesta non è partita</h1>
+      <p><?= htmlspecialchars($errore, ENT_QUOTES, 'UTF-8') ?></p>
+      <a href="contatti.php" class="btn vuoto">Torna al modulo</a>
     <?php endif; ?>
+  </div>
   </div>
 </section>
 
 </main>
 
 <?php include 'footer.php'; ?>
-
-<script src="main.js"></script>
 </body>
 </html>

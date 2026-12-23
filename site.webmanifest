@@ -5,8 +5,8 @@
   "lang": "it",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F4EFE4",
-  "theme_color": "#F4EFE4",
+  "background_color": "#ffffff",
+  "theme_color": "#3a0f33",
   "icons": [
     { "src": "img/marchi/favicon-32.png",     "sizes": "32x32",   "type": "image/png" },
     { "src": "img/marchi/apple-touch-icon.png","sizes": "180x180", "type": "image/png" },
