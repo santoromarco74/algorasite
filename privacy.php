@@ -49,26 +49,28 @@ $active = 'privacy';
 <link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4EFE4">
+<meta name="theme-color" content="#3a0f33">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
 
 <?php include 'nav.php'; ?>
 
 <main id="contenuto">
 
-<header class="doc-hero">
-  <p class="label">Informativa</p>
-  <h1>Privacy<br><em>e trattamento dei dati.</em></h1>
-  <p class="doc-lead">Questa pagina spiega quali dati personali raccogliamo attraverso il sito, perché li raccogliamo, per quanto tempo li conserviamo e quali diritti puoi esercitare. È redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679.</p>
-  <p class="doc-date">Ultimo aggiornamento: dicembre 2026</p>
+<header class="testata tinta">
+  <div class="w">
+  <h1>Informativa privacy</h1>
+  <p class="grande">Questa pagina spiega quali dati personali raccogliamo attraverso il sito, perché li raccogliamo, per quanto tempo li conserviamo e quali diritti puoi esercitare. È redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679.</p>
+  <p class="stacco">Ultimo aggiornamento: dicembre 2026</p>
+  </div>
 </header>
 
-<section class="doc">
-  <div class="doc-body">
+<section class="fascia">
+  <div class="w">
+  <div class="documento">
 
     <h2>1. Titolare del trattamento</h2>
     <p>Il titolare del trattamento è <span class="da-compilare">[ragione sociale e forma giuridica]</span>, con sede in <span class="da-compilare">[indirizzo completo]</span>, Savona (Liguria), partita IVA 01925090092.</p>
@@ -81,8 +83,8 @@ $active = 'privacy';
          contenuto: sotto i 390px sfonderebbe la pagina. Il contenitore la
          rende scorrevole, ed e' raggiungibile da tastiera (tabindex="0")
          perche' altrimenti chi non usa il mouse non potrebbe scorrerla. -->
-    <div class="doc-table-scroll" role="region" tabindex="0" aria-labelledby="tab-dati-cap">
-    <table class="doc-table">
+    <div class="scorre" role="region" tabindex="0" aria-labelledby="tab-dati-cap">
+    <table>
       <caption id="tab-dati-cap">Dati raccolti dal modulo di contatto</caption>
       <thead>
         <tr><th scope="col">Dato</th><th scope="col">Obbligatorio</th><th scope="col">Perché lo chiediamo</th></tr>
@@ -109,7 +111,7 @@ $active = 'privacy';
 
     <h2>5. A chi vengono comunicati</h2>
     <p>I dati non vengono diffusi né ceduti a terzi per finalità commerciali. Possono essere trattati, per nostro conto e su nostra istruzione, dai soggetti che ci forniscono servizi tecnici, nominati responsabili del trattamento ai sensi dell'articolo 28 del Regolamento:</p>
-    <ul class="doc-list">
+    <ul>
       <li><strong>VHosting Solution s.r.l.</strong>, che ospita il sito e il database su cui le richieste vengono salvate;</li>
       <li><strong>VHosting Solution s.r.l.</strong>, attraverso cui viene inviata la risposta.</li>
     </ul>
@@ -123,7 +125,7 @@ $active = 'privacy';
 
     <h2>7. I tuoi diritti</h2>
     <p>In relazione ai dati che ti riguardano puoi in ogni momento chiedere:</p>
-    <ul class="doc-list">
+    <ul>
       <li>di <strong>accedere</strong> ai dati e ottenerne una copia (articolo 15);</li>
       <li>di <strong>rettificarli</strong> se inesatti o incompleti (articolo 16);</li>
       <li>di <strong>cancellarli</strong> (articolo 17);</li>
@@ -138,12 +140,11 @@ $active = 'privacy';
     <p>Se cambieranno le modalità di trattamento, aggiorneremo questa pagina e ne modificheremo la data di ultimo aggiornamento indicata in apertura.</p>
 
   </div>
+  </div>
 </section>
 
 </main>
 
 <?php include 'footer.php'; ?>
-
-<script src="main.js"></script>
 </body>
 </html>

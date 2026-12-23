@@ -15,7 +15,7 @@ la cercano anche senza che sia dichiarata.
 ## Come è stata ricavata la variante monocromatica
 
 Il marchio ufficiale è blu navy e rame. Nessuno dei due colori appartiene alla
-palette del sito (pergamena, inchiostro, oro, verde archivio): inserito così
+palette del sito (melanzana, zafferano, corallo, cielo): inserito così
 com'è nella barra di navigazione, sembrerebbe il marchio di un'altra azienda
 appoggiato sopra questo sito. La strada consueta in questi casi non è cambiare
 il marchio, ma affiancargli una variante monocromatica per gli usi in cui il
@@ -38,15 +38,14 @@ Il procedimento, riproducibile:
 
 ## Perché `currentColor` e non due file
 
-Il marchio compare su fondo pergamena nella barra e su fondo inchiostro nel piè
-di pagina. Invece di tenere due file da mantenere allineati, l'SVG dichiara
+Il marchio compare nella targa in alto a sinistra e nel piè di pagina. L'SVG dichiara
 `fill="currentColor"`: eredita il colore del testo che lo circonda, esattamente
 come fa il lettering accanto.
 
 Perché funzioni, l'elemento contenitore deve avere un colore dichiarato. Nella
-barra il marchio sta dentro un `<a>`, e senza una regola esplicita erediterebbe
+targa il marchio sta dentro un `<a>`, e senza una regola esplicita erediterebbe
 il **blu predefinito dei collegamenti** — proprio il colore che si voleva
-evitare. Per questo `.nav-logo` porta `color: var(--ink)`.
+evitare. Per questo il foglio di stile dichiara `a { color: inherit; }`.
 
 Per la stessa ragione l'SVG viene **incorporato nella pagina** con `readfile()`
 invece che richiamato con `<img>`: un'immagine esterna non può ereditare il
@@ -56,19 +55,11 @@ colore del contesto.
 
 L'SVG porta `aria-hidden="true"`: il marchio è decorativo, il nome dello studio
 è già presente come testo accanto ed è quello che i lettori di schermo devono
-annunciare. Il collegamento alla home si annuncia come "ALGORA STUDIO", non
+annunciare. Il collegamento alla home si annuncia come "Algora Studio", non
 come "logo".
 
-## Marchio Foliarium: ancora da inserire
+## Marchio Foliarium
 
-Il file a colori è in questa cartella ma non è usato dalle pagine. Verde scuro
-e oro sono compatibili con la palette, quindi qui non serve una variante
-monocromatica; il problema è un altro: il marchio è molto ricco (libro,
-rilegatura decorata, dissolvenza in quadretti, penna, mappa) e a misura ridotta
-diventa una macchia. Va usato **grande, nella testata della scheda prodotto**,
-dove ha spazio per leggersi, e va ritagliato il fondo chiaro incorporato.
-
-Il suo sottotitolo "gestione digitale archivi catastali storici" ripete quello
-che la pagina già dice a parole: dentro un'immagine quel testo non è
-selezionabile né leggibile da un lettore di schermo, quindi va preferita la
-versione con il solo simbolo e nome, se disponibile.
+`foliarium-logo.png` è la versione ritagliata di `logo_foliarium1.png`. Il
+layout attuale non la mostra: la scheda prodotto porta il nome e il motto come
+testo. I due file restano a disposizione.

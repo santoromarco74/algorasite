@@ -1,34 +1,27 @@
 <?php
 // Richiede $active impostata dalla pagina chiamante prima dell'include
-// (valori: 'home', 'chi-siamo', 'foliarium', 'caso-studio', 'contatti';
-//  stringa vuota per le pagine che nel menu non compaiono, come l'area
-//  riservata e la pagina di esito del modulo)
+// (valori: le chiavi di $navItems; stringa vuota o altro per le pagine che
+//  nel menu non compaiono, come la privacy e l'area riservata).
 $navItems = [
   'home'        => ['href' => 'index.php',       'label' => 'Home'],
-  'chi-siamo'   => ['href' => 'chi-siamo.php',    'label' => 'Chi siamo'],
-  'foliarium'   => ['href' => 'foliarium.php',    'label' => 'Foliarium'],
-  'caso-studio' => ['href' => 'caso-studio.php',  'label' => 'Caso Studio'],
+  'foliarium'   => ['href' => 'foliarium.php',   'label' => 'Foliarium'],
+  'caso-studio' => ['href' => 'caso-studio.php', 'label' => 'Savona'],
+  'chi-siamo'   => ['href' => 'chi-siamo.php',   'label' => 'Studio'],
+  'contatti'    => ['href' => 'contatti.php',    'label' => 'Demo', 'classe' => 'demo'],
 ];
 ?>
-<nav id="nav">
-  <a href="index.php" class="nav-logo">
-    <?php /* Il marchio e' incorporato nella pagina invece che richiamato con
-             <img>: solo cosi' il suo fill="currentColor" puo' ereditare il
-             colore del testo circostante. Il file resta unico e condiviso. */ ?>
-    <span class="nav-logo-marchio"><?php readfile(__DIR__ . '/img/marchi/algora-marchio.svg'); ?></span>
-    <span class="nav-logo-testo">
-      <span class="brand">ALGORA</span>
-      <span class="sub">STUDIO</span>
-    </span>
+<nav aria-label="Principale">
+  <a href="index.php" class="logo targa">
+    <?php /* Il marchio e' incorporato e non richiamato con <img>: solo cosi'
+             il suo fill="currentColor" eredita il colore del testo. */ ?>
+    <?php readfile(__DIR__ . '/img/marchi/algora-marchio.svg'); ?>
+    <span>Algora Studio</span>
   </a>
-  <ul class="nav-links" id="navLinks">
-    <?php foreach ($navItems as $key => $item): ?>
-    <li><a href="<?= $item['href'] ?>"<?= $active === $key ? ' class="active"' : '' ?>><?= $item['label'] ?></a></li>
-    <?php endforeach; ?>
-    <li><a href="contatti.php" class="nav-cta<?= $active === 'contatti' ? ' active' : '' ?>">Contatti</a></li>
-  </ul>
-  <button type="button" class="nav-burger" id="navToggle"
-          aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="dock">
+    <ul>
+      <?php foreach ($navItems as $chiave => $voce): ?>
+      <li><a href="<?= $voce['href'] ?>"<?= isset($voce['classe']) ? ' class="' . $voce['classe'] . '"' : '' ?><?= $active === $chiave ? ' aria-current="page"' : '' ?>><?= $voce['label'] ?></a></li>
+      <?php endforeach; ?>
+    </ul>
+  </div>
 </nav>

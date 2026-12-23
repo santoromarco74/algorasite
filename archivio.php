@@ -320,42 +320,38 @@ if ($autenticato) {
 /** Campi del contatto, condivisi da inserimento e modifica. */
 function campiContatto(array $d, array $tipi): void
 { ?>
-  <div class="form-row">
-    <div class="form-group">
-      <label for="nome">Nome e cognome</label>
-      <input type="text" id="nome" name="nome" value="<?= h($d['nome']) ?>" required>
-    </div>
-    <div class="form-group">
-      <label for="ente">Ente / Studio</label>
-      <input type="text" id="ente" name="ente" value="<?= h($d['ente']) ?>">
-    </div>
+  <div class="campo">
+    <label for="nome">Nome e cognome</label>
+    <input type="text" id="nome" name="nome" value="<?= h($d['nome']) ?>" required>
   </div>
-  <div class="form-row">
-    <div class="form-group">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" value="<?= h($d['email']) ?>" required>
-    </div>
-    <div class="form-group">
-      <label for="tipo">Categoria</label>
-      <select id="tipo" name="tipo">
-        <option value="">Non indicata</option>
-        <?php foreach ($tipi as $t): ?>
-          <option<?= $d['tipo'] === $t ? ' selected' : '' ?>><?= h($t) ?></option>
-        <?php endforeach; ?>
-        <?php /* Un valore salvato in passato e non piu' in elenco resta
-                 comunque selezionabile: la modifica non deve alterarlo di
-                 nascosto. */ ?>
-        <?php if ($d['tipo'] !== '' && !in_array($d['tipo'], $tipi, true)): ?>
-          <option selected><?= h($d['tipo']) ?></option>
-        <?php endif; ?>
-      </select>
-    </div>
+  <div class="campo">
+    <label for="ente">Ente / Studio</label>
+    <input type="text" id="ente" name="ente" value="<?= h($d['ente']) ?>">
   </div>
-  <div class="form-group">
+  <div class="campo">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" value="<?= h($d['email']) ?>" required>
+  </div>
+  <div class="campo">
+    <label for="tipo">Categoria</label>
+    <select id="tipo" name="tipo">
+      <option value="">Non indicata</option>
+      <?php foreach ($tipi as $t): ?>
+        <option<?= $d['tipo'] === $t ? ' selected' : '' ?>><?= h($t) ?></option>
+      <?php endforeach; ?>
+      <?php /* Un valore salvato in passato e non piu' in elenco resta
+               comunque selezionabile: la modifica non deve alterarlo di
+               nascosto. */ ?>
+      <?php if ($d['tipo'] !== '' && !in_array($d['tipo'], $tipi, true)): ?>
+        <option selected><?= h($d['tipo']) ?></option>
+      <?php endif; ?>
+    </select>
+  </div>
+  <div class="campo largo">
     <label for="messaggio">Messaggio</label>
     <textarea id="messaggio" name="messaggio" required><?= h($d['messaggio']) ?></textarea>
   </div>
-  <div class="form-consenso">
+  <div class="consenso largo">
     <input type="checkbox" id="consenso" name="consenso" value="1"<?= $d['consenso'] ? ' checked' : '' ?>>
     <label for="consenso">Consenso al trattamento dei dati prestato dall'interessato</label>
   </div>
@@ -373,23 +369,24 @@ function campiContatto(array $d, array $tipi): void
 <link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4EFE4">
+<meta name="theme-color" content="#3a0f33">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
 
 <?php include 'nav.php'; ?>
 
 <main id="contenuto">
 
-<section class="area-riservata">
+<section class="servizio">
+  <div class="w">
 
   <?php if ($avviso !== null): ?>
     <?php /* role="status" fa annunciare il messaggio dai lettori di schermo
              appena la pagina si carica, senza rubare il focus. */ ?>
-    <p class="ar-avviso ar-avviso-<?= $avviso['tipo'] === 'errore' ? 'errore' : 'ok' ?>" role="status">
+    <p class="avviso<?= $avviso['tipo'] === 'errore' ? ' errore' : '' ?>" role="status">
       <?= h($avviso['testo']) ?>
     </p>
   <?php endif; ?>
@@ -397,41 +394,38 @@ function campiContatto(array $d, array $tipi): void
 <?php if (!$autenticato): ?>
 
   <!-- ── ACCESSO ──────────────────────────────────────────────────── -->
-  <div class="ar-accesso">
-    <p class="label">Area riservata</p>
-    <h1 class="mt-10">Archivio contatti</h1>
-    <p class="mt-15 text-mid">
+  <div class="riquadro">
+    <h1>Archivio contatti</h1>
+    <p>
       Le richieste raccolte dal modulo pubblico. L'accesso è riservato a chi gestisce il sito.
     </p>
-    <form method="POST" action="archivio.php" class="mt-25">
+    <form method="POST" action="archivio.php" class="modulo">
       <input type="hidden" name="azione" value="accedi">
-      <div class="form-group">
+      <div class="campo largo">
         <label for="password">Password</label>
         <input type="password" id="password" name="password" autocomplete="current-password" required>
       </div>
-      <button type="submit" class="form-submit">Entra</button>
+      <div class="largo"><button type="submit" class="btn">Entra</button></div>
     </form>
   </div>
 
 <?php elseif ($erroreDb !== ''): ?>
 
-  <div class="ar-accesso">
-    <p class="label msg-error">Archivio non disponibile</p>
-    <h1 class="mt-10">Nessuna connessione</h1>
-    <p class="mt-15 text-mid"><?= h($erroreDb) ?></p>
+  <div class="riquadro">
+    <h1>Archivio non disponibile</h1>
+    <p><?= h($erroreDb) ?></p>
   </div>
 
 <?php elseif ($vista === 'modifica'): ?>
 
   <!-- ── MODIFICA ─────────────────────────────────────────────────── -->
-  <div class="ar-scheda">
-    <p class="label">Richiesta n. <?= (int) $scheda['id'] ?></p>
-    <h1 class="mt-10">Modifica</h1>
-    <p class="mt-10 text-mid">
+  <div class="riquadro">
+    <h1>Modifica la richiesta n. <?= (int) $scheda['id'] ?></h1>
+    <p>
       Ricevuta il <?= h(date('d/m/Y \a\l\l\e H:i', strtotime($scheda['data_invio']))) ?>.
     </p>
 
-    <form method="POST" action="archivio.php" class="mt-25">
+    <form method="POST" action="archivio.php" class="modulo">
       <input type="hidden" name="azione" value="aggiorna">
       <input type="hidden" name="id" value="<?= (int) $scheda['id'] ?>">
       <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
@@ -447,9 +441,9 @@ function campiContatto(array $d, array $tipi): void
             'consenso'  => (int) $scheda['consenso_privacy'],
         ], $TIPI);
       ?>
-      <button type="submit" class="form-submit">Salva le modifiche</button>
+      <div class="largo"><button type="submit" class="btn">Salva le modifiche</button></div>
     </form>
-    <a href="archivio.php" class="btn btn-outline btn-block mt-15">Annulla</a>
+    <a href="archivio.php" class="btn vuoto">Annulla</a>
   </div>
 
 <?php elseif ($vista === 'elimina'): ?>
@@ -458,25 +452,24 @@ function campiContatto(array $d, array $tipi): void
   <?php /* La conferma e' una pagina a se' e non una finestra di dialogo del
            browser: funziona anche senza JavaScript, e mostra per esteso il
            dato che sta per sparire. */ ?>
-  <div class="ar-scheda">
-    <p class="label msg-error">Eliminazione</p>
-    <h1 class="mt-10">Confermi?</h1>
-    <p class="mt-15 text-mid">
+  <div class="riquadro">
+    <h1>Eliminare la richiesta n. <?= (int) $scheda['id'] ?>?</h1>
+    <p>
       Stai per eliminare definitivamente la richiesta n. <?= (int) $scheda['id'] ?>
       di <strong><?= h($scheda['nome']) ?></strong>
       (<?= h($scheda['email']) ?>), ricevuta il
       <?= h(date('d/m/Y', strtotime($scheda['data_invio']))) ?>.
       L'operazione non è reversibile.
     </p>
-    <blockquote class="ar-messaggio mt-15"><?= nl2br(h($scheda['messaggio'])) ?></blockquote>
+    <blockquote class="ar-messaggio"><?= nl2br(h($scheda['messaggio'])) ?></blockquote>
 
-    <form method="POST" action="archivio.php" class="mt-25">
+    <form method="POST" action="archivio.php" class="modulo">
       <input type="hidden" name="azione" value="elimina">
       <input type="hidden" name="id" value="<?= (int) $scheda['id'] ?>">
       <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
-      <button type="submit" class="form-submit ar-elimina">Elimina definitivamente</button>
+      <div class="largo"><button type="submit" class="btn elimina">Elimina definitivamente</button></div>
     </form>
-    <a href="archivio.php" class="btn btn-outline btn-block mt-15">Annulla</a>
+    <a href="archivio.php" class="btn vuoto">Annulla</a>
   </div>
 
 <?php else: ?>
@@ -484,9 +477,8 @@ function campiContatto(array $d, array $tipi): void
   <!-- ── ELENCO ───────────────────────────────────────────────────── -->
   <div class="ar-testata">
     <div>
-      <p class="label">Area riservata</p>
-      <h1 class="mt-10">Archivio contatti</h1>
-      <p class="mt-10 text-mid">
+      <h1>Archivio contatti</h1>
+      <p>
         <?= count($contatti) ?>
         <?= count($contatti) === 1 ? 'richiesta registrata' : 'richieste registrate' ?>.
       </p>
@@ -494,18 +486,18 @@ function campiContatto(array $d, array $tipi): void
     <form method="POST" action="archivio.php">
       <input type="hidden" name="azione" value="esci">
       <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
-      <button type="submit" class="btn btn-outline">Esci</button>
+      <button type="submit" class="btn vuoto">Esci</button>
     </form>
   </div>
 
   <?php if ($contatti === []): ?>
-    <p class="ar-vuoto">Nessuna richiesta in archivio: le prime arriveranno dal modulo di contatto.</p>
+    <p class="riquadro">Nessuna richiesta in archivio: le prime arriveranno dal modulo di contatto.</p>
   <?php else: ?>
     <?php /* La tabella non si comprime sotto una certa larghezza: su schermo
              stretto scorre orizzontalmente dentro il proprio contenitore,
              che e' focalizzabile da tastiera per poterlo scorrere senza mouse. */ ?>
-    <div class="ar-tabella-wrap" tabindex="0" role="region" aria-label="Elenco delle richieste">
-      <table class="ar-tabella">
+    <div class="scorre ar-tabella" tabindex="0" role="region" aria-label="Elenco delle richieste">
+      <table>
         <caption>Richieste di contatto, dalla più recente</caption>
         <thead>
           <tr>
@@ -524,12 +516,12 @@ function campiContatto(array $d, array $tipi): void
         <?php foreach ($contatti as $c): ?>
           <tr>
             <td><?= (int) $c['id'] ?></td>
-            <td class="ar-quando"><?= h(date('d/m/Y H:i', strtotime($c['data_invio']))) ?></td>
+            <td><?= h(date('d/m/Y H:i', strtotime($c['data_invio']))) ?></td>
             <td><?= h($c['nome']) ?></td>
             <td><?= $c['ente'] !== '' && $c['ente'] !== null ? h($c['ente']) : '—' ?></td>
             <td><a href="mailto:<?= h($c['email']) ?>"><?= h($c['email']) ?></a></td>
             <td><?= $c['tipo'] !== '' && $c['tipo'] !== null ? h($c['tipo']) : '—' ?></td>
-            <td class="ar-estratto">
+            <td>
               <?php
                 // In elenco basta l'inizio del messaggio: il testo completo
                 // e' nella vista di modifica.
@@ -539,17 +531,17 @@ function campiContatto(array $d, array $tipi): void
             </td>
             <td>
               <?php if ((int) $c['consenso_privacy'] === 1): ?>
-                <span class="ar-si">sì</span>
+                sì
                 <?php if ($c['data_consenso'] !== null): ?>
-                  <span class="ar-data"><?= h(date('d/m/Y', strtotime($c['data_consenso']))) ?></span>
+                  <small><?= h(date('d/m/Y', strtotime($c['data_consenso']))) ?></small>
                 <?php endif; ?>
               <?php else: ?>
-                <span class="ar-no">no</span>
+                no
               <?php endif; ?>
             </td>
-            <td class="ar-azioni">
+            <td>
               <a href="archivio.php?azione=modifica&amp;id=<?= (int) $c['id'] ?>">Modifica</a>
-              <a href="archivio.php?azione=elimina&amp;id=<?= (int) $c['id'] ?>" class="ar-link-elimina">Elimina</a>
+              <a href="archivio.php?azione=elimina&amp;id=<?= (int) $c['id'] ?>" class="rosso">Elimina</a>
             </td>
           </tr>
         <?php endforeach; ?>
@@ -557,33 +549,32 @@ function campiContatto(array $d, array $tipi): void
       </table>
     </div>
     <?php /* Il suggerimento riguarda solo lo schermo stretto, dove la tabella
-             scorre: il foglio di stile lo nasconde da 961px in su. */ ?>
-    <p class="ar-scorri">Scorri la tabella lateralmente per vedere tutte le colonne.</p>
+             scorre: il foglio di stile lo nasconde da 1160px in su. */ ?>
+    <p class="ar-scorri nota">Scorri la tabella lateralmente per vedere tutte le colonne.</p>
   <?php endif; ?>
 
   <!-- ── INSERIMENTO ──────────────────────────────────────────────── -->
-  <div class="ar-nuovo">
-    <p class="label mb-16">Nuova richiesta</p>
-    <p class="text-mid mb-24">
+  <div class="riquadro ar-nuovo">
+    <h2>Nuova richiesta</h2>
+    <p>
       Per annotare a mano una richiesta arrivata per telefono o di persona.
       Il consenso va spuntato solo se l'interessato lo ha effettivamente prestato.
     </p>
-    <form method="POST" action="archivio.php">
+    <form method="POST" action="archivio.php" class="modulo">
       <input type="hidden" name="azione" value="crea">
       <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
       <?php campiContatto($bozza ?? $vuoto, $TIPI); ?>
-      <button type="submit" class="form-submit">Inserisci in archivio</button>
+      <div class="largo"><button type="submit" class="btn">Inserisci in archivio</button></div>
     </form>
   </div>
 
 <?php endif; ?>
 
+  </div>
 </section>
 
 </main>
 
 <?php include 'footer.php'; ?>
-
-<script src="main.js"></script>
 </body>
 </html>

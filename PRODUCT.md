@@ -71,7 +71,7 @@ Windows, Linux e macOS; Python 3.11+, PostgreSQL 15+, PyQt6.
 - **Confermato:** tutte le tecniche sono ammesse e benvenute. Il codice scritto
   a mano, senza framework né build, descrive il sito attuale e non è più un
   vincolo.
-- Situazione attuale: PHP con include, un solo CSS, un solo JavaScript,
+- Situazione attuale: PHP con include, un solo CSS, un solo JavaScript (solo in home),
   MySQL/MariaDB, hosting condiviso VHosting (indicato in `privacy.php`). La
   compatibilità di nuovi strumenti con quell'hosting è **da verificare**.
 - **Confermato, vincolo fisso:** nessun tracciamento e nessun servizio esterno.
@@ -110,12 +110,12 @@ generale; le voci che richiedono altro sono nell'elenco successivo.
 
 | Punto | Perché |
 | :--- | :--- |
-| Licenza Sito + Assistenza Standard | Il sito scrive 4.800 €, ma 3.600 + 2.400 fa 6.000 €. Compare in `foliarium.php` e `contatti.php`. |
-| "Tutti i pacchetti sotto la soglia di 4.999 €" | Dipende dal prezzo sopra: a 6.000 € è falso. Anche la soglia citata va controllata sulla normativa vigente. |
-| Entrata in produzione | `contatti.php` dice "dall'inizio del 2025"; `caso-studio.php` colloca lo sviluppo tra aprile e giugno 2025. |
-| Autorizzazione alla citazione | Non è confermato in modo specifico che l'Archivio abbia approvato testo e attribuzione. |
-| Uso quotidiano e referenza diretta | `contatti.php` li promette; serve l'assenso dell'Archivio a essere contattato. |
-| "Più scelto" sul pacchetto Standard | Il sito cita un solo cliente. |
+| Licenza Sito + Assistenza Standard | Il sito scriveva 4.800 €, ma 3.600 + 2.400 fa 6.000 €. Tolto dalle pagine con il nuovo layout. |
+| "Tutti i pacchetti sotto la soglia di 4.999 €" | Dipende dal prezzo sopra: a 6.000 € è falso. Anche la soglia citata va controllata sulla normativa vigente. Tolto dalle pagine. |
+| Entrata in produzione | `contatti.php` diceva "dall'inizio del 2025" (tolto); `caso-studio.php` colloca lo sviluppo tra aprile e giugno 2025. |
+| Autorizzazione alla citazione | Non è confermato in modo specifico che l'Archivio abbia approvato testo e attribuzione. La citazione resta in `caso-studio.php`. |
+| Uso quotidiano e referenza diretta | `contatti.php` li prometteva (tolti); serve l'assenso dell'Archivio a essere contattato. |
+| "Più scelto" sul pacchetto Standard | Il sito cita un solo cliente. Tolto dalle pagine. |
 | Titolare in `privacy.php` | Ragione sociale con forma giuridica e indirizzo della sede sono ancora segnaposto. |
 
 **Assente, da non inventare:** altri clienti, altre testimonianze, rassegna
