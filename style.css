@@ -304,17 +304,17 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 750; }
   .atti li { grid-template-columns: 118px minmax(0, 1fr); }
 }
 
-/* L'anno d'inizio dei registri di Savona, grande quanto la pagina */
-.anno { font: 400 clamp(120px, 23vw, 340px)/.86 var(--titoli); letter-spacing: -.04em; margin-left: -.04em; }
+/* L'anno d'inizio dei registri di Savona */
+.anno { font: 400 clamp(88px, 13vw, 190px)/.9 var(--titoli); letter-spacing: -.04em; margin-left: -.04em; }
 .savona { display: grid; gap: 40px; margin-top: 36px; }
 .cifre { display: flex; flex-wrap: wrap; gap: 20px 40px; }
 .cifre div { display: flex; flex-direction: column-reverse; }
 .cifre dd { font: 400 clamp(38px, 4.4vw, 66px)/1 var(--titoli); }
 
 @media (min-width: 861px) {
-  .savona { grid-template-columns: auto minmax(0, 1fr); gap: 40px 90px; align-items: center; }
+  .savona { grid-template-columns: auto minmax(0, 1fr); gap: 40px clamp(48px, 6vw, 90px); align-items: end; }
   .savona > :nth-child(n+3) { grid-column: 1 / -1; }
-  .cifre { display: grid; gap: 22px; }
+  .cifre { gap: 20px clamp(32px, 4vw, 60px); }
 }
 
 /* ── TABELLE ED ELENCHI ──────────────────────── */
