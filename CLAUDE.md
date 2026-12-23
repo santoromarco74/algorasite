@@ -15,7 +15,7 @@ sorgente da cui generarne altri.
 ## La cartella `no_zip/`
 
 Raccoglie ciò che sta nel repository ma **non** nel sito pubblicato né
-nell'archivio di consegna: la relazione, i requisiti del corso e i `LEGGIMI_*.md`
+nell'archivio di consegna: la relazione e i `LEGGIMI_*.md`
 che documentano la provenienza degli asset (marchi, schermate, filmato, badge).
 Se si sposta qualcosa da qui, va aggiornato anche il modulo di consegna, che
 descrive dove stanno quei file.
