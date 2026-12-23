@@ -58,7 +58,7 @@
   <div class="section-title">
     <p class="label">Il problema</p>
     <h2>190 anni di storia<br><em>inaccessibile.</em></h2>
-    <p>L'Archivio di Stato di Savona custodisce i registri catastali storici dell'intera provincia — una documentazione che risale al primo impianto catastale post-unitario del 1830. Un patrimonio immenso, conservato in volumi cartacei, praticamente impossibile da consultare in modo efficiente.</p>
+    <p>L'Archivio di Stato di Savona custodisce i registri catastali storici dell'intera provincia — una documentazione che risale al 1830. Un patrimonio immenso, conservato in volumi cartacei, praticamente impossibile da consultare in modo efficiente.</p>
   </div>
 
   <div class="card-grid card-grid-2 before-after">
@@ -101,7 +101,7 @@
       <p class="label mb-16">La soluzione</p>
       <h2>Foliarium: progettato<br><em>per il catasto storico.</em></h2>
       <p>Algora Studio ha affrontato il progetto partendo da un'analisi approfondita delle specificità del catasto storico italiano — non adattando uno strumento generico, ma progettando dall'inizio un sistema che rispecchiasse la struttura reale dell'archivio.</p>
-      <p>Il modello dati gestisce le peculiarità del sistema catastale post-unitario: comuni con denominazioni storiche diverse, partite con suffissi e partite secondarie, possessori con paternità, variazioni di proprietà con atti notarili collegati, immobili con classificazioni d'epoca.</p>
+      <p>Il modello dati gestisce le peculiarità del catasto storico: comuni con denominazioni storiche diverse, partite con suffissi e partite secondarie, possessori con paternità, variazioni di proprietà con atti notarili collegati, immobili con classificazioni d'epoca.</p>
       <p>La ricerca fuzzy è stata progettata specificamente per gestire le varianti grafiche dei cognomi liguri dell'Ottocento — uno dei problemi più critici nella ricerca archivistica storica.</p>
 
       <div class="sol-features">

@@ -74,23 +74,21 @@ Windows, Linux e macOS; Python 3.11+, PostgreSQL 15+, PyQt6.
 - Situazione attuale: PHP con include, un solo CSS, un solo JavaScript,
   MySQL/MariaDB, hosting condiviso VHosting (indicato in `privacy.php`). La
   compatibilità di nuovi strumenti con quell'hosting è **da verificare**.
-- Risorse esterne e tracciamento: oggi non ce ne sono. Se resti un vincolo è
-  **da verificare**. `privacy.php` lo dichiara ai visitatori: chi introduce
-  servizi esterni, cookie o statistiche deve aggiornare l'informativa e valutare
-  il consenso nello stesso intervento.
+- **Confermato, vincolo fisso:** nessun tracciamento e nessun servizio esterno.
+  Caratteri, immagini, video e librerie si servono dal sito stesso, mai da CDN o
+  domini terzi. `privacy.php` lo dichiara ai visitatori.
 
 **Terminologia del dominio:** partita, possessore, impianto, variazione,
 voltura, immobile, comune, consultazione.
 
 ## Brand Commitments
 
-In uso oggi. Marco non ha detto se siano fissi: **da verificare** prima di
-cambiarli, da conservare nel frattempo.
+**Confermato, vincolo fisso:** nomi, loghi e motto non si cambiano.
 
 - Nomi: Algora Studio, Foliarium
 - Motto di Foliarium: "dove il tempo incontra i dati"
 - Marchi: `img/marchi/algora-marchio.svg`, `img/marchi/foliarium-logo.png`
-- Lingua: italiano
+- Lingua del sito attuale: italiano (dal sito, non un vincolo confermato)
 
 ## Evidence on Hand
 
@@ -118,8 +116,7 @@ generale; le voci che richiedono altro sono nell'elenco successivo.
 | Autorizzazione alla citazione | Non è confermato in modo specifico che l'Archivio abbia approvato testo e attribuzione. |
 | Uso quotidiano e referenza diretta | `contatti.php` li promette; serve l'assenso dell'Archivio a essere contattato. |
 | "Più scelto" sul pacchetto Standard | Il sito cita un solo cliente. |
-| "Catasto post-unitario del 1830" | L'Unità d'Italia è del 1861: data o aggettivo sono sbagliati, e il pubblico di archivisti lo nota. |
-| Titolare in `privacy.php` | Ragione sociale, indirizzo e partita IVA sono ancora segnaposto. |
+| Titolare in `privacy.php` | Ragione sociale con forma giuridica e indirizzo della sede sono ancora segnaposto. |
 
 **Assente, da non inventare:** altri clienti, altre testimonianze, rassegna
 stampa, certificazioni, misure di tempo risparmiato oltre a quanto già scritto.
@@ -136,8 +133,9 @@ stampa, certificazioni, misure di tempo risparmiato oltre a quanto già scritto.
 
 ## Accessibility & Inclusion
 
-Il sito attuale dichiara contrasto WCAG 2.1 AA, uso da tastiera, rispetto di
-`prefers-reduced-motion` e validità W3C, con i relativi distintivi nel piè di
-pagina (fonte: relazione, §6; non riverificato qui). Che AA e validità W3C siano
-requisiti fissi è **da verificare**; nel frattempo non vanno peggiorati. I
-distintivi vanno tolti se le pagine smettono di superare la validazione.
+**Confermato, vincolo fisso:** accessibilità WCAG AA e validità W3C.
+
+La relazione (§6) dichiara per il sito attuale contrasto WCAG 2.1 AA, uso da
+tastiera, rispetto di `prefers-reduced-motion` e validazione W3C superata; non è
+stato riverificato qui. I distintivi W3C nel piè di pagina vanno tolti se le
+pagine smettono di superare la validazione.

@@ -9,14 +9,10 @@
  * con uno stile evidente proprio per non passare inosservati.
  *
  *   1. Ragione sociale e forma giuridica del titolare
- *   2. Partita IVA e codice fiscale
- *   3. Indirizzo completo della sede
- *   4. Tempo di conservazione delle richieste di contatto
- *   5. Fornitore di hosting (e' responsabile esterno del trattamento e
- *      va nominato, con contratto ex art. 28 GDPR)
- *   6. Eventuale fornitore di posta elettronica usato per rispondere
+ *   2. Indirizzo completo della sede
  *
- * Lo stesso segnaposto della partita IVA compare in footer.php.
+ * La partita IVA e' la stessa di footer.php: se cambia, va aggiornata in
+ * entrambi i file.
  * ─────────────────────────────────────────────────────────────────────
  *
  * NOTA SUI COOKIE: le pagine pubbliche non impostano alcun cookie e non
@@ -68,14 +64,14 @@ $active = 'privacy';
   <p class="label">Informativa</p>
   <h1>Privacy<br><em>e trattamento dei dati.</em></h1>
   <p class="doc-lead">Questa pagina spiega quali dati personali raccogliamo attraverso il sito, perché li raccogliamo, per quanto tempo li conserviamo e quali diritti puoi esercitare. È redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679.</p>
-  <p class="doc-date">Ultimo aggiornamento: agosto 2026</p>
+  <p class="doc-date">Ultimo aggiornamento: dicembre 2026</p>
 </header>
 
 <section class="doc">
   <div class="doc-body">
 
     <h2>1. Titolare del trattamento</h2>
-    <p>Il titolare del trattamento è <span class="da-compilare">[ragione sociale e forma giuridica]</span>, con sede in <span class="da-compilare">[indirizzo completo]</span>, Savona (Liguria), partita IVA <span class="da-compilare">[partita IVA]</span>.</p>
+    <p>Il titolare del trattamento è <span class="da-compilare">[ragione sociale e forma giuridica]</span>, con sede in <span class="da-compilare">[indirizzo completo]</span>, Savona (Liguria), partita IVA 01925090092.</p>
     <p>Per qualsiasi questione relativa ai tuoi dati puoi scrivere a <a href="mailto:info@algorastudio.it">info@algorastudio.it</a>.</p>
     <p>Il titolare non ha nominato un Responsabile della protezione dei dati (DPO), non ricorrendone i presupposti previsti dall'articolo 37 del Regolamento.</p>
 
