@@ -43,7 +43,8 @@ $trovati = count(array_filter($punti, static fn (int $p): bool => $p >= $soglia)
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<?php include 'head.php'; ?>
+<?php include_once 'head.php'; ?>
+<title><?= htmlspecialchars($titolo, ENT_QUOTES, 'UTF-8') ?></title>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Algora Studio","url":"https://algorastudio.it/","logo":"https://algorastudio.it/img/marchi/icona-512.png","email":"info@algorastudio.it","vatID":"IT01925090092","founder":{"@type":"Person","name":"Marco Santoro"},"address":{"@type":"PostalAddress","addressLocality":"Savona","addressRegion":"Liguria","addressCountry":"IT"}}
 </script>
@@ -52,7 +53,7 @@ $trovati = count(array_filter($punti, static fn (int $p): bool => $p >= $soglia)
 
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-<?php include 'nav.php'; ?>
+<?php include_once 'nav.php'; ?>
 
 <main id="contenuto">
 
@@ -203,6 +204,6 @@ $trovati = count(array_filter($punti, static fn (int $p): bool => $p >= $soglia)
 
 </main>
 
-<?php include 'footer.php'; ?>
+<?php include_once 'footer.php'; ?>
 </body>
 </html>

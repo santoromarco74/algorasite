@@ -361,13 +361,14 @@ function campiContatto(array $d, array $tipi): void
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<?php include 'head.php'; ?>
+<?php include_once 'head.php'; ?>
+<title><?= htmlspecialchars($titolo, ENT_QUOTES, 'UTF-8') ?></title>
 </head>
 <body>
 
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-<?php include 'nav.php'; ?>
+<?php include_once 'nav.php'; ?>
 
 <main id="contenuto">
 
@@ -566,6 +567,6 @@ function campiContatto(array $d, array $tipi): void
 
 </main>
 
-<?php include 'footer.php'; ?>
+<?php include_once 'footer.php'; ?>
 </body>
 </html>

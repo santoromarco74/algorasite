@@ -1,6 +1,6 @@
 <?php
 // Testata HTML comune a tutte le pagine. La pagina imposta prima dell'include:
-//   $titolo       contenuto di <title>
+//   $titolo       titolo per Open Graph; il tag <title> lo scrive la pagina
 //   $descrizione  meta description e Open Graph (assente = pagina di servizio,
 //                 che non va indicizzata)
 //   $percorso     indirizzo canonico relativo alla radice, '' per la home
@@ -10,7 +10,6 @@ $e = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 ?>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= $e($titolo) ?></title>
 <?php if (isset($descrizione)): ?>
 <meta name="description" content="<?= $e($descrizione) ?>">
 <link rel="canonical" href="<?= $sito . $percorso ?>">
