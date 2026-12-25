@@ -1,45 +1,48 @@
 # Design
 
-Sistema visivo del sito, "Mappa e percorso". I valori vivono in `:root` di
+Sistema visivo del sito, "Foglio di mappa". I valori vivono in `:root` di
 `style.css`: se questo file e il foglio di stile divergono, vale il foglio.
 
 ## Idea
 
-Foliarium segue una proprietà attraverso il catasto; il sito fa lo stesso. La
-home è una mappa catastale a tutto schermo e lo scorrimento percorre una linea
-in quattro tappe. Tono sobrio: niente gioco, niente decorazioni che non portino
-informazione.
+Un foglio di mappa catastale: superfici piane divise da filetti, dove una
+particella si tinge quando conta qualcosa. La home non descrive la ricerca di
+Foliarium, la fa provare. Tono da azienda: diretto, preciso, senza ornamenti.
 
 ## Colore
 
 | Ruolo | Valore |
 | :--- | :--- |
-| Demo, menu, inviti | melanzana `#3a0f33`, passaggio del mouse `#54204b` |
-| Foliarium | zafferano `#f7ac12` |
-| Savona | cielo `#a7d4ea` |
-| Studio | corallo `#f4806f` |
-| Pagine di servizio e pause | tinta `#f7f1f5` |
-| Testo | `#2b0a26`; bianco o `#f3e2ef` su melanzana |
+| Marchio: menu, aperture, inviti, pulsanti su chiaro | verde `#0f3328`, passaggio del mouse `#1d4c3d` |
+| Trovato, attivo, da premere (sul verde) | rosa `#f3b3ab`, tenue `#f8cec8` |
+| Fasce alternate | chiaro `#e9efeb` |
+| Testo | `#10241d`, secondario `#435a51` |
+| Testo su verde | bianco nei titoli, `#c9dcd3` nel corrente |
+| Errore, conferma | `#a3202e`, `#1a5a38` |
 
-Il testo non è mai grigio e supera 4,5:1 su ogni fondo.
+Il verde viene dal marchio Foliarium, il rosa dalla tinta dei fabbricati sulle
+mappe d'epoca. Il testo supera 4,5:1 su ogni fondo.
 
-## Caratteri
+## Carattere
 
-Gloock 400 per `h1`, `h2`, cifre e prezzi. Figtree per tutto il resto, 18px su
-desktop e 17px su telefono; `h3` in Figtree 750.
+Archivo variabile, un solo file, assi di peso e larghezza. Titoli 620, testo
+400, 18px su desktop e 17px su telefono. La larghezza ha un significato:
+stretto è in attesa, largo è trovato o aperto. Non si usa come decorazione.
 
 ## Struttura
 
-- Contenitore di 1240px, margine laterale di 20px, fasce a fondo pieno.
-- Punto di rottura principale a 861px, ripetuto in `main.js`.
-- Menu in basso, uguale ovunque; logo in alto a sinistra su targa bianca.
-- Raggi: 8px campi, 10px pulsanti, 18px schede.
+- Contenitore di 1320px, margine laterale di 20px, fasce a fondo pieno.
+- Punto di rottura principale a 861px.
+- Menu in alto, fisso; su telefono pannello `popover` nativo.
+- Particelle, listino e tabelle ad angolo vivo. Raggi: 4px campi, 6px pulsanti,
+  8px immagini e riquadri dei moduli.
 
 ## Regole
 
 - Nessuna etichetta sopra i titoli e nessuna numerazione decorativa.
-- `.tragitto` (linea con nodi) solo per passi che hanno davvero un ordine.
-- Prezzi e dati in righe con filetto, non in griglie di schede uguali.
-- Un solo momento animato: la mappa. Con movimento ridotto salta di tappa in
-  tappa.
+- `.tragitto` e `.fasi` solo per passi che hanno davvero un ordine.
+- Filetti e tabelle al posto di griglie di schede con ombra.
+- Il movimento sta nella larghezza del carattere e nella tinta delle celle.
+- Il disegno catastale compare solo negli inviti finali, mai sotto il testo.
+- I dati dimostrativi si dichiarano sempre come tali.
 - Nessuna risorsa da domini esterni.

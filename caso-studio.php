@@ -1,25 +1,13 @@
-<?php $active = 'caso-studio'; ?>
+<?php
+$active      = 'caso-studio';
+$titolo      = 'Caso Studio — Archivio di Stato di Savona | Algora Studio';
+$descrizione = 'Come Foliarium ha digitalizzato 190 anni di storia catastale per l\'Archivio di Stato di Savona. Il caso studio completo.';
+$percorso    = 'caso-studio.php';
+?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Caso Studio — Archivio di Stato di Savona | Algora Studio</title>
-<meta name="description" content="Come Foliarium ha digitalizzato 190 anni di storia catastale per l'Archivio di Stato di Savona. Il caso studio completo.">
-<link rel="canonical" href="https://algorastudio.it/caso-studio.php">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Algora Studio">
-<meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Caso Studio — Archivio di Stato di Savona | Algora Studio">
-<meta property="og:description" content="Come Foliarium ha digitalizzato 190 anni di storia catastale per l'Archivio di Stato di Savona. Il caso studio completo.">
-<meta property="og:url" content="https://algorastudio.it/caso-studio.php">
-<meta property="og:image" content="https://algorastudio.it/img/marchi/icona-512.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#3a0f33">
-<link rel="stylesheet" href="style.css">
+<?php include 'head.php'; ?>
 </head>
 <body>
 
@@ -29,18 +17,15 @@
 
 <main id="contenuto">
 
-<header class="testata cielo">
+<header class="testata rosa">
   <div class="w">
-    <h1>Archivio di Stato di Savona, dal</h1>
-    <div class="savona">
-      <p class="anno">1830</p>
-      <dl class="cifre">
-        <div><dt>comuni gestiti</dt><dd>69</dd></div>
-        <div><dt>partite catastali</dt><dd>12.000+</dd></div>
-        <div><dt>possessori</dt><dd>8.500+</dd></div>
-      </dl>
-      <p class="grande">Come Foliarium ha digitalizzato 190 anni di storia catastale, trasformando settimane di ricerca manuale in pochi secondi di consultazione digitale.</p>
-    </div>
+    <h1>190 anni di catasto a Savona, consultabili in pochi secondi</h1>
+    <dl class="cifre">
+      <div><dt>inizio dei registri</dt><dd>1830</dd></div>
+      <div><dt>comuni gestiti</dt><dd>69</dd></div>
+      <div><dt>partite catastali</dt><dd>12.000+</dd></div>
+      <div><dt>possessori</dt><dd>8.500+</dd></div>
+    </dl>
   </div>
 </header>
 
@@ -63,7 +48,7 @@
   </div>
 </section>
 
-<div class="fascia corallo">
+<div class="fascia verde">
   <div class="w">
     <figure class="citazione">
       <blockquote><p>«In pochi secondi troviamo qualsiasi partita catastale. Quello che prima richiedeva ore di ricerca manuale oggi è immediato.»</p></blockquote>
@@ -82,7 +67,7 @@
         <p>La ricerca è stata progettata per le varianti grafiche dei cognomi liguri dell’Ottocento, uno dei problemi più critici nella ricerca archivistica storica.</p>
       </div>
     </div>
-    <ul class="voci stacco">
+    <ul class="valori quattro">
       <li><h3>Schema relazionale su misura</h3><p>15 tabelle normalizzate che rispecchiano la struttura reale del catasto storico italiano.</p></li>
       <li><h3>Ricerca con soglia regolabile</h3><p>L’archivista regola la soglia di similarità (distanza di Levenshtein) in base alla specificità della ricerca.</p></li>
       <li><h3>Storia automatica delle proprietà</h3><p>La catena completa dei passaggi dal 1830 si ricostruisce con un clic.</p></li>
@@ -91,13 +76,13 @@
   </div>
 </section>
 
-<section class="fascia melanzana" id="fasi">
-  <div class="w due">
-    <div>
+<section class="fascia chiaro" id="fasi">
+  <div class="w">
+    <div class="due basso">
       <h2>Dal primo incontro all’archivio in funzione</h2>
-      <p class="grande">Sei fasi in sequenza, con il personale dell’Archivio coinvolto in ogni passaggio chiave.</p>
+      <p class="grande">Sei fasi in sequenza fra aprile e giugno 2025, con il personale dell’Archivio coinvolto in ogni passaggio chiave.</p>
     </div>
-    <ol class="tragitto">
+    <ol class="fasi">
       <li><h3>Analisi preliminare</h3><p class="quando">Aprile 2025, 2 settimane</p><p>Requisiti raccolti con il personale dell’Archivio e studio dei registri cartacei originali, per capire la struttura del dato.</p></li>
       <li><h3>Struttura dei dati</h3><p class="quando">Aprile 2025, 1 settimana</p><p>Tabelle gerarchiche, relazioni e vincoli di integrità referenziale.</p></li>
       <li><h3>Implementazione centrale</h3><p class="quando">Aprile 2025, 1 settimana</p><p>Trigger di audit, stored procedure e logica del catasto storico.</p></li>
@@ -122,7 +107,7 @@
   </div>
 </section>
 
-<section class="zafferano fascia invito">
+<section class="invito">
   <div class="w">
     <h2>Hai un archivio storico da rendere consultabile?</h2>
     <p class="grande">Il primo passo è una conversazione: raccontaci la tua situazione e capiamo insieme se Foliarium fa per te.</p>

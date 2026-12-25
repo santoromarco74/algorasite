@@ -90,19 +90,14 @@ if ($nome === '' || $messaggio === '') {
                 . 'Riprova fra qualche minuto oppure scrivici a info@algorastudio.it.';
     }
 }
+
+// Senza $descrizione: la pagina di esito non va indicizzata.
+$titolo = ($successo ? 'Richiesta inviata' : 'Invio non riuscito') . ' — Algora Studio';
 ?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= $successo ? 'Richiesta inviata' : 'Invio non riuscito' ?> — Algora Studio</title>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#3a0f33">
-<link rel="stylesheet" href="style.css">
+<?php include 'head.php'; ?>
 </head>
 <body>
 

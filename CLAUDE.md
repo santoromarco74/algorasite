@@ -16,7 +16,7 @@ sorgente da cui generarne altri.
 
 Raccoglie ciò che sta nel repository ma **non** nel sito pubblicato né
 nell'archivio di consegna: la relazione e i `LEGGIMI_*.md`
-che documentano la provenienza degli asset (marchi, schermate, filmato, badge).
+che documentano la provenienza degli asset (marchi, schermate, filmato).
 Se si sposta qualcosa da qui, va aggiornato anche il modulo di consegna, che
 descrive dove stanno quei file.
 

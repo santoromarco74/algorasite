@@ -137,5 +137,5 @@ stampa, certificazioni, misure di tempo risparmiato oltre a quanto già scritto.
 
 La relazione (§6) dichiara per il sito attuale contrasto WCAG 2.1 AA, uso da
 tastiera, rispetto di `prefers-reduced-motion` e validazione W3C superata; non è
-stato riverificato qui. I distintivi W3C nel piè di pagina vanno tolti se le
-pagine smettono di superare la validazione.
+stato riverificato qui. I distintivi W3C non sono più nel piè di pagina: la
+validità resta un vincolo, non un argomento per i visitatori.

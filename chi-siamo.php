@@ -1,25 +1,13 @@
-<?php $active = 'chi-siamo'; ?>
+<?php
+$active      = 'chi-siamo';
+$titolo      = 'Chi Siamo — Algora Studio';
+$descrizione = 'Algora Studio è uno studio di sviluppo software che progetta applicazioni verticali per archivi, enti culturali e professionisti con esigenze specifiche.';
+$percorso    = 'chi-siamo.php';
+?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chi Siamo — Algora Studio</title>
-<meta name="description" content="Algora Studio è uno studio di sviluppo software che progetta applicazioni verticali per archivi, enti culturali e professionisti con esigenze specifiche.">
-<link rel="canonical" href="https://algorastudio.it/chi-siamo.php">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Algora Studio">
-<meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Chi Siamo — Algora Studio">
-<meta property="og:description" content="Algora Studio è uno studio di sviluppo software che progetta applicazioni verticali per archivi, enti culturali e professionisti con esigenze specifiche.">
-<meta property="og:url" content="https://algorastudio.it/chi-siamo.php">
-<meta property="og:image" content="https://algorastudio.it/img/marchi/icona-512.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#3a0f33">
-<link rel="stylesheet" href="style.css">
+<?php include 'head.php'; ?>
 </head>
 <body>
 
@@ -29,7 +17,7 @@
 
 <main id="contenuto">
 
-<header class="testata corallo">
+<header class="testata chiaro">
   <div class="w">
     <h1>Uno studio piccolo, un dominio alla volta</h1>
     <p class="grande">Algora Studio progetta applicazioni verticali per domini specifici. Non facciamo tutto: costruiamo strumenti precisi per chi ha esigenze che il software generico non riesce a soddisfare.</p>
@@ -49,7 +37,7 @@
   </div>
 </section>
 
-<section class="fascia tinta" id="valori">
+<section class="fascia verde" id="valori">
   <div class="w">
     <h2>Che cosa guida ogni scelta</h2>
     <ul class="valori">
@@ -76,7 +64,7 @@
   </div>
 </section>
 
-<section class="fascia cielo" id="tecnologie">
+<section class="fascia chiaro" id="tecnologie">
   <div class="w due">
     <div>
       <h2>Le tecnologie che usiamo</h2>
@@ -109,7 +97,7 @@
   </div>
 </section>
 
-<section class="melanzana fascia invito">
+<section class="invito">
   <div class="w">
     <h2>Hai un progetto che richiede precisione?</h2>
     <p class="grande">Se gestisci un archivio storico, uno studio con esigenze documentali complesse o un ente culturale, parliamone. Bastano 30 minuti per capire se possiamo aiutarti.</p>

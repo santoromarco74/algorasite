@@ -1,99 +1,69 @@
-/* Algora Studio — comportamenti client-side.
-   L'unico e' il percorso sulla mappa della home. Il menu e le domande
-   frequenti usano elementi nativi e non hanno bisogno di JavaScript. */
+/* Algora Studio — comportamenti client-side, caricati solo dalla home.
+   Menu e domande frequenti usano elementi nativi e non passano di qui. */
 
-const scena = document.querySelector('.scena');
+/* ── Prova di ricerca per somiglianza ────────────
+   Stesso calcolo di somiglianza() in index.php: distanza di Levenshtein
+   rapportata alla lunghezza. Tutto avviene nel browser, non parte nulla. */
+const modulo = document.querySelector('.prova-comandi');
 
-if (scena) {
-  const mappa     = scena.querySelector('svg');
-  const piano     = mappa.querySelector('.piano');
-  const linea     = mappa.querySelector('.via');
-  const cerchi    = [...mappa.querySelectorAll('circle')];
-  const toccate   = [...mappa.querySelectorAll('[data-t]')];
-  const etichette = [...scena.querySelectorAll('.etichetta')];
-  const sezioni   = [...document.querySelectorAll('.tappa')];
-  // [x, y, quota del percorso] di ogni tappa, scritti da no_zip/genera-mappa.js
-  const tappe     = JSON.parse(mappa.dataset.tappe);
-  const lunghezza = linea.getTotalLength();
-  const ridotto   = matchMedia('(prefers-reduced-motion: reduce)');
+if (modulo) {
+  const cognome = modulo.querySelector('#cognome');
+  const soglia  = modulo.querySelector('#soglia');
+  const valore  = modulo.querySelector('#valore-soglia');
+  const esito   = modulo.querySelector('#esito');
+  const celle   = [...document.querySelectorAll('#foglio li')];
 
-  const limita = (v, min, max) => Math.max(min, Math.min(max, v));
-  const mescola = (a, b, t) => a + (b - a) * t;
-  const dolce = (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+  // Minuscole e senza accenti.
+  const piano = (s) => s.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
-  // Posizione lungo il viaggio: 0 e' l'apertura, da 1 a 4 le tappe.
-  // Una tappa e' raggiunta quando la sua sezione sta al centro dello schermo.
-  function posizione(altezza) {
-    let p = 0;
-    sezioni.forEach((sezione, i) => {
-      const r = sezione.getBoundingClientRect();
-      const distanza = r.top + r.height / 2 - altezza / 2;
-      const passo = i ? r.height : (r.height + altezza) / 2;
-      p = Math.max(p, Math.min(i + 1, i + 1 - distanza / passo));
-    });
-    return limita(p, 0, tappe.length);
-  }
-
-  function disegna() {
-    const largo = scena.clientWidth, alto = scena.clientHeight;
-    const stretto = largo <= 860;
-    const base = Math.max(largo / 1440, alto / 860);
-    // Punto dello schermo su cui si centra la tappa: a destra della scheda
-    // su schermo largo, sopra la scheda su telefono.
-    const centroX = largo * (stretto ? .5 : .73);
-    const centroY = alto * (stretto ? .2 : .47);
-
-    const viste = [
-      { x: 1115, y: stretto ? 1010 : 680, k: base * (stretto ? .45 : .72), q: 1 },
-      ...tappe.map(([x, y, q]) => ({ x, y, k: base * (stretto ? 1 : 1.45), q })),
-    ];
-
-    const p = posizione(alto);
-    let i = Math.min(viste.length - 2, Math.floor(p));
-    let t = dolce(limita((p - i - .18) / .64, 0, 1));
-    if (ridotto.matches) {
-      // Movimento ridotto: si salta da una tappa all'altra, senza scorrere.
-      i = p < .5 ? 0 : Math.min(viste.length - 2, Math.round(p) - 1);
-      t = p < .5 ? 0 : 1;
+  const distanza = (a, b) => {
+    let riga = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const nuova = [i];
+      for (let j = 1; j <= b.length; j++) {
+        nuova[j] = Math.min(riga[j] + 1, nuova[j - 1] + 1, riga[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      riga = nuova;
     }
-
-    const x = mescola(viste[i].x, viste[i + 1].x, t);
-    const y = mescola(viste[i].y, viste[i + 1].y, t);
-    const k = mescola(viste[i].k, viste[i + 1].k, t);
-    const q = mescola(viste[i].q, viste[i + 1].q, t);
-
-    piano.setAttribute('transform',
-      `translate(${centroX.toFixed(1)} ${centroY.toFixed(1)}) scale(${k.toFixed(4)}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})`);
-
-    // Linea e cerchi tengono lo stesso spessore a ogni ingrandimento.
-    const spessore = (stretto ? 4 : 5) / k;
-    linea.style.strokeWidth = spessore;
-    linea.style.strokeDasharray = lunghezza;
-    linea.style.strokeDashoffset = lunghezza * (1 - q);
-    cerchi.forEach((c) => {
-      c.setAttribute('r', 9 / k);
-      c.style.strokeWidth = spessore;
-    });
-    toccate.forEach((c) => c.classList.toggle('on', Number(c.dataset.t) <= q + .001));
-
-    // Vista d'insieme: tutte le etichette. In viaggio: solo quella raggiunta.
-    scena.classList.toggle('insieme', !stretto && i === 0 && t < .3);
-    etichette.forEach((e, n) => {
-      const ex = centroX + (tappe[n][0] - x) * k;
-      const ey = centroY + (tappe[n][1] - y) * k;
-      e.style.transform = `translate(${ex.toFixed(1)}px, ${ey.toFixed(1)}px) translate(-50%, -150%)`;
-      e.classList.toggle('on', Math.abs(q - tappe[n][2]) < .02);
-    });
-  }
-
-  let inAttesa = false;
-  const aggiorna = () => {
-    if (inAttesa) return;
-    inAttesa = true;
-    requestAnimationFrame(() => { inAttesa = false; disegna(); });
+    return riga[b.length];
   };
-  addEventListener('scroll', aggiorna, { passive: true });
-  addEventListener('resize', aggiorna);
-  ridotto.addEventListener('change', aggiorna);
-  disegna();
+
+  const aggiorna = () => {
+    const cercato = piano(cognome.value);
+    const minimo  = Number(soglia.value);
+    let trovati = 0;
+    celle.forEach((cella) => {
+      const nome  = piano(cella.firstElementChild.textContent);
+      const punti = cercato === '' ? 0
+        : Math.round(100 * (1 - distanza(cercato, nome) / Math.max(cercato.length, nome.length)));
+      const trovato = punti >= minimo;
+      cella.classList.toggle('trovato', trovato);
+      cella.lastElementChild.textContent = trovato ? `${punti}%` : '';
+      if (trovato) trovati++;
+    });
+    valore.textContent = `${minimo}%`;
+    esito.textContent  = `${trovati} nomi su ${celle.length}`;
+  };
+
+  modulo.addEventListener('input', aggiorna);
+  modulo.addEventListener('submit', (evento) => evento.preventDefault());
+
+  // Un cognome gia' visibile si puo' cercare con un clic.
+  document.querySelector('#foglio').addEventListener('click', (evento) => {
+    const cella = evento.target.closest('li');
+    if (!cella) return;
+    cognome.value = cella.firstElementChild.textContent;
+    aggiorna();
+  });
+
+  aggiorna();   // il browser puo' aver ripristinato i valori dei campi
 }
+
+/* ── Giro del prodotto ───────────────────────────
+   Un passo e' sempre aperto: accanto c'e' la sua schermata, e senza
+   resterebbe un vuoto. */
+document.querySelectorAll('#giro summary').forEach((voce) => {
+  voce.addEventListener('click', (evento) => {
+    if (voce.parentElement.open) evento.preventDefault();
+  });
+});

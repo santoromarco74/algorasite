@@ -1,5 +1,8 @@
 <?php
-$active = 'contatti';
+$active      = 'contatti';
+$titolo      = 'Contatti — Algora Studio';
+$descrizione = 'Contatta Algora Studio per una demo gratuita di 45 minuti di Foliarium, il software per la gestione degli archivi catastali storici.';
+$percorso    = 'contatti.php';
 
 // Categorie del modulo. La chiave serve ai collegamenti "A chi serve" della
 // home (contatti.php?tipo=notaio), che aprono il modulo con la voce gia'
@@ -19,24 +22,7 @@ $scelta = $_GET['tipo'] ?? '';
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contatti — Algora Studio</title>
-<meta name="description" content="Contatta Algora Studio per una demo gratuita di 45 minuti di Foliarium, il software per la gestione degli archivi catastali storici.">
-<link rel="canonical" href="https://algorastudio.it/contatti.php">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Algora Studio">
-<meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Contatti — Algora Studio">
-<meta property="og:description" content="Contatta Algora Studio per una demo gratuita di 45 minuti di Foliarium, il software per la gestione degli archivi catastali storici.">
-<meta property="og:url" content="https://algorastudio.it/contatti.php">
-<meta property="og:image" content="https://algorastudio.it/img/marchi/icona-512.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#3a0f33">
-<link rel="stylesheet" href="style.css">
+<?php include 'head.php'; ?>
 </head>
 <body>
 
@@ -46,7 +32,7 @@ $scelta = $_GET['tipo'] ?? '';
 
 <main id="contenuto">
 
-<header class="testata melanzana" id="demo">
+<header class="testata verde" id="demo">
   <div class="w due">
     <div>
       <h1>Parliamo del tuo archivio</h1>
@@ -108,8 +94,8 @@ $scelta = $_GET['tipo'] ?? '';
   </div>
 </section>
 
-<section class="fascia tinta" id="domande">
-  <div class="w">
+<section class="fascia chiaro" id="domande">
+  <div class="w due">
     <h2>Domande frequenti</h2>
     <div class="domande">
       <details><summary><h3>Quanto tempo ci vuole per installare Foliarium?</h3></summary><p>Da remoto circa 1 o 2 ore, in videochiamata, se usi già strumenti come TeamViewer o AnyDesk. In sede, tempi e costi si concordano nel preventivo in base alla distanza e alla complessità. In entrambi i casi installiamo e configuriamo tutto noi: non servono competenze tecniche.</p></details>

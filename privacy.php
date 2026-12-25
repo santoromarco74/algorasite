@@ -28,29 +28,15 @@
  * consultare il sito non lo riceve.
  */
 
-$active = 'privacy';
+$active      = 'privacy';
+$titolo      = 'Informativa privacy — Algora Studio';
+$descrizione = 'Come Algora Studio tratta i dati personali raccolti tramite il modulo di contatto del sito.';
+$percorso    = 'privacy.php';
 ?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informativa privacy — Algora Studio</title>
-<meta name="description" content="Come Algora Studio tratta i dati personali raccolti tramite il modulo di contatto del sito.">
-<link rel="canonical" href="https://algorastudio.it/privacy.php">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Algora Studio">
-<meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Informativa privacy — Algora Studio">
-<meta property="og:description" content="Come Algora Studio tratta i dati personali raccolti tramite il modulo di contatto del sito.">
-<meta property="og:url" content="https://algorastudio.it/privacy.php">
-<meta property="og:image" content="https://algorastudio.it/img/marchi/icona-512.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#3a0f33">
-<link rel="stylesheet" href="style.css">
+<?php include 'head.php'; ?>
 </head>
 <body>
 
@@ -60,7 +46,7 @@ $active = 'privacy';
 
 <main id="contenuto">
 
-<header class="testata tinta">
+<header class="testata chiaro">
   <div class="w">
   <h1>Informativa privacy</h1>
   <p class="grande">Questa pagina spiega quali dati personali raccogliamo attraverso il sito, perché li raccogliamo, per quanto tempo li conserviamo e quali diritti puoi esercitare. È redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679.</p>
@@ -69,10 +55,22 @@ $active = 'privacy';
 </header>
 
 <section class="fascia">
-  <div class="w">
+  <div class="w con-sommario">
+  <nav class="sommario" aria-label="Sezioni dell’informativa">
+    <ol>
+      <li><a href="#titolare">Titolare del trattamento</a></li>
+      <li><a href="#dati">Quali dati raccogliamo</a></li>
+      <li><a href="#finalita">Perché trattiamo i dati e su quale base giuridica</a></li>
+      <li><a href="#conservazione">Per quanto tempo li conserviamo</a></li>
+      <li><a href="#destinatari">A chi vengono comunicati</a></li>
+      <li><a href="#cookie">Cookie e servizi di terze parti</a></li>
+      <li><a href="#diritti">I tuoi diritti</a></li>
+      <li><a href="#modifiche">Modifiche a questa informativa</a></li>
+    </ol>
+  </nav>
   <div class="documento">
 
-    <h2>1. Titolare del trattamento</h2>
+    <h2 id="titolare">1. Titolare del trattamento</h2>
     <p>Il titolare del trattamento è <span class="da-compilare">[ragione sociale e forma giuridica]</span>, con sede in <span class="da-compilare">[indirizzo completo]</span>, Savona (Liguria), partita IVA 01925090092.</p>
     <p>Per qualsiasi questione relativa ai tuoi dati puoi scrivere a <a href="mailto:info@algorastudio.it">info@algorastudio.it</a>.</p>
     <p>Il titolare non ha nominato un Responsabile della protezione dei dati (DPO), non ricorrendone i presupposti previsti dall'articolo 37 del Regolamento.</p>
@@ -101,15 +99,15 @@ $active = 'privacy';
     <p>Al momento dell'invio registriamo anche la data e l'ora della richiesta e il fatto che tu abbia prestato il consenso a questa informativa.</p>
     <p>Non raccogliamo categorie particolari di dati (articolo 9 del Regolamento) e non ti chiediamo di fornirne: ti preghiamo di non inserirne nel campo del messaggio.</p>
 
-    <h2>3. Perché trattiamo i dati e su quale base giuridica</h2>
+    <h2 id="finalita">3. Perché trattiamo i dati e su quale base giuridica</h2>
     <p>Trattiamo i dati per una sola finalità: <strong>rispondere alla richiesta che ci hai inviato</strong> ed eventualmente proseguire la conversazione che ne nasce, per esempio fissando una dimostrazione del prodotto o preparando un preventivo.</p>
     <p>La base giuridica è il <strong>consenso</strong> che presti spuntando l'apposita casella prima dell'invio (articolo 6, paragrafo 1, lettera a del Regolamento). Puoi revocarlo in qualsiasi momento scrivendo a <a href="mailto:info@algorastudio.it">info@algorastudio.it</a>: la revoca non pregiudica la liceità del trattamento svolto prima della revoca stessa.</p>
     <p>Non usiamo i tuoi dati per inviarti comunicazioni commerciali non richieste, non facciamo profilazione e non prendiamo decisioni automatizzate.</p>
 
-    <h2>4. Per quanto tempo li conserviamo</h2>
+    <h2 id="conservazione">4. Per quanto tempo li conserviamo</h2>
       <p>Conserviamo le richieste di contatto per <strong>24 mesi</strong> dall'ultimo scambio, dopodiché vengono cancellate dal database. Se dalla richiesta nasce un rapporto contrattuale, i dati necessari alla sua gestione seguono i termini di conservazione previsti dalla normativa fiscale e civilistica.</p>
 
-    <h2>5. A chi vengono comunicati</h2>
+    <h2 id="destinatari">5. A chi vengono comunicati</h2>
     <p>I dati non vengono diffusi né ceduti a terzi per finalità commerciali. Possono essere trattati, per nostro conto e su nostra istruzione, dai soggetti che ci forniscono servizi tecnici, nominati responsabili del trattamento ai sensi dell'articolo 28 del Regolamento:</p>
     <ul>
       <li><strong>VHosting Solution s.r.l.</strong>, che ospita il sito e il database su cui le richieste vengono salvate;</li>
@@ -123,7 +121,7 @@ $active = 'privacy';
     <p>Il sito non effettua inoltre alcuna richiesta a domini esterni. I caratteri tipografici usati nelle pagine sono ospitati sul server del sito stesso: navigando non comunichi il tuo indirizzo IP a nessun fornitore terzo.</p>
     <p>L'unico trattamento tecnico che avviene a tua insaputa è quello svolto dal server web, che registra nei propri file di log gli accessi ricevuti (indirizzo IP, data e ora, pagina richiesta) per finalità di sicurezza e diagnostica, secondo le impostazioni del fornitore di hosting.</p>
 
-    <h2>7. I tuoi diritti</h2>
+    <h2 id="diritti">7. I tuoi diritti</h2>
     <p>In relazione ai dati che ti riguardano puoi in ogni momento chiedere:</p>
     <ul>
       <li>di <strong>accedere</strong> ai dati e ottenerne una copia (articolo 15);</li>
@@ -136,7 +134,7 @@ $active = 'privacy';
     <p>È sufficiente scrivere a <a href="mailto:info@algorastudio.it">info@algorastudio.it</a>. Rispondiamo entro un mese dalla richiesta.</p>
     <p>Se ritieni che il trattamento dei tuoi dati violi il Regolamento, hai diritto di proporre reclamo al <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>) oppure di ricorrere all'autorità giudiziaria.</p>
 
-    <h2>8. Modifiche a questa informativa</h2>
+    <h2 id="modifiche">8. Modifiche a questa informativa</h2>
     <p>Se cambieranno le modalità di trattamento, aggiorneremo questa pagina e ne modificheremo la data di ultimo aggiornamento indicata in apertura.</p>
 
   </div>

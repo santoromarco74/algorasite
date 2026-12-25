@@ -1,12 +1,11 @@
-// Genera img/mappa-percorso.svg, la mappa della home.
-// Uso, dalla radice del progetto: node no_zip/genera-mappa.js > img/mappa-percorso.svg
+// Genera img/mappa-catastale.svg, il disegno di fondo degli inviti finali.
+// Uso, dalla radice del progetto: node no_zip/genera-mappa.js > img/mappa-catastale.svg
 //
 // La mappa e' illustrativa: non riproduce un foglio catastale vero. Un'area
 // viene divisa piu' volte in quadrilateri; le prime divisioni lasciano lo
 // spazio delle strade. Il seme e' fisso, quindi il risultato e' sempre uguale.
-// Il disegno porta con se' i dati che servono a main.js:
-//   data-tappe  centro di ogni tappa e quota del percorso a cui si trova (0-1)
-//   data-t      quota a cui il percorso entra nella particella
+// Le particelle sono a solo contorno e numerate, come su un foglio di mappa;
+// poche hanno la tinta rosa con cui il catasto d'epoca segnava i fabbricati.
 
 let seme = 20;
 const caso = () => {
@@ -52,50 +51,23 @@ function dividi(q, livello) {
 }
 dividi([[-700, -500], [2500, -600], [2600, 2900], [-650, 2800]], 10);
 
-const dentro = (p, q) => {
-  let r = false;
-  for (let i = 0, j = 3; i < 4; j = i++) {
-    if ((q[i][1] > p[1]) !== (q[j][1] > p[1]) &&
-        p[0] < (q[j][0] - q[i][0]) * (p[1] - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) r = !r;
-  }
-  return r;
-};
-const vicina = (p) => particelle.reduce((b, q) => dist(centro(q), p) < dist(centro(b), p) ? q : b, particelle[0]);
-
-const tappe = [[900, 330], [1370, 470], [1330, 900], [1040, 1030]]
-  .map((p) => centro(vicina(p)).map(Math.round));
-const linea = [[620, 560], ...tappe, [640, 1240]];
-
-const lunghezze = linea.slice(1).map((p, i) => dist(p, linea[i]));
-const totale = lunghezze.reduce((a, b) => a + b, 0);
-const quota = new Map(), quoteTappe = [];
-let fatto = 0;
-linea.slice(1).forEach((p, i) => {
-  for (let k = 0; k <= 80; k++) {
-    const q = particelle.find((z) => dentro(tra(linea[i], p, k / 80), z));
-    if (q && !quota.has(q)) quota.set(q, (fatto + lunghezze[i] * k / 80) / totale);
-  }
-  fatto += lunghezze[i];
-  quoteTappe.push(fatto / totale);
+// Riquadro visibile del foglio.
+const L = 1600, A = 760;
+const visibili = particelle.filter((q) => {
+  const c = centro(q);
+  return c[0] > -80 && c[0] < L + 80 && c[1] > -80 && c[1] < A + 80;
 });
 
-const accesi = ['z', 'r', 'k', 'g'];
-let n = 0;
-const tracciati = particelle.map((q) => {
-  const t = quota.get(q), base = `p${Math.floor(caso() * 4)}`;
-  const d = `M${q.map((p) => p.map(Math.round).join(' ')).join('L')}Z`;
-  return t === undefined
-    ? `<path class="${base}" d="${d}"/>`
-    : `<path class="${base} ${accesi[n++ % 4]}" data-t="${t.toFixed(3)}" d="${d}"/>`;
-}).join('\n');
+const contorni = visibili.map((q) => `M${q.map((p) => p.map(Math.round).join(' ')).join('L')}Z`);
+// Una particella su undici, solo nella meta' destra: a sinistra sta il testo.
+const tinte = contorni.filter((_, i) => i % 11 === 4 && centro(visibili[i])[0] > L * .55);
+const numeri = visibili.map((q, i) => {
+  const [x, y] = centro(q).map(Math.round);
+  return `<text x="${x}" y="${y + 5}">${i + 101}</text>`;
+});
 
-const dati = tappe.map((p, i) => [...p, +quoteTappe[i].toFixed(4)]);
-// La trasformazione iniziale vale solo se JavaScript non parte: inquadra il
-// percorso intero. Con JavaScript la calcola main.js.
-console.log(`<svg xmlns="http://www.w3.org/2000/svg" focusable="false" data-tappe="${JSON.stringify(dati)}">
-<g class="piano" transform="translate(1051 404) scale(.72) translate(-1115 -680)">
-${tracciati}
-<path class="via" d="M${linea.map((p) => p.join(' ')).join('L')}"/>
-${tappe.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="12"/>`).join('\n')}
-</g>
+console.log(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${L} ${A}" preserveAspectRatio="xMaxYMid slice">
+<path fill="#f3b3ab" d="${tinte.join('')}"/>
+<path fill="none" stroke="#4d7a69" stroke-width="1.5" stroke-linejoin="round" d="${contorni.join('')}"/>
+<g fill="#6f9a89" font-family="Arial, sans-serif" font-size="13" text-anchor="middle">${numeri.join('')}</g>
 </svg>`);

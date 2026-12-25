@@ -2,14 +2,14 @@
 
 ## Schermate di Foliarium
 
-Schermate del gestionale, usate nel percorso della home e nella sezione
+Schermate del gestionale, usate nel giro del prodotto della home e nella sezione
 "Che cosa sa fare" di `foliarium.php`.
 
 | File | Cosa mostra |
 | :--- | :--- |
 | `foliarium-cruscotto.png` | Schermata iniziale: ricerca rapida, contatori dell'archivio, ultimi inserimenti, registro attività |
 | `foliarium-ricerca-partite.png` | Elenco delle partite con la scheda di dettaglio aperta |
-| `foliarium-albero-genealogico.png` | Albero delle variazioni di una partita e report testuale. Non usata dalle pagine: è la sorgente di due dettagli |
+| `foliarium-albero-genealogico.png` | Albero delle variazioni di una partita e report testuale. È anche la sorgente di due dettagli |
 | `foliarium-statistiche.png` | Grafici per comune, stato delle partite, variazioni per anno |
 | `foliarium-esportazione.png` | Esportazione e file risultante aperto nel foglio di calcolo |
 | `foliarium-dettaglio-partita.png` | Dettaglio di `foliarium-ricerca-partite.png`: la scheda della partita 3003 bis |
@@ -56,15 +56,22 @@ della schermata ma dice a chi non la vede **che cosa dimostra**: "schermata
 del software" non serve a nessuno. Gli `alt` attuali citano numeri e nomi
 visibili nelle immagini, quindi diventano falsi se le immagini cambiano.
 
-## Mappa della home
+## Disegno catastale
 
-`mappa-percorso.svg` è un disegno originale, generato da
-`no_zip/genera-mappa.js`. È illustrativa: non riproduce un foglio catastale
-vero. Per cambiarla si modifica lo script e lo si rilancia dalla radice:
+`mappa-catastale.svg` è un disegno originale, generato da
+`no_zip/genera-mappa.js`, usato come fondo degli inviti finali. È illustrativo:
+non riproduce un foglio catastale vero, e i numeri delle particelle sono
+progressivi. Per cambiarlo si modifica lo script e lo si rilancia dalla radice:
 
 ```
-node no_zip/genera-mappa.js > img/mappa-percorso.svg
+node no_zip/genera-mappa.js > img/mappa-catastale.svg
 ```
+
+## Anteprima social
+
+`anteprima-social.png` (1200×630) è l'immagine mostrata quando si condivide un
+collegamento al sito. Riprende titolo e foglio dei cognomi della home: se
+cambiano, va rifatta.
 
 ## Fotogramma poster del filmato
 
