@@ -558,6 +558,12 @@ h3 { font-size: 21px; line-height: 1.3; font-weight: 600; }
 .ar-tabella td a + a { margin-left: 14px; }
 .ar-tabella td:last-child a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; }
 .ar-tabella .rosso { color: var(--errore); }
+.ar-tabella .nuova { font-weight: 600; }
+.ar-tabella .nuova td:first-child small { color: var(--oro); }
+.ar-tabella button {
+  min-height: 32px; padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer;
+}
 .ar-messaggio { padding: 16px 20px; background: var(--pergamena); }
 .servizio .ar-nuovo { max-width: 860px; margin: 56px 0 0; }
 .servizio .ar-nuovo h2 { font-size: clamp(27px, 2.6vw, 36px); }

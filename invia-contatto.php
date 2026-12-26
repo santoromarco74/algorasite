@@ -3,7 +3,7 @@
  * Elaborazione lato server del modulo di contatto.
  *
  * Flusso: verifica del metodo HTTP -> validazione -> inserimento con
- * istruzione preparata -> pagina di esito.
+ * istruzione preparata -> avviso email -> pagina di esito.
  *
  * Nota sulla sanitizzazione: i dati vengono salvati nel database cosi'
  * come l'utente li ha scritti, e l'escaping HTML avviene soltanto al
@@ -78,6 +78,7 @@ if ($nome === '' || $messaggio === '') {
         );
         $stmt->bind_param('sssss', $nome, $ente, $email, $tipo, $messaggio);
         $stmt->execute();
+        $id = $conn->insert_id;
         $stmt->close();
         $conn->close();
 
@@ -89,6 +90,13 @@ if ($nome === '' || $messaggio === '') {
         $errore = 'Non siamo riusciti a registrare la richiesta per un problema tecnico. '
                 . 'Riprova fra qualche minuto oppure scrivici a info@algorastudio.it.';
     }
+}
+
+// Fuori dal blocco del database: la richiesta e' gia' al sicuro, e un avviso
+// non partito non deve trasformare la conferma in un errore.
+if ($successo) {
+    require_once 'avviso-email.php';
+    avvisaRichiesta($id, $nome, $ente, $email, $tipo, $messaggio);
 }
 
 // Senza $descrizione: la pagina di esito non va indicizzata.

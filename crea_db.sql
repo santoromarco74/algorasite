@@ -21,8 +21,15 @@ CREATE TABLE IF NOT EXISTS contatti (
     messaggio        TEXT         NOT NULL,
     consenso_privacy TINYINT(1)   NOT NULL DEFAULT 0,
     data_consenso    DATETIME     DEFAULT NULL,
-    data_invio       DATETIME     DEFAULT CURRENT_TIMESTAMP
+    data_invio       DATETIME     DEFAULT CURRENT_TIMESTAMP,
+    data_lettura     DATETIME     DEFAULT NULL   -- vuota: richiesta ancora nuova
 ) ENGINE=InnoDB;
+
+-- Aggiornamento di una tabella gia' esistente: aggiunge il segno di
+-- lettura usato dall'area riservata. Su una tabella appena creata da questo
+-- script la colonna c'e' gia': l'errore "Duplicate column" va ignorato.
+ALTER TABLE contatti
+    ADD COLUMN data_lettura DATETIME DEFAULT NULL;
 
 -- Se la tabella esiste gia' da una versione precedente senza queste due
 -- colonne, CREATE TABLE IF NOT EXISTS non le aggiunge: serve eseguire
