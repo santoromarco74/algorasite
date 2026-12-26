@@ -46,7 +46,7 @@ Il sito si articola su **6 pagine di contenuto**, servite da PHP, più **1 scrip
 | `config-db.esempio.php` | Modello dei parametri di connessione. Il file vero, `config-db.php`, non sta in repository: va creato copiando questo (§5.5). |
 | `config-admin.php` | Impronta della password dell'area riservata, isolata come i parametri del database. |
 | `crea_db.sql` | Script DDL di creazione di database e tabella. |
-| `style.css` | Foglio di stile unico dell'intero sito (570 righe). |
+| `style.css` | Foglio di stile unico dell'intero sito (573 righe). |
 | `main.js` | La lente: prova di ricerca nella home, schermate, fascia degli anni (159 righe). |
 | `robots.txt`, `sitemap.xml` | Indicazioni per i motori di ricerca. |
 | `fonts/` | I due caratteri tipografici in formato WOFF2 (2 file variabili, 79 KB in tutto) con le licenze OFL. |
@@ -94,12 +94,12 @@ Il layout è stato rifatto a fine dicembre 2026, quando il sito è passato da pr
 
 I valori sono raccolti in **variabili CSS** in `:root`:
 
-* **Colori:** bianco, un grigio chiaro (`#f1f2f4`) per alternare le fasce, testo quasi nero (`#111`) e un solo colore forte, il blu (`#1636d8`), per ciò che è trovato o da premere e come fondo degli inviti.
+* **Colori:** riprendono la prima palette del sito, "Archivio Caldo". Fondo carta (`#f9f6ef`), fasce alternate pergamena (`#ede7d9`), testo e fasce scure in inchiostro bruno (`#1e150a`). L'oro segna ciò che è trovato o da premere e ha due valori: scurito (`#845c10`) sui fondi chiari, dove quello vivo non raggiungerebbe il contrasto richiesto, e vivo (`#c9942b`) sulle fasce scure.
 * **Tipografia:** *Bodoni Moda* per titoli, nomi e cifre, *Hanken Grotesk* per il resto, entrambi con licenza SIL OFL. Il corpo ottico di Bodoni è fissato a 18: con quello automatico, ai corpi grandi, le aste sottili diventerebbero quasi invisibili a schermo.
 
 I caratteri sono **ospitati sul sito**, in `fonts/`: due file WOFF2 da 79 KB in tutto, nel solo subset `latin`. Il sito non effettua **nessuna richiesta a domini esterni**: è la premessa di quanto descritto in §6.6. La direttiva `font-display: swap` mostra subito il testo con il carattere di ripiego.
 
-I componenti hanno un nome solo in tutte le pagine: `.registro` per la fascia sfocata, `.zoom` per le schermate sotto la lente, `.fascia` per le sezioni, `.due` per le due colonne, `.listino` per i prezzi, `.tragitto` per i passi in sequenza, `.invito` per la chiusura, `.modulo` e `.campo` per i moduli. Le classi `.blu` e `.chiaro` assegnano il fondo.
+I componenti hanno un nome solo in tutte le pagine: `.registro` per la fascia sfocata, `.zoom` per le schermate sotto la lente, `.fascia` per le sezioni, `.due` per le due colonne, `.listino` per i prezzi, `.tragitto` per i passi in sequenza, `.invito` per la chiusura, `.modulo` e `.campo` per i moduli. Le classi `.scuro` e `.chiaro` assegnano il fondo.
 
 ### 3.3 Struttura delle pagine
 
@@ -150,7 +150,7 @@ La scheda prodotto pesa così **352 KB** al caricamento, contro i 183 KB di una 
 
 **Schermate.** Le immagini hanno `loading="lazy"`: la lente si aggiunge solo quando la sua è arrivata, per non anticiparne lo scaricamento.
 
-Senza JavaScript la pagina arriva comunque con un risultato già calcolato da PHP, che usa la stessa formula, con i nomi del registro nitidi e quelli trovati in blu, e il modulo di prova funziona ricaricando la pagina. Il menu e le domande frequenti usano elementi HTML nativi e non richiedono script.
+Senza JavaScript la pagina arriva comunque con un risultato già calcolato da PHP, che usa la stessa formula, con i nomi del registro nitidi e quelli trovati in oro, e il modulo di prova funziona ricaricando la pagina. Il menu e le domande frequenti usano elementi HTML nativi e non richiedono script.
 
 ---
 
@@ -348,16 +348,19 @@ Rapporti fra testo e fondo, calcolati con la formula WCAG (minimo richiesto 4,5:
 
 | Coppia | Rapporto |
 | :--- | :--- |
-| Testo su bianco | 18,9:1 |
-| Testo su fondo chiaro | 16,9:1 |
-| Testo secondario su bianco | 7,7:1 |
-| Testo secondario su fondo chiaro | 6,9:1 |
-| Blu su bianco, bianco su blu | 8,2:1 |
-| Blu su fondo chiaro | 7,3:1 |
-| Rosso di errore su bianco | 6,9:1 |
-| Testo segnaposto nei campi | 5,8:1 |
+| Testo su carta | 16,6:1 |
+| Testo su pergamena | 14,5:1 |
+| Testo secondario su carta | 8,3:1 |
+| Testo secondario su pergamena | 7,3:1 |
+| Oro su carta | 5,5:1 |
+| Oro su pergamena | 4,8:1 |
+| Avorio su oro (pulsanti) | 5,8:1 |
+| Avorio su inchiostro (fasce scure) | 17,7:1 |
+| Inchiostro su oro vivo (pulsanti degli inviti) | 6,6:1 |
+| Rosso di errore su avorio | 6,8:1 |
+| Testo segnaposto nei campi | 6,2:1 |
 
-I bordi dei campi raggiungono 4,0:1, sopra il 3:1 richiesto agli elementi dell'interfaccia. L'analisi con axe-core non rileva violazioni in nessuna pagina a 1440 e 390 px.
+I bordi dei campi raggiungono 4,5:1, sopra il 3:1 richiesto agli elementi dell'interfaccia. L'analisi con axe-core non rileva violazioni in nessuna pagina a 1440 e 390 px.
 
 ### 6.3 Struttura, landmark e collegamento di salto
 
@@ -369,7 +372,7 @@ La gerarchia delle intestazioni è continua su tutte le pagine: un solo `<h1>`, 
 
 ### 6.4 Focus, movimento e modulo
 
-* **Focus visibile.** Una regola `:focus-visible` unica applica un contorno blu a ogni elemento attivabile, bianco sui fondi blu; nel campo della prova di ricerca il segnale è il bordo inferiore, che diventa blu e tre volte più spesso. I campi del modulo avevano `outline: none` e affidavano il segnale di focus al solo colore del bordo: la dichiarazione è stata rimossa.
+* **Focus visibile.** Una regola `:focus-visible` unica applica un contorno oro a ogni elemento attivabile, più chiaro sulle fasce scure; nel campo della prova di ricerca il segnale è il bordo inferiore, che diventa oro e tre volte più spesso. I campi del modulo avevano `outline: none` e affidavano il segnale di focus al solo colore del bordo: la dichiarazione è stata rimossa.
 * **Movimento.** A chi ha richiesto meno animazioni nelle impostazioni di sistema il sito risponde senza transizioni: la lente si sposta di colpo.
 * **Modulo.** Le etichette sono associate ai campi tramite `for`/`id`. Il campo del messaggio, obbligatorio lato server, porta ora anche l'attributo `required`, così l'errore viene segnalato dal browser prima dell'invio invece di costare un cambio di pagina. Nella scheda dei recapiti alcuni `<label>` erano usati come testo decorativo, senza alcun controllo da etichettare: sono stati sostituiti da `<span>`.
 
@@ -521,7 +524,7 @@ The site is built on **6 content pages**, served by PHP, plus **1 server-side sc
 | `config-db.esempio.php` | Template for the connection parameters. The real file, `config-db.php`, is not in the repository: it is created by copying this one (§5.5). |
 | `config-admin.php` | Hash of the reserved area password, isolated like the database parameters. |
 | `crea_db.sql` | DDL script creating the database and the table. |
-| `style.css` | Single stylesheet for the whole site (570 lines). |
+| `style.css` | Single stylesheet for the whole site (573 lines). |
 | `main.js` | The lens: search trial on the home page, screenshots, band of years (159 lines). |
 | `robots.txt`, `sitemap.xml` | Directions for search engines. |
 | `fonts/` | The two typefaces in WOFF2 format (2 variable files, 79 KB in total) with their OFL licences. |
@@ -569,12 +572,12 @@ The layout was redone in late December 2026, when the site moved from exam proje
 
 The values are collected as **CSS variables** in `:root`:
 
-* **Colours:** white, a light grey (`#f1f2f4`) to alternate the bands, near-black text (`#111`) and a single strong colour, blue (`#1636d8`), for whatever is found or to be pressed and as the ground of the invitations.
+* **Colours:** they take up the site's first palette, "Warm Archive". Paper ground (`#f9f6ef`), alternating parchment bands (`#ede7d9`), text and dark bands in brown ink (`#1e150a`). Gold marks whatever is found or to be pressed and has two values: darkened (`#845c10`) on light grounds, where the bright one would not reach the required contrast, and bright (`#c9942b`) on the dark bands.
 * **Typography:** *Bodoni Moda* for headings, names and figures, *Hanken Grotesk* for the rest, both under the SIL OFL licence. Bodoni's optical size is fixed at 18: with the automatic one, at large sizes, the thin strokes would become almost invisible on screen.
 
 The typefaces are **self-hosted**, under `fonts/`: two WOFF2 files, 79 KB in total, in the `latin` subset only. The site makes **no request to any external domain**: that is the premise of §6.6. The `font-display: swap` directive shows the text immediately in the fallback face.
 
-Components have a single name across all pages: `.registro` for the blurred band, `.zoom` for the screenshots under the lens, `.fascia` for sections, `.due` for two columns, `.listino` for prices, `.tragitto` for sequential steps, `.invito` for the closing, `.modulo` and `.campo` for forms. The classes `.blu` and `.chiaro` assign the background.
+Components have a single name across all pages: `.registro` for the blurred band, `.zoom` for the screenshots under the lens, `.fascia` for sections, `.due` for two columns, `.listino` for prices, `.tragitto` for sequential steps, `.invito` for the closing, `.modulo` and `.campo` for forms. The classes `.scuro` and `.chiaro` assign the background.
 
 ### 3.3 Page structure
 
@@ -625,7 +628,7 @@ The product page therefore weighs **352 KB** on load, against the 183 KB of a pa
 
 **Screenshots.** The images have `loading="lazy"`: the lens is added only once its own has arrived, so as not to bring the download forward.
 
-Without JavaScript the page still arrives with a result already computed by PHP, using the same formula, with the register's names sharp and those found in blue, and the trial form works by reloading the page. The menu and the frequently asked questions use native HTML elements and need no script.
+Without JavaScript the page still arrives with a result already computed by PHP, using the same formula, with the register's names sharp and those found in gold, and the trial form works by reloading the page. The menu and the frequently asked questions use native HTML elements and need no script.
 
 ---
 
@@ -823,16 +826,19 @@ Text to background ratios, computed with the WCAG formula (required minimum 4.5:
 
 | Pair | Ratio |
 | :--- | :--- |
-| Text on white | 18.9:1 |
-| Text on light ground | 16.9:1 |
-| Secondary text on white | 7.7:1 |
-| Secondary text on light ground | 6.9:1 |
-| Blue on white, white on blue | 8.2:1 |
-| Blue on light ground | 7.3:1 |
-| Error red on white | 6.9:1 |
-| Placeholder text in fields | 5.8:1 |
+| Text on paper | 16.6:1 |
+| Text on parchment | 14.5:1 |
+| Secondary text on paper | 8.3:1 |
+| Secondary text on parchment | 7.3:1 |
+| Gold on paper | 5.5:1 |
+| Gold on parchment | 4.8:1 |
+| Ivory on gold (buttons) | 5.8:1 |
+| Ivory on ink (dark bands) | 17.7:1 |
+| Ink on bright gold (invitation buttons) | 6.6:1 |
+| Error red on ivory | 6.8:1 |
+| Placeholder text in fields | 6.2:1 |
 
-Field borders reach 4.0:1, above the 3:1 required of interface elements. Analysis with axe-core reports no violations on any page at 1440 and 390 px.
+Field borders reach 4.5:1, above the 3:1 required of interface elements. Analysis with axe-core reports no violations on any page at 1440 and 390 px.
 
 ### 6.3 Structure, landmarks and skip link
 
@@ -844,7 +850,7 @@ The heading hierarchy is continuous across all pages: a single `<h1>`, `<h2>` se
 
 ### 6.4 Focus, motion and the form
 
-* **Visible focus.** A single `:focus-visible` rule applies a blue outline to every actionable element, white on blue backgrounds; in the search trial field the signal is the bottom border, which turns blue and three times thicker. The form fields had `outline: none` and entrusted the focus signal to the border colour alone: that declaration was removed.
+* **Visible focus.** A single `:focus-visible` rule applies a gold outline to every actionable element, brighter on the dark bands; in the search trial field the signal is the bottom border, which turns gold and three times thicker. The form fields had `outline: none` and entrusted the focus signal to the border colour alone: that declaration was removed.
 * **Motion.** Anyone who has asked for less motion in their system settings gets the site without transitions: the lens moves at once.
 * **Form.** Labels are tied to fields through `for`/`id`. The message field, mandatory server-side, now also carries the `required` attribute, so the error is flagged by the browser before submission instead of costing a page change. In the contact details panel some `<label>`s were being used as decorative text, with no control to label: they were replaced by `<span>`s.
 

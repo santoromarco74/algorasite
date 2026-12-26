@@ -159,7 +159,7 @@ arsort($trovati);
 </section>
 
 <!-- A CHI SERVE: i collegamenti preselezionano la categoria nel modulo -->
-<section class="fascia blu" id="destinatari">
+<section class="fascia scuro" id="destinatari">
   <div class="w">
     <h2>Per chi lavora con i registri</h2>
     <p class="grande">Scegli il tuo caso: il modulo per la demo si apre con la categoria già scelta.</p>

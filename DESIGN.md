@@ -14,13 +14,17 @@ da azienda: diretto, preciso, senza ornamenti.
 
 | Ruolo | Valore |
 | :--- | :--- |
-| Fondo | bianco, fasce alternate `#f1f2f4` |
-| Testo | `#111`, secondario `#50535a` |
-| Trovato, da premere, fondo degli inviti | blu `#1636d8` |
+| Fondo delle pagine | carta `#f9f6ef` |
+| Fasce alternate | pergamena `#ede7d9` |
+| Lente, moduli, testo sullo scuro | avorio `#fffdf8` |
+| Testo, fasce scure, inviti | inchiostro `#1e150a`, secondario `#5a4530` |
+| Trovato, da premere | oro `#845c10` |
+| Accento sulle fasce scure | oro vivo `#c9942b` |
 | Errore, conferma | `#b3141f`, `#17663a` |
 
-Un solo colore forte. Sul blu il testo è bianco. Il testo supera 4,5:1 su ogni
-fondo.
+I toni vengono da "Archivio Caldo", la prima palette del sito. L'oro ha due
+valori perché quello vivo, su fondo chiaro, non arriva a 4,5:1: lì si usa solo
+quello scurito. Il testo supera 4,5:1 su ogni fondo.
 
 ## Carattere
 

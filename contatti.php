@@ -33,7 +33,7 @@ $scelta = $_GET['tipo'] ?? '';
 
 <main id="contenuto">
 
-<header class="testata blu" id="demo">
+<header class="testata scuro" id="demo">
   <div class="w due">
     <div>
       <h1>Parliamo del tuo archivio</h1>

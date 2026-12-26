@@ -59,7 +59,7 @@ $script      = true;
   </div>
 </section>
 
-<div class="fascia blu">
+<div class="fascia scuro">
   <div class="w">
     <figure class="citazione">
       <blockquote><p>«In pochi secondi troviamo qualsiasi partita catastale. Quello che prima richiedeva ore di ricerca manuale oggi è immediato.»</p></blockquote>
