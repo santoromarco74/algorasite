@@ -18,27 +18,27 @@ $percorso    = 'chi-siamo.php';
 
 <main id="contenuto">
 
-<header class="testata chiaro">
+<header class="testata">
   <div class="w">
     <h1>Uno studio piccolo, un dominio alla volta</h1>
     <p class="grande">Algora Studio progetta applicazioni verticali per domini specifici. Non facciamo tutto: costruiamo strumenti precisi per chi ha esigenze che il software generico non riesce a soddisfare.</p>
   </div>
 </header>
 
-<section class="fascia" id="fondatore">
+<section class="fascia chiaro" id="fondatore">
   <div class="w due">
     <div>
       <h2>Marco Santoro, fondatore e sviluppatore</h2>
       <p>Sviluppatore software con esperienza in applicazioni gestionali per enti pubblici e privati. Ha progettato e sviluppato Foliarium su commissione dell’Archivio di Stato di Savona, dove il software è attivo dalla versione 1.0. Lo studio è nato nel 2025 e ha sede a Savona.</p>
     </div>
-    <figure class="citazione">
+    <figure class="citazione tonda">
       <blockquote><p>«Nasce per colmare il vuoto tra la ricchezza del patrimonio storico italiano e la povertà degli strumenti digitali disponibili per gestirlo.»</p></blockquote>
       <figcaption>Marco Santoro</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="fascia verde" id="valori">
+<section class="fascia" id="valori">
   <div class="w">
     <h2>Che cosa guida ogni scelta</h2>
     <ul class="valori">
@@ -49,7 +49,7 @@ $percorso    = 'chi-siamo.php';
   </div>
 </section>
 
-<section class="fascia" id="approccio">
+<section class="fascia filo" id="approccio">
   <div class="w due">
     <div class="prosa">
       <h2>Non adattiamo, progettiamo</h2>
@@ -102,7 +102,7 @@ $percorso    = 'chi-siamo.php';
   <div class="w">
     <h2>Hai un progetto che richiede precisione?</h2>
     <p class="grande">Se gestisci un archivio storico, uno studio con esigenze documentali complesse o un ente culturale, parliamone. Bastano 30 minuti per capire se possiamo aiutarti.</p>
-    <div class="azioni"><a class="btn" href="contatti.php">Scrivici</a><a class="btn vuoto" href="foliarium.php">Scopri Foliarium</a></div>
+    <div class="azioni"><a class="btn" href="contatti.php">Scrivici</a><a class="link" href="foliarium.php">Scopri Foliarium</a></div>
   </div>
 </section>
 

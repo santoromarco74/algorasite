@@ -7,7 +7,7 @@
 | `Logo_uff_Algora.jpg` | Marchio ufficiale Algora a colori, 2048×2048. Sorgente, non usato dalle pagine. |
 | `logo_foliarium1.png` | Marchio Foliarium a colori, 2816×1536. Sorgente, non ancora usato dalle pagine. |
 | `algora-marchio.svg` | **Variante monocromatica della "A"**, usata dal sito. |
-| `favicon-32.png`, `apple-touch-icon.png`, `icona-512.png` | Icone generate dalla variante monocromatica, bianca sul verde del sito. |
+| `favicon-32.png`, `apple-touch-icon.png`, `icona-512.png` | Icone generate dalla variante monocromatica, bianca sul blu del sito. |
 
 La favicon vera e propria è `favicon.ico` nella radice del sito, dove i browser
 la cercano anche senza che sia dichiarata.
@@ -15,7 +15,7 @@ la cercano anche senza che sia dichiarata.
 ## Come è stata ricavata la variante monocromatica
 
 Il marchio ufficiale è blu navy e rame. Nessuno dei due colori appartiene alla
-palette del sito (verde e rosa): inserito così
+palette del sito (bianco, nero e un blu più acceso): inserito così
 com'è nella barra di navigazione, sembrerebbe il marchio di un'altra azienda
 appoggiato sopra questo sito. La strada consueta in questi casi non è cambiare
 il marchio, ma affiancargli una variante monocromatica per gli usi in cui il

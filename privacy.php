@@ -47,7 +47,7 @@ $percorso    = 'privacy.php';
 
 <main id="contenuto">
 
-<header class="testata chiaro">
+<header class="testata">
   <div class="w">
   <h1>Informativa privacy</h1>
   <p class="grande">Questa pagina spiega quali dati personali raccogliamo attraverso il sito, perché li raccogliamo, per quanto tempo li conserviamo e quali diritti puoi esercitare. È redatta ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679.</p>
@@ -55,7 +55,7 @@ $percorso    = 'privacy.php';
   </div>
 </header>
 
-<section class="fascia">
+<section class="fascia filo">
   <div class="w con-sommario">
   <nav class="sommario" aria-label="Sezioni dell’informativa">
     <ol>

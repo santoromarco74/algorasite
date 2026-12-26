@@ -20,7 +20,7 @@ Il prodotto attorno a cui ruota la comunicazione del sito è **Foliarium**, un g
 
 La maggior parte dei siti per software house si appoggia a template generici o a CMS che frammentano il controllo sul codice. Realizzare un portale ad hoc risponde all'obiettivo di dimostrare che la programmazione web nativa (**HTML5, CSS3, JavaScript Vanilla, PHP e MySQL/MariaDB**) permette di ottenere:
 
-1. un'estetica caratterizzata ("Foglio di mappa", §3.2) coerente con il dominio trattato;
+1. un'estetica caratterizzata ("La lente", §3.2) coerente con il dominio trattato;
 2. un carico di rete ridotto, con un solo foglio di stile e un solo file JavaScript;
 3. conformità alla validazione W3C e alle regole di base di usabilità e accessibilità viste a lezione.
 
@@ -32,7 +32,7 @@ Il sito si articola su **6 pagine di contenuto**, servite da PHP, più **1 scrip
 
 | File | Ruolo |
 | :--- | :--- |
-| `index.php` | **Home.** Una ricerca di cognomi per somiglianza da provare subito, i numeri di Savona, il lavoro in Foliarium in quattro passi, un passaggio di proprietà, i destinatari, lo studio, invito alla demo. |
+| `index.php` | **Home.** Una ricerca di cognomi per somiglianza da provare subito, i numeri di Savona, il lavoro in Foliarium in quattro passi, un passaggio di proprietà, i destinatari, invito alla demo e studio. |
 | `chi-siamo.php` | **Profilo dello studio.** Filosofia dello sviluppo verticale, i tre valori guida, profilo del fondatore, stack tecnologico, prospettive future. |
 | `foliarium.php` | **Scheda prodotto.** Funzionalità di Foliarium (ricerca fuzzy, albero delle proprietà, audit trail, esportazione report), requisiti di sistema, licenze e pacchetti di assistenza. |
 | `caso-studio.php` | **Caso studio Archivio di Stato di Savona.** Risultati quantitativi (69 comuni, 12.000+ partite, 8.500+ possessori), confronto fra lavoro sulla carta e con Foliarium, sei fasi del progetto. |
@@ -46,11 +46,11 @@ Il sito si articola su **6 pagine di contenuto**, servite da PHP, più **1 scrip
 | `config-db.esempio.php` | Modello dei parametri di connessione. Il file vero, `config-db.php`, non sta in repository: va creato copiando questo (§5.5). |
 | `config-admin.php` | Impronta della password dell'area riservata, isolata come i parametri del database. |
 | `crea_db.sql` | Script DDL di creazione di database e tabella. |
-| `style.css` | Foglio di stile unico dell'intero sito (615 righe). |
-| `main.js` | Prova di ricerca e giro del prodotto nella home (69 righe). |
+| `style.css` | Foglio di stile unico dell'intero sito (570 righe). |
+| `main.js` | La lente: prova di ricerca nella home, schermate, fascia degli anni (159 righe). |
 | `robots.txt`, `sitemap.xml` | Indicazioni per i motori di ricerca. |
-| `fonts/` | Il carattere tipografico in formato WOFF2 (1 file variabile, 88 KB) con la licenza OFL. |
-| `img/` | Schermate del prodotto, disegno catastale, immagine per le anteprime social e fotogramma poster del filmato. La provenienza è descritta nei `LEGGIMI_*.md` di `no_zip/`. |
+| `fonts/` | I due caratteri tipografici in formato WOFF2 (2 file variabili, 79 KB in tutto) con le licenze OFL. |
+| `img/` | Schermate del prodotto, immagine per le anteprime social e fotogramma poster del filmato. La provenienza è descritta nei `LEGGIMI_*.md` di `no_zip/`. |
 | `video/` | Il filmato dimostrativo nelle due codifiche (§3.5). |
 
 ### 2.1 Perché PHP anche sulle pagine di contenuto
@@ -88,32 +88,30 @@ Il codice è scritto interamente a mano, senza editor WYSIWYG e senza framework 
 
 L'intero contenuto di ogni pagina è racchiuso in `<main id="contenuto">`: questo definisce il *landmark* principale e permette il funzionamento del collegamento di salto descritto in §6.
 
-### 3.2 Design system "Foglio di mappa"
+### 3.2 Design system "La lente"
 
-Il layout è stato rifatto a fine dicembre 2026, quando il sito è passato da progetto d'esame a sito aziendale. Sostituisce le due vesti precedenti, "Archivio Caldo" e "Mappa e percorso". L'idea guida è il foglio di mappa catastale: superfici piane divise da filetti, dove una particella si tinge quando conta qualcosa.
+Il layout è stato rifatto a fine dicembre 2026, quando il sito è passato da progetto d'esame a sito aziendale. Sostituisce le vesti precedenti, "Archivio Caldo" e "Mappa e percorso". L'idea guida è una lente d'ingrandimento su un registro: ciò che è sfocato diventa leggibile nel punto in cui si guarda. È lo strumento di chi lavora in archivio, e insieme quello che fa Foliarium.
 
 I valori sono raccolti in **variabili CSS** in `:root`:
 
-* **Colori:** verde (`#0f3328`), preso dal marchio Foliarium, per menu, aperture e inviti; rosa (`#f3b3ab`), la tinta con cui le mappe d'epoca segnavano i fabbricati, per ciò che è trovato, attivo o da premere; un fondo chiaro (`#e9efeb`) per alternare le fasce. Il testo è `#10241d`, bianco sul verde.
-* **Tipografia:** *Archivo*, licenza SIL OFL, un solo file variabile con due assi, peso e larghezza. La larghezza ha un significato: una voce stretta è in attesa, una larga è quella trovata o aperta.
+* **Colori:** bianco, un grigio chiaro (`#f1f2f4`) per alternare le fasce, testo quasi nero (`#111`) e un solo colore forte, il blu (`#1636d8`), per ciò che è trovato o da premere e come fondo degli inviti.
+* **Tipografia:** *Bodoni Moda* per titoli, nomi e cifre, *Hanken Grotesk* per il resto, entrambi con licenza SIL OFL. Il corpo ottico di Bodoni è fissato a 18: con quello automatico, ai corpi grandi, le aste sottili diventerebbero quasi invisibili a schermo.
 
-Il carattere è **ospitato sul sito**, in `fonts/`: un file WOFF2 da 88 KB, nel solo subset `latin`. Il sito non effettua **nessuna richiesta a domini esterni**: è la premessa di quanto descritto in §6.6. La direttiva `font-display: swap` mostra subito il testo con il carattere di ripiego.
+I caratteri sono **ospitati sul sito**, in `fonts/`: due file WOFF2 da 79 KB in tutto, nel solo subset `latin`. Il sito non effettua **nessuna richiesta a domini esterni**: è la premessa di quanto descritto in §6.6. La direttiva `font-display: swap` mostra subito il testo con il carattere di ripiego.
 
-I componenti hanno un nome solo in tutte le pagine: `.fascia` per le sezioni, `.due` per le due colonne, `.listino` per i prezzi, `.tragitto` per i passi in sequenza, `.invito` per la chiusura, `.modulo` e `.campo` per i moduli. Le classi `.verde`, `.rosa` e `.chiaro` assegnano il fondo.
+I componenti hanno un nome solo in tutte le pagine: `.registro` per la fascia sfocata, `.zoom` per le schermate sotto la lente, `.fascia` per le sezioni, `.due` per le due colonne, `.listino` per i prezzi, `.tragitto` per i passi in sequenza, `.invito` per la chiusura, `.modulo` e `.campo` per i moduli. Le classi `.blu` e `.chiaro` assegnano il fondo.
 
 ### 3.3 Struttura delle pagine
 
-1. **Il foglio dei cognomi.** `.foglio` è una griglia CSS di 42 celle con colonne di larghezza diversa. Il fondo dell'elenco, visibile nello spazio di 1px fra le celle, disegna i filetti.
-2. **Menu in alto.** `.barra` usa `position: sticky`. Sotto `861px` le voci stanno in un pannello `popover` nativo: apertura, chiusura con `Esc` e stato annunciato li gestisce il browser.
-3. **Giro del prodotto.** Quattro `<details>` con lo stesso attributo `name`, di cui il browser tiene aperto uno solo; su schermo largo la schermata del passo aperto sta a destra.
+1. **Il registro.** Nella home contiene 42 cognomi, nel caso studio gli anni dal 1830 al 2020. Sono due elenchi identici sovrapposti: quello sotto ha `filter: blur()`, quello sopra è nitido ma ritagliato a cerchio con `clip-path`. Il secondo lo crea `main.js`, così nel codice della pagina i nomi compaiono una volta sola.
+2. **Le schermate.** La lente è un cerchio che ha per sfondo la stessa immagine, ingrandita: nessun file in più da scaricare. L'ingrandimento si adatta alla risoluzione reale del file, per non mostrare un dettaglio che non c'è.
+3. **Menu in alto.** `.barra` usa `position: sticky`. Sotto `861px` le voci stanno in un pannello `popover` nativo: apertura, chiusura con `Esc` e stato annunciato li gestisce il browser.
 4. **Calendario delle fasi.** Nel caso studio ogni barra è lunga quanto è durata la fase, su nove settimane.
 5. **Assistenza a confronto.** I tre contratti stanno in una tabella, una riga per servizio.
 
-Il disegno degli inviti finali è `img/mappa-catastale.svg`, generato da `no_zip/genera-mappa.js`: è illustrativo, non riproduce un foglio catastale vero.
-
 ### 3.4 Comportamento responsive: impostazione mobile-first
 
-Il foglio di stile è scritto **mobile-first**: le regole di base descrivono lo schermo stretto e la disposizione larga arriva a `861px` con `@media (min-width: 861px)`. Punti di rottura minori riguardano singoli componenti: la tabella di confronto, i campi del modulo, il foglio dei cognomi, il suggerimento di scorrimento nell'area riservata. Ogni blocco `@media` sta accanto ai componenti che riguarda.
+Il foglio di stile è scritto **mobile-first**: le regole di base descrivono lo schermo stretto e la disposizione larga arriva a `861px` con `@media (min-width: 861px)`. Punti di rottura minori riguardano singoli componenti: la tabella di confronto, i campi del modulo, le colonne del piè di pagina, il suggerimento di scorrimento nell'area riservata. Ogni blocco `@media` sta accanto ai componenti che riguarda.
 
 Gli unici `!important` sono quelli del blocco `prefers-reduced-motion`, dove servono a scavalcare qualunque animazione dichiarata altrove.
 
@@ -144,13 +142,15 @@ La scheda prodotto pesa così **352 KB** al caricamento, contro i 183 KB di una 
 
 ## 4. CLIENT-SIDE: JAVASCRIPT VANILLA
 
-`main.js` è caricato solo dalla home e contiene due comportamenti, scritti in JavaScript ES6+ senza librerie.
+`main.js` è caricato dalla home, dalla scheda prodotto e dal caso studio. È scritto in JavaScript ES6+ senza librerie e contiene un solo elemento, la lente, in tre usi.
 
-**Prova di ricerca.** A ogni tasto calcola la distanza di Levenshtein fra il cognome scritto e i 42 del foglio, la rapporta alla lunghezza del più lungo dei due e accende le celle che superano la soglia scelta. Il calcolo avviene nel browser: ciò che si scrive non viene inviato. I cognomi sono esempi, non dati dei registri, e la pagina lo dichiara. È una dimostrazione del principio, non il motore di Foliarium.
+**Movimento.** La lente insegue il puntatore o il dito con un moto smorzato e si ferma quando arriva: a riposo non gira alcun ciclo di animazione. Quando il puntatore esce torna al suo posto. Su telefono `touch-action: pan-y` lascia libero lo scorrimento verticale della pagina.
 
-**Giro del prodotto.** Impedisce di chiudere tutti i passi, perché accanto resterebbe un vuoto.
+**Prova di ricerca.** A ogni tasto calcola la distanza di Levenshtein fra il cognome scritto e i 42 del registro, la rapporta alla lunghezza del più lungo dei due, elenca le grafie che arrivano almeno al 70% e porta la lente sulla più vicina. Il calcolo avviene nel browser: ciò che si scrive non viene inviato. I cognomi sono esempi, non dati dei registri, e la pagina lo dichiara. È una dimostrazione del principio, non il motore di Foliarium.
 
-Senza JavaScript la pagina arriva comunque con un risultato già calcolato da PHP, che usa la stessa formula, e il modulo di prova funziona ricaricando la pagina. Il menu e le domande frequenti usano elementi HTML nativi e non richiedono script.
+**Schermate.** Le immagini hanno `loading="lazy"`: la lente si aggiunge solo quando la sua è arrivata, per non anticiparne lo scaricamento.
+
+Senza JavaScript la pagina arriva comunque con un risultato già calcolato da PHP, che usa la stessa formula, con i nomi del registro nitidi e quelli trovati in blu, e il modulo di prova funziona ricaricando la pagina. Il menu e le domande frequenti usano elementi HTML nativi e non richiedono script.
 
 ---
 
@@ -340,7 +340,7 @@ L'accessibilità è stata trattata come requisito di progetto e non come rifinit
 
 Tutti i comandi sono elementi nativi: collegamenti, pulsanti, campi e, per le domande frequenti, `<details>` con `<summary>`. Sono già nell'ordine di tabulazione, rispondono a `Invio` e `Barra spaziatrice` e comunicano da soli lo stato aperto o chiuso, senza attributi ARIA da mantenere allineati. Ogni domanda è racchiusa in un `<h3>`, così che l'elenco sia percorribile anche per intestazioni.
 
-La pagina corrente è indicata nel menu con `aria-current="page"`. Nella prova di ricerca il numero di nomi trovati è in un elemento `<output>`, annunciato dai lettori di schermo a ogni variazione; la percentuale accanto al nome evita che il risultato sia affidato al solo colore.
+La pagina corrente è indicata nel menu con `aria-current="page"`. Nella prova di ricerca le grafie trovate stanno in un elemento `<output>`, annunciato dai lettori di schermo a ogni variazione, ciascuna con la propria percentuale: il risultato non è affidato né al solo colore né alla lente. Il registro sfocato ripete quei nomi come scena, quindi porta `aria-hidden="true"`. Sulle schermate la lente è un aiuto alla vista: ciò che dimostrano è scritto nel testo e nell'attributo `alt`.
 
 ### 6.2 Contrasto cromatico
 
@@ -348,18 +348,16 @@ Rapporti fra testo e fondo, calcolati con la formula WCAG (minimo richiesto 4,5:
 
 | Coppia | Rapporto |
 | :--- | :--- |
-| Testo su bianco | 16,2:1 |
-| Testo su rosa | 9,1:1 |
-| Testo su fondo chiaro | 13,9:1 |
-| Testo secondario su fondo chiaro | 6,3:1 |
-| Bianco su verde | 13,7:1 |
-| Testo corrente su verde | 9,6:1 |
-| Nomi non trovati su verde | 6,0:1 |
-| Rosa su pannello verde | 5,5:1 |
-| Rosso di errore su bianco | 7,4:1 |
-| Testo segnaposto nei campi | 5,7:1 |
+| Testo su bianco | 18,9:1 |
+| Testo su fondo chiaro | 16,9:1 |
+| Testo secondario su bianco | 7,7:1 |
+| Testo secondario su fondo chiaro | 6,9:1 |
+| Blu su bianco, bianco su blu | 8,2:1 |
+| Blu su fondo chiaro | 7,3:1 |
+| Rosso di errore su bianco | 6,9:1 |
+| Testo segnaposto nei campi | 5,8:1 |
 
-I bordi dei campi raggiungono 3,8:1, sopra il 3:1 richiesto agli elementi dell'interfaccia. L'analisi con axe-core non rileva violazioni in nessuna pagina a 1440 e 390 px.
+I bordi dei campi raggiungono 4,0:1, sopra il 3:1 richiesto agli elementi dell'interfaccia. L'analisi con axe-core non rileva violazioni in nessuna pagina a 1440 e 390 px.
 
 ### 6.3 Struttura, landmark e collegamento di salto
 
@@ -371,8 +369,8 @@ La gerarchia delle intestazioni è continua su tutte le pagine: un solo `<h1>`, 
 
 ### 6.4 Focus, movimento e modulo
 
-* **Focus visibile.** Una regola `:focus-visible` unica applica un contorno verde a ogni elemento attivabile, rosa sui fondi scuri. I campi del modulo avevano `outline: none` e affidavano il segnale di focus al solo colore del bordo: la dichiarazione è stata rimossa.
-* **Movimento.** A chi ha richiesto meno animazioni nelle impostazioni di sistema il sito risponde senza transizioni: le celle del foglio cambiano stato di colpo.
+* **Focus visibile.** Una regola `:focus-visible` unica applica un contorno blu a ogni elemento attivabile, bianco sui fondi blu; nel campo della prova di ricerca il segnale è il bordo inferiore, che diventa blu e tre volte più spesso. I campi del modulo avevano `outline: none` e affidavano il segnale di focus al solo colore del bordo: la dichiarazione è stata rimossa.
+* **Movimento.** A chi ha richiesto meno animazioni nelle impostazioni di sistema il sito risponde senza transizioni: la lente si sposta di colpo.
 * **Modulo.** Le etichette sono associate ai campi tramite `for`/`id`. Il campo del messaggio, obbligatorio lato server, porta ora anche l'attributo `required`, così l'errore viene segnalato dal browser prima dell'invio invece di costare un cambio di pagina. Nella scheda dei recapiti alcuni `<label>` erano usati come testo decorativo, senza alcun controllo da etichettare: sono stati sostituiti da `<span>`.
 
 ### 6.5 Validazione W3C
@@ -440,12 +438,12 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 
 ### 7.2 Verifica del nuovo layout
 
-Sul layout "Foglio di mappa" sono stati verificati, in locale con PHP 8.3 e MariaDB:
+Sul layout "La lente" sono stati verificati, in locale con PHP 8.3 e MariaDB:
 
 * validazione W3C senza errori né avvisi su HTML di tutte le pagine, pagina di errore del modulo e viste dell'area riservata comprese, e sul foglio di stile;
-* nessuna violazione axe-core a 1440 e 390 px e nessuno scorrimento orizzontale a 1440, 1024, 870, 390 e 320 px;
+* nessuna violazione axe-core a 1440 e 390 px e nessuno scorrimento orizzontale a 1920, 1440, 1024, 870, 390 e 320 px;
 * nessuna richiesta a domini esterni al caricamento;
-* prova di ricerca con e senza JavaScript, giro del prodotto, menu su telefono, categoria preselezionata nel modulo;
+* prova di ricerca con e senza JavaScript, lente con puntatore e con movimento ridotto, menu su telefono, categoria preselezionata nel modulo;
 * invio del modulo, rifiuto senza consenso, password errata, accesso, modifica, eliminazione e uscita nell'area riservata.
 
 I casi di §7.1 non compresi in questo elenco sono stati eseguiti sulla versione precedente; la logica PHP che verificano non è cambiata.
@@ -497,7 +495,7 @@ The product the site's communication revolves around is **Foliarium**, a managem
 
 Most software-house websites rely on generic templates or on CMSs that fragment control over the code. Building a bespoke site serves the goal of demonstrating that native web programming (**HTML5, CSS3, Vanilla JavaScript, PHP and MySQL/MariaDB**) is enough to obtain:
 
-1. a distinctive aesthetic ("Map sheet", §3.2) consistent with the subject matter;
+1. a distinctive aesthetic ("The lens", §3.2) consistent with the subject matter;
 2. a light network payload, with a single stylesheet and a single JavaScript file;
 3. compliance with W3C validation and with the basic usability and accessibility rules covered in the course.
 
@@ -509,7 +507,7 @@ The site is built on **6 content pages**, served by PHP, plus **1 server-side sc
 
 | File | Role |
 | :--- | :--- |
-| `index.php` | **Home.** A surname similarity search to try straight away, the Savona figures, work in Foliarium in four steps, a transfer of ownership, the intended users, the studio, invitation to the demo. |
+| `index.php` | **Home.** A surname similarity search to try straight away, the Savona figures, work in Foliarium in four steps, a transfer of ownership, the intended users, invitation to the demo and the studio. |
 | `chi-siamo.php` | **Studio profile.** The philosophy of vertical development, the three guiding values, founder profile, technology stack, future prospects. |
 | `foliarium.php` | **Product page.** Foliarium's features (fuzzy search, property tree, audit trail, report export), system requirements, licences and support packages. |
 | `caso-studio.php` | **Case study: State Archive of Savona.** Quantitative results (69 municipalities, 12,000+ land registry entries, 8,500+ owners), comparison between working on paper and with Foliarium, six project phases. |
@@ -523,11 +521,11 @@ The site is built on **6 content pages**, served by PHP, plus **1 server-side sc
 | `config-db.esempio.php` | Template for the connection parameters. The real file, `config-db.php`, is not in the repository: it is created by copying this one (§5.5). |
 | `config-admin.php` | Hash of the reserved area password, isolated like the database parameters. |
 | `crea_db.sql` | DDL script creating the database and the table. |
-| `style.css` | Single stylesheet for the whole site (615 lines). |
-| `main.js` | Search trial and product tour on the home page (69 lines). |
+| `style.css` | Single stylesheet for the whole site (570 lines). |
+| `main.js` | The lens: search trial on the home page, screenshots, band of years (159 lines). |
 | `robots.txt`, `sitemap.xml` | Directions for search engines. |
-| `fonts/` | The typeface in WOFF2 format (1 variable file, 88 KB) with its OFL licence. |
-| `img/` | Product screenshots, the cadastral drawing, the image for social previews and the video poster frame. Their provenance is described in the `LEGGIMI_*.md` files in `no_zip/`. |
+| `fonts/` | The two typefaces in WOFF2 format (2 variable files, 79 KB in total) with their OFL licences. |
+| `img/` | Product screenshots, the image for social previews and the video poster frame. Their provenance is described in the `LEGGIMI_*.md` files in `no_zip/`. |
 | `video/` | The demo video in its two encodings (§3.5). |
 
 ### 2.1 Why PHP on the content pages too
@@ -565,32 +563,30 @@ The code is written entirely by hand, without WYSIWYG editors and without CSS fr
 
 The entire content of each page is wrapped in `<main id="contenuto">`: this defines the main *landmark* and makes the skip link described in §6 work.
 
-### 3.2 The "Map sheet" design system
+### 3.2 "The lens" design system
 
-The layout was redone in late December 2026, when the site moved from exam project to company website. It replaces the two previous looks, "Warm Archive" and "Map and route". The guiding idea is the cadastral map sheet: flat surfaces divided by hairlines, where a parcel takes on colour when it matters.
+The layout was redone in late December 2026, when the site moved from exam project to company website. It replaces the previous looks, "Warm Archive" and "Map and route". The guiding idea is a magnifying glass over a register: what is blurred becomes legible at the point one looks at. It is the tool of those who work in archives, and at the same time what Foliarium does.
 
 The values are collected as **CSS variables** in `:root`:
 
-* **Colours:** green (`#0f3328`), taken from the Foliarium logo, for menu, openings and invitations; pink (`#f3b3ab`), the tint that marked buildings on period maps, for whatever is found, active or to be pressed; a light ground (`#e9efeb`) to alternate the bands. Text is `#10241d`, white on green.
-* **Typography:** *Archivo*, SIL OFL licence, a single variable file with two axes, weight and width. Width carries meaning: a narrow item is waiting, a wide one is the one found or open.
+* **Colours:** white, a light grey (`#f1f2f4`) to alternate the bands, near-black text (`#111`) and a single strong colour, blue (`#1636d8`), for whatever is found or to be pressed and as the ground of the invitations.
+* **Typography:** *Bodoni Moda* for headings, names and figures, *Hanken Grotesk* for the rest, both under the SIL OFL licence. Bodoni's optical size is fixed at 18: with the automatic one, at large sizes, the thin strokes would become almost invisible on screen.
 
-The typeface is **self-hosted**, under `fonts/`: one 88 KB WOFF2 file, in the `latin` subset only. The site makes **no request to any external domain**: that is the premise of §6.6. The `font-display: swap` directive shows the text immediately in the fallback face.
+The typefaces are **self-hosted**, under `fonts/`: two WOFF2 files, 79 KB in total, in the `latin` subset only. The site makes **no request to any external domain**: that is the premise of §6.6. The `font-display: swap` directive shows the text immediately in the fallback face.
 
-Components have a single name across all pages: `.fascia` for sections, `.due` for two columns, `.listino` for prices, `.tragitto` for sequential steps, `.invito` for the closing, `.modulo` and `.campo` for forms. The classes `.verde`, `.rosa` and `.chiaro` assign the background.
+Components have a single name across all pages: `.registro` for the blurred band, `.zoom` for the screenshots under the lens, `.fascia` for sections, `.due` for two columns, `.listino` for prices, `.tragitto` for sequential steps, `.invito` for the closing, `.modulo` and `.campo` for forms. The classes `.blu` and `.chiaro` assign the background.
 
 ### 3.3 Page structure
 
-1. **The surname sheet.** `.foglio` is a CSS grid of 42 cells with columns of different widths. The list's background, visible in the 1px gap between cells, draws the hairlines.
-2. **Menu at the top.** `.barra` uses `position: sticky`. Below `861px` the items sit in a native `popover` panel: opening, closing with `Esc` and the announced state are handled by the browser.
-3. **Product tour.** Four `<details>` sharing the same `name` attribute, of which the browser keeps only one open; on wide screens the screenshot of the open step sits on the right.
+1. **The register.** On the home page it holds 42 surnames, in the case study the years from 1830 to 2020. It is two identical lists stacked: the lower one has `filter: blur()`, the upper one is sharp but cut to a circle with `clip-path`. The second is created by `main.js`, so the names appear only once in the page's code.
+2. **The screenshots.** The lens is a circle whose background is the same image, enlarged: no extra file to download. The magnification adapts to the file's actual resolution, so as not to show detail that is not there.
+3. **Menu at the top.** `.barra` uses `position: sticky`. Below `861px` the items sit in a native `popover` panel: opening, closing with `Esc` and the announced state are handled by the browser.
 4. **Phase calendar.** In the case study each bar is as long as its phase lasted, over nine weeks.
 5. **Support plans compared.** The three contracts are in one table, one row per service.
 
-The drawing in the closing invitations is `img/mappa-catastale.svg`, generated by `no_zip/genera-mappa.js`: it is illustrative and does not reproduce a real cadastral sheet.
-
 ### 3.4 Responsive behaviour: a mobile-first stylesheet
 
-The stylesheet is written **mobile-first**: the base rules describe the narrow screen and the wide layout arrives at `861px` with `@media (min-width: 861px)`. Minor breakpoints concern single components: the comparison table, the form fields, the surname sheet, the scrolling hint in the reserved area. Each `@media` block sits next to the components it concerns.
+The stylesheet is written **mobile-first**: the base rules describe the narrow screen and the wide layout arrives at `861px` with `@media (min-width: 861px)`. Minor breakpoints concern single components: the comparison table, the form fields, the footer columns, the scrolling hint in the reserved area. Each `@media` block sits next to the components it concerns.
 
 The only `!important` declarations are those in the `prefers-reduced-motion` block, where they override any animation declared elsewhere.
 
@@ -621,13 +617,15 @@ The product page therefore weighs **352 KB** on load, against the 183 KB of a pa
 
 ## 4. CLIENT SIDE: VANILLA JAVASCRIPT
 
-`main.js` is loaded by the home page only and contains two behaviours, written in ES6+ JavaScript without libraries.
+`main.js` is loaded by the home page, the product page and the case study. It is written in ES6+ JavaScript without libraries and contains a single element, the lens, in three uses.
 
-**Search trial.** On every keystroke it computes the Levenshtein distance between the typed surname and the 42 on the sheet, relates it to the length of the longer of the two and lights up the cells above the chosen threshold. The computation runs in the browser: what is typed is not sent anywhere. The surnames are examples, not register data, and the page says so. It demonstrates the principle; it is not Foliarium's engine.
+**Motion.** The lens follows the pointer or the finger with a damped movement and stops on arrival: at rest no animation loop is running. When the pointer leaves, it returns to its place. On phones `touch-action: pan-y` leaves the page's vertical scrolling free.
 
-**Product tour.** It prevents all steps from being closed, since that would leave a gap beside them.
+**Search trial.** On every keystroke it computes the Levenshtein distance between the typed surname and the 42 in the register, relates it to the length of the longer of the two, lists the spellings that reach at least 70% and moves the lens to the closest one. The computation runs in the browser: what is typed is not sent anywhere. The surnames are examples, not register data, and the page says so. It demonstrates the principle; it is not Foliarium's engine.
 
-Without JavaScript the page still arrives with a result already computed by PHP, using the same formula, and the trial form works by reloading the page. The menu and the frequently asked questions use native HTML elements and need no script.
+**Screenshots.** The images have `loading="lazy"`: the lens is added only once its own has arrived, so as not to bring the download forward.
+
+Without JavaScript the page still arrives with a result already computed by PHP, using the same formula, with the register's names sharp and those found in blue, and the trial form works by reloading the page. The menu and the frequently asked questions use native HTML elements and need no script.
 
 ---
 
@@ -817,7 +815,7 @@ Accessibility was treated as a project requirement rather than as a finishing to
 
 All controls are native elements: links, buttons, fields and, for the frequently asked questions, `<details>` with `<summary>`. They are already in the tab order, respond to `Enter` and `Space` and communicate their open or closed state on their own, with no ARIA attributes to keep in step. Each question is wrapped in an `<h3>`, so that the list can also be traversed by headings.
 
-The current page is marked in the menu with `aria-current="page"`. In the search trial the number of names found is in an `<output>` element, announced by screen readers at every change; the percentage beside each name means the result does not rely on colour alone.
+The current page is marked in the menu with `aria-current="page"`. In the search trial the spellings found are in an `<output>` element, announced by screen readers at every change, each with its own percentage: the result relies neither on colour alone nor on the lens. The blurred register repeats those names as scenery, so it carries `aria-hidden="true"`. On the screenshots the lens is a visual aid: what they demonstrate is written in the text and in the `alt` attribute.
 
 ### 6.2 Colour contrast
 
@@ -825,18 +823,16 @@ Text to background ratios, computed with the WCAG formula (required minimum 4.5:
 
 | Pair | Ratio |
 | :--- | :--- |
-| Text on white | 16.2:1 |
-| Text on pink | 9.1:1 |
-| Text on light ground | 13.9:1 |
-| Secondary text on light ground | 6.3:1 |
-| White on green | 13.7:1 |
-| Body text on green | 9.6:1 |
-| Unmatched names on green | 6.0:1 |
-| Pink on green panel | 5.5:1 |
-| Error red on white | 7.4:1 |
-| Placeholder text in fields | 5.7:1 |
+| Text on white | 18.9:1 |
+| Text on light ground | 16.9:1 |
+| Secondary text on white | 7.7:1 |
+| Secondary text on light ground | 6.9:1 |
+| Blue on white, white on blue | 8.2:1 |
+| Blue on light ground | 7.3:1 |
+| Error red on white | 6.9:1 |
+| Placeholder text in fields | 5.8:1 |
 
-Field borders reach 3.8:1, above the 3:1 required of interface elements. Analysis with axe-core reports no violations on any page at 1440 and 390 px.
+Field borders reach 4.0:1, above the 3:1 required of interface elements. Analysis with axe-core reports no violations on any page at 1440 and 390 px.
 
 ### 6.3 Structure, landmarks and skip link
 
@@ -848,8 +844,8 @@ The heading hierarchy is continuous across all pages: a single `<h1>`, `<h2>` se
 
 ### 6.4 Focus, motion and the form
 
-* **Visible focus.** A single `:focus-visible` rule applies a green outline to every actionable element, pink on dark backgrounds. The form fields had `outline: none` and entrusted the focus signal to the border colour alone: that declaration was removed.
-* **Motion.** Anyone who has asked for less motion in their system settings gets the site without transitions: the cells of the sheet change state at once.
+* **Visible focus.** A single `:focus-visible` rule applies a blue outline to every actionable element, white on blue backgrounds; in the search trial field the signal is the bottom border, which turns blue and three times thicker. The form fields had `outline: none` and entrusted the focus signal to the border colour alone: that declaration was removed.
+* **Motion.** Anyone who has asked for less motion in their system settings gets the site without transitions: the lens moves at once.
 * **Form.** Labels are tied to fields through `for`/`id`. The message field, mandatory server-side, now also carries the `required` attribute, so the error is flagged by the browser before submission instead of costing a page change. In the contact details panel some `<label>`s were being used as decorative text, with no control to label: they were replaced by `<span>`s.
 
 ### 6.5 W3C validation
@@ -917,12 +913,12 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 
 ### 7.2 Verifying the new layout
 
-On the "Map sheet" layout the following were checked locally, with PHP 8.3 and MariaDB:
+On "The lens" layout the following were checked locally, with PHP 8.3 and MariaDB:
 
 * W3C validation with neither errors nor warnings on the HTML of all pages, including the form error page and the reserved area views, and on the stylesheet;
-* no axe-core violations at 1440 and 390 px and no horizontal scrolling at 1440, 1024, 870, 390 and 320 px;
+* no axe-core violations at 1440 and 390 px and no horizontal scrolling at 1920, 1440, 1024, 870, 390 and 320 px;
 * no request to external domains on load;
-* the search trial with and without JavaScript, the product tour, the menu on phones, the preselected category in the form;
+* the search trial with and without JavaScript, the lens with a pointer and with reduced motion, the menu on phones, the preselected category in the form;
 * form submission, rejection without consent, wrong password, login, editing, deletion and logout in the reserved area.
 
 The cases in §7.1 not included in this list were run on the previous version; the PHP logic they verify has not changed.

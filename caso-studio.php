@@ -3,6 +3,7 @@ $active      = 'caso-studio';
 $titolo      = 'Caso Studio — Archivio di Stato di Savona | Algora Studio';
 $descrizione = 'Come Foliarium ha digitalizzato 190 anni di storia catastale per l\'Archivio di Stato di Savona. Il caso studio completo.';
 $percorso    = 'caso-studio.php';
+$script      = true;
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -18,9 +19,18 @@ $percorso    = 'caso-studio.php';
 
 <main id="contenuto">
 
-<header class="testata rosa">
+<!-- Gli anni dal 1830, uno ogni dieci: fascia decorativa, i dati sono sotto -->
+<div class="registro basso" aria-hidden="true">
+  <ul>
+    <?php foreach (range(1830, 2020, 10) as $anno): ?>
+    <li<?= $anno === 1830 ? ' class="si"' : '' ?>><?= $anno ?></li>
+    <?php endforeach; ?>
+  </ul>
+</div>
+
+<header class="testata">
   <div class="w">
-    <h1>190 anni di catasto a Savona, consultabili in pochi secondi</h1>
+    <h1>190 anni di catasto a&nbsp;Savona, consultabili in pochi secondi</h1>
     <dl class="cifre">
       <div><dt>inizio dei registri</dt><dd>1830</dd></div>
       <div><dt>comuni gestiti</dt><dd>69</dd></div>
@@ -49,7 +59,7 @@ $percorso    = 'caso-studio.php';
   </div>
 </section>
 
-<div class="fascia verde">
+<div class="fascia blu">
   <div class="w">
     <figure class="citazione">
       <blockquote><p>«In pochi secondi troviamo qualsiasi partita catastale. Quello che prima richiedeva ore di ricerca manuale oggi è immediato.»</p></blockquote>
@@ -112,7 +122,7 @@ $percorso    = 'caso-studio.php';
   <div class="w">
     <h2>Hai un archivio storico da rendere consultabile?</h2>
     <p class="grande">Il primo passo è una conversazione: raccontaci la tua situazione e capiamo insieme se Foliarium fa per te.</p>
-    <div class="azioni"><a class="btn" href="contatti.php#demo">Richiedi una demo</a><a class="btn vuoto" href="foliarium.php">Scopri Foliarium</a></div>
+    <div class="azioni"><a class="btn" href="contatti.php#demo">Richiedi una demo</a><a class="link" href="foliarium.php">Scopri Foliarium</a></div>
   </div>
 </section>
 

@@ -3,6 +3,7 @@ $active      = 'foliarium';
 $titolo      = 'Foliarium — Gestione Archivi Catastali Storici | Algora Studio';
 $descrizione = 'Foliarium è il software desktop per la gestione e consultazione degli archivi catastali storici italiani. Sviluppato da Algora Studio.';
 $percorso    = 'foliarium.php';
+$script      = true;
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -18,15 +19,15 @@ $percorso    = 'foliarium.php';
 
 <main id="contenuto">
 
-<header class="testata prodotto verde">
-  <div class="w prodotto-testo">
-    <div>
-      <h1>Foliarium</h1>
+<header class="testata prodotto">
+  <div class="w">
+    <h1>Foliarium</h1>
+    <div class="due">
       <p class="motto">dove il tempo incontra i dati</p>
-    </div>
-    <div>
+      <div>
       <p class="grande">Digitalizza, gestisce e consulta gli archivi catastali storici italiani. In uso presso l’Archivio di Stato di Savona dalla versione 1.0.</p>
-      <div class="azioni"><a class="btn" href="contatti.php#demo">Richiedi una demo</a><a class="btn vuoto" href="#prezzi">Vedi i prezzi</a></div>
+      <div class="azioni"><a class="btn" href="contatti.php#demo">Richiedi una demo</a><a class="link" href="#prezzi">Vedi i prezzi</a></div>
+      </div>
     </div>
   </div>
 </header>
@@ -78,7 +79,7 @@ $percorso    = 'foliarium.php';
             <li>Risultati esportabili in CSV e PDF</li>
           </ul>
         </div>
-        <img src="img/foliarium-dettaglio-partita.png" width="938" height="577" loading="lazy" decoding="async" alt="Scheda della partita 3003 bis di Carcare in Foliarium: dati generali, impianto del 1951 e possessore Gaggero Antonio di Marco.">
+        <div class="zoom" data-x=".42" data-y=".5"><img src="img/foliarium-ricerca-partite.png" width="1917" height="1032" loading="lazy" decoding="async" alt="Elenco delle partite in Foliarium, filtrabile per comune, numero e possessore, con la scheda aperta della partita 3003 bis di Carcare: possessore Gaggero Antonio di Marco."></div>
       </li>
       <li>
         <div>
@@ -90,7 +91,7 @@ $percorso    = 'foliarium.php';
             <li>Report genealogico in PDF</li>
           </ul>
         </div>
-        <img src="img/foliarium-dettaglio-albero.png" width="622" height="335" loading="lazy" decoding="async" alt="Albero genealogico della partita 1001 di Savona: la partita precedente, intestata a Bolla Teresa fu Luigi, passa per vendita il 15 giugno 1891.">
+        <div class="zoom" data-x=".42" data-y=".62"><img src="img/foliarium-albero-genealogico.png" width="1908" height="996" loading="lazy" decoding="async" alt="Albero genealogico della partita 1001 di Savona: la partita precedente, intestata a Bolla Teresa fu Luigi, passa per vendita il 15 giugno 1891."></div>
       </li>
       <li>
         <div>
@@ -102,7 +103,7 @@ $percorso    = 'foliarium.php';
             <li>Importazione massiva da CSV</li>
           </ul>
         </div>
-        <img src="img/foliarium-ricerca-partite.png" width="1917" height="1032" loading="lazy" decoding="async" alt="Elenco delle partite in Foliarium, filtrabile per comune, numero e possessore.">
+        <div class="zoom" data-x=".18" data-y=".56"><img src="img/foliarium-dettaglio-partita.png" width="938" height="577" loading="lazy" decoding="async" alt="Scheda della partita 3003 bis di Carcare in Foliarium: dati generali, impianto del 1951 e possessore Gaggero Antonio di Marco."></div>
       </li>
       <li>
         <div>
@@ -114,7 +115,7 @@ $percorso    = 'foliarium.php';
             <li>Esportazione massiva per comune</li>
           </ul>
         </div>
-        <img src="img/foliarium-dettaglio-report.png" width="600" height="650" loading="lazy" decoding="async" alt="Report genealogico testuale della partita 1001 di Savona, con intestatari, predecessori e successori.">
+        <div class="zoom" data-x=".76" data-y=".5"><img src="img/foliarium-esportazione.png" width="1910" height="999" loading="lazy" decoding="async" alt="Esportazione da Foliarium, con il file risultante aperto nel foglio di calcolo."></div>
       </li>
       <li>
         <div>
@@ -126,7 +127,7 @@ $percorso    = 'foliarium.php';
             <li>Sessioni tracciate</li>
           </ul>
         </div>
-        <img src="img/foliarium-cruscotto.png" width="1915" height="1031" loading="lazy" decoding="async" alt="Schermata iniziale di Foliarium: ricerca rapida, contatori dell’archivio dimostrativo e attività recenti degli utenti.">
+        <div class="zoom" data-x=".3" data-y=".78"><img src="img/foliarium-cruscotto.png" width="1915" height="1031" loading="lazy" decoding="async" alt="Schermata iniziale di Foliarium: ricerca rapida, contatori dell’archivio dimostrativo e attività recenti degli utenti."></div>
       </li>
       <li>
         <div>
@@ -138,9 +139,10 @@ $percorso    = 'foliarium.php';
             <li>Suggerimenti automatici di manutenzione</li>
           </ul>
         </div>
-        <img src="img/foliarium-statistiche.png" width="1908" height="978" loading="lazy" decoding="async" alt="Statistiche di Foliarium: partite per comune, stato delle partite e variazioni registrate per anno.">
+        <div class="zoom" data-x=".79" data-y=".42"><img src="img/foliarium-statistiche.png" width="1908" height="978" loading="lazy" decoding="async" alt="Statistiche di Foliarium: partite per comune, stato delle partite e variazioni registrate per anno."></div>
       </li>
     </ul>
+    <p class="nota">Passa sulle schermate per ingrandirle. Vengono dall’archivio dimostrativo.</p>
   </div>
 </section>
 
@@ -204,7 +206,7 @@ $percorso    = 'foliarium.php';
   <div class="w">
     <h2>Guardalo in funzione, con noi</h2>
     <p class="grande">Una dimostrazione gratuita di 45 minuti in videochiamata, su dati storici della provincia di Savona.</p>
-    <div class="azioni"><a class="btn" href="contatti.php#demo">Richiedi una demo</a><a class="btn vuoto" href="caso-studio.php">Leggi il caso studio</a></div>
+    <div class="azioni"><a class="btn" href="contatti.php#demo">Richiedi una demo</a><a class="link" href="caso-studio.php">Leggi il caso studio</a></div>
   </div>
 </section>
 

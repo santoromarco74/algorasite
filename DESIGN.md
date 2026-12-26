@@ -1,48 +1,49 @@
 # Design
 
-Sistema visivo del sito, "Foglio di mappa". I valori vivono in `:root` di
+Sistema visivo del sito, "La lente". I valori vivono in `:root` di
 `style.css`: se questo file e il foglio di stile divergono, vale il foglio.
 
 ## Idea
 
-Un foglio di mappa catastale: superfici piane divise da filetti, dove una
-particella si tinge quando conta qualcosa. La home non descrive la ricerca di
-Foliarium, la fa provare. Tono da azienda: diretto, preciso, senza ornamenti.
+Una lente d'ingrandimento su un registro: ciò che è sfocato diventa leggibile
+nel punto in cui si guarda. È lo strumento di chi lavora in archivio e insieme
+quello che fa Foliarium. La home non descrive la ricerca, la fa provare. Tono
+da azienda: diretto, preciso, senza ornamenti.
 
 ## Colore
 
 | Ruolo | Valore |
 | :--- | :--- |
-| Marchio: menu, aperture, inviti, pulsanti su chiaro | verde `#0f3328`, passaggio del mouse `#1d4c3d` |
-| Trovato, attivo, da premere (sul verde) | rosa `#f3b3ab`, tenue `#f8cec8` |
-| Fasce alternate | chiaro `#e9efeb` |
-| Testo | `#10241d`, secondario `#435a51` |
-| Testo su verde | bianco nei titoli, `#c9dcd3` nel corrente |
-| Errore, conferma | `#a3202e`, `#1a5a38` |
+| Fondo | bianco, fasce alternate `#f1f2f4` |
+| Testo | `#111`, secondario `#50535a` |
+| Trovato, da premere, fondo degli inviti | blu `#1636d8` |
+| Errore, conferma | `#b3141f`, `#17663a` |
 
-Il verde viene dal marchio Foliarium, il rosa dalla tinta dei fabbricati sulle
-mappe d'epoca. Il testo supera 4,5:1 su ogni fondo.
+Un solo colore forte. Sul blu il testo è bianco. Il testo supera 4,5:1 su ogni
+fondo.
 
 ## Carattere
 
-Archivo variabile, un solo file, assi di peso e larghezza. Titoli 620, testo
-400, 18px su desktop e 17px su telefono. La larghezza ha un significato:
-stretto è in attesa, largo è trovato o aperto. Non si usa come decorazione.
+- Bodoni Moda 500 per titoli, nomi, cifre e motto, con corpo ottico fissato a
+  18: a corpi grandi le aste sottili sparirebbero su schermo.
+- Hanken Grotesk per tutto il resto, 19px su desktop e 18px su telefono.
 
 ## Struttura
 
-- Contenitore di 1320px, margine laterale di 20px, fasce a fondo pieno.
+- Contenitore fino a 1600px, margine laterale fra 20 e 64px, fasce a fondo pieno.
 - Punto di rottura principale a 861px.
 - Menu in alto, fisso; su telefono pannello `popover` nativo.
-- Particelle, listino e tabelle ad angolo vivo. Raggi: 4px campi, 6px pulsanti,
-  8px immagini e riquadri dei moduli.
+- Angoli vivi ovunque; il cerchio è riservato alla lente e a ciò che richiama.
 
 ## Regole
 
+- La lente serve a leggere: registro dei cognomi, schermate, anni del caso
+  studio. Non si usa come decorazione altrove.
+- A riposo la lente sta su un punto significativo, mai su uno spazio vuoto.
+- Nessuna informazione sta solo sotto la lente: la fascia sfocata è nascosta ai
+  lettori di schermo e gli stessi dati si leggono nel testo accanto.
+- Senza JavaScript i nomi sono nitidi e le schermate restano semplici immagini.
 - Nessuna etichetta sopra i titoli e nessuna numerazione decorativa.
 - `.tragitto` e `.fasi` solo per passi che hanno davvero un ordine.
-- Filetti e tabelle al posto di griglie di schede con ombra.
-- Il movimento sta nella larghezza del carattere e nella tinta delle celle.
-- Il disegno catastale compare solo negli inviti finali, mai sotto il testo.
 - I dati dimostrativi si dichiarano sempre come tali.
 - Nessuna risorsa da domini esterni.
