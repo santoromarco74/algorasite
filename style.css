@@ -565,6 +565,9 @@ h3 { font-size: 21px; line-height: 1.3; font-weight: 600; }
   min-height: 32px; padding: 0; border: 0; background: none; color: inherit;
   font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer;
 }
+.ar-accessi { padding: 0; list-style: none; }
+.ar-accessi li { padding: 8px 0; border-top: 1px solid var(--filo); overflow-wrap: anywhere; }
+.ar-accessi .rosso { color: var(--errore); }
 .ar-messaggio { padding: 16px 20px; background: var(--pergamena); }
 .servizio .ar-nuovo { max-width: 860px; margin: 56px 0 0; }
 .servizio .ar-nuovo h2 { font-size: clamp(27px, 2.6vw, 36px); }

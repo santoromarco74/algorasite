@@ -43,10 +43,10 @@ Il sito si articola su **6 pagine di contenuto**, servite da PHP, più **1 scrip
 | `archivio.php` | **Area riservata.** Schermata di servizio protetta da password: elenco delle richieste, inserimento manuale, modifica ed eliminazione (§5.7). |
 | `config-db.esempio.php` | Modello dei parametri di connessione. Il file vero, `config-db.php`, non sta in repository: va creato copiando questo (§5.5). |
 | `config-email.esempio.php` | Modello dei parametri della casella che spedisce gli avvisi. Anche `config-email.php` non sta in repository (§5.8). |
-| `config-admin.php` | Impronta della password dell'area riservata, isolata come i parametri del database. |
-| `crea_db.sql` | Script DDL di creazione di database e tabella. |
+| `config-admin.esempio.php` | Modello con l'impronta della password dell'area riservata. Anche `config-admin.php` non sta in repository (§5.7). |
+| `crea_db.sql` | Script DDL di creazione di database e tabelle. |
 | `lib/phpmailer/` | PHPMailer 7.5.0, licenza LGPL 2.1, copiata senza modifiche: l'unica libreria di terzi del progetto (§5.8). |
-| `style.css` | Foglio di stile unico dell'intero sito (580 righe). |
+| `style.css` | Foglio di stile unico dell'intero sito (583 righe). |
 | `main.js` | La lente: prova di ricerca nella home, schermate, fascia degli anni (159 righe). |
 | `robots.txt`, `sitemap.xml` | Indicazioni per i motori di ricerca. |
 | `fonts/` | I due caratteri tipografici in formato WOFF2 (2 file variabili, 79 KB in tutto) con le licenze OFL. |
@@ -300,18 +300,24 @@ Una pagina di terzi non può leggere quel valore, quindi non può costruire una 
 
 #### Autenticazione
 
-Il file `config-admin.php` non contiene la password ma la sua **impronta** calcolata con `password_hash()`, isolata dalla logica applicativa come i parametri del database:
+Il file `config-admin.php` non contiene la password ma la sua **impronta** calcolata con `password_hash()`, isolata dalla logica applicativa ed esclusa dal repository come i parametri del database (§5.5). Il codice che segue è ridotto all'essenziale:
 
 ```php
-if (password_verify($_POST['password'] ?? '', $cfgAdmin['password_hash'])) {
+if (password_verify($_POST['password'] ?? '', $cfg['password_hash'])) {
     session_regenerate_id(true);
     $_SESSION['archivio_admin'] = true;
 }
 ```
 
-L'algoritmo bcrypt è lento per costruzione e applica un *sale* diverso a ogni chiamata: due impronte della stessa password sono diverse fra loro e non sono confrontabili con una tabella precalcolata. `session_regenerate_id(true)` sostituisce l'identificativo di sessione nel momento in cui cambiano i privilegi, così un identificativo eventualmente imposto prima dell'accesso non vale più nulla (*session fixation*). Il messaggio di errore è unico e generico: a un estraneo non si conferma mai quale metà della credenziale ha indovinato.
+L'algoritmo bcrypt è lento per costruzione e applica un *sale* diverso a ogni chiamata: due impronte della stessa password sono diverse fra loro e non sono confrontabili con una tabella precalcolata. `session_regenerate_id(true)` sostituisce l'identificativo di sessione nel momento in cui cambiano i privilegi, così un identificativo eventualmente imposto prima dell'accesso non vale più nulla (*session fixation*). La password iniziale del progetto è nella storia del repository, che è pubblico: il codice la rifiuta anche se la sua impronta fosse ancora in uso.
 
-I limiti dell'impostazione sono dichiarati nel commento in testa al file: una password unica condivisa protegge l'accesso ma non distingue chi entra e non frena i tentativi ripetuti. Mancano ancora HTTPS obbligatorio, limitazione dei tentativi e registro degli accessi; con più persone servono anche utenze nominali.
+Attorno alla password ci sono altre tre protezioni:
+
+* **HTTPS obbligatorio.** Una richiesta in chiaro viene rimandata all'indirizzo `https://`; fa eccezione solo l'ambiente locale. Il cookie di sessione è `Secure`, `HttpOnly` e `SameSite=Lax`.
+* **Blocco dei tentativi.** Dopo 5 errori in 15 minuti dallo stesso indirizzo la password non viene più nemmeno verificata. Il conteggio sta nella tabella `accessi` e non in sessione, perché chi attacca può scartare il cookie a ogni richiesta. Ogni tentativo si registra prima della verifica, così anche molte richieste contemporanee si contano a vicenda; degli indirizzi IPv6 si considera la rete `/64`. Se il database non risponde non si entra.
+* **Registro degli accessi.** La schermata elenca gli ultimi dieci tentativi con data, esito e indirizzo. Le righe più vecchie di 90 giorni vengono cancellate al tentativo successivo, come dichiara l'informativa.
+
+Resta un limite: una password unica non distingue chi entra. Con più persone servono utenze nominali.
 
 #### La conferma di eliminazione è una pagina, non una finestra di dialogo
 
@@ -431,14 +437,14 @@ L'informativa in `privacy.php` documenta comunque la situazione, perché l'assen
 
 1. Avviare i moduli **Apache** e **MySQL/MariaDB** del proprio ambiente locale (XAMPP, MAMP o WAMP).
 2. Copiare la cartella del progetto nella directory servita dal server (per esempio `C:\xampp\htdocs\algora_site` oppure `C:\wamp64\www\algora_site`).
-3. Aprire **phpMyAdmin** (`http://localhost/phpmyadmin`) ed eseguire lo script `crea_db.sql`, che crea il database `algorast_db` e la tabella `contatti`.
+3. Aprire **phpMyAdmin** (`http://localhost/phpmyadmin`) ed eseguire lo script `crea_db.sql`, che crea il database `algorast_db` e le tabelle `contatti` e `accessi`.
 4. Copiare `config-db.esempio.php` in `config-db.php` e riempirlo: il file vero non sta in repository (§5.5). Il progetto usa un utente MySQL dedicato (`algorast_user`) con privilegi limitati al database `algorast_db`, invece dell'utente `root` predefinito di XAMPP/MAMP/WAMP: se l'utente non esiste ancora va creato e associato al database, altrimenti l'inserimento dei contatti fallisce con un errore di accesso. Le credenziali sono deliberatamente le stesse dell'hosting, per la ragione spiegata in §5.5: così il file non va toccato al momento della pubblicazione.
 5. Aprire `http://localhost/algora_site/index.php`.
 6. Per collaudare la parte server-side, aprire `http://localhost/algora_site/contatti.php`, compilare il modulo e inviarlo. Va verificato che compaia la pagina di conferma e che la riga sia presente nella tabella `contatti`.
-7. Per collaudare l'area riservata (§5.7), aprire `http://localhost/algora_site/archivio.php` — o seguire il collegamento "Area riservata" nel piè di pagina — ed entrare con la password iniziale `algora2025`, da cambiare prima della pubblicazione. Per sostituirla si rigenera l'impronta da riga di comando e si aggiorna `config-admin.php`:
+7. Per collaudare l'area riservata (§5.7), aprire `http://localhost/algora_site/archivio.php` — o seguire il collegamento "Area riservata" nel piè di pagina — ed entrare con la password scelta. Prima si calcola la sua impronta da riga di comando e la si incolla in `config-admin.php`, copiato da `config-admin.esempio.php`:
 
 ```
-php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
+php -r "echo password_hash(readline('Password: '), PASSWORD_DEFAULT), PHP_EOL;"
 ```
 
 ### 7.1 Casi di prova eseguiti
@@ -455,6 +461,9 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 | Stringa di SQL injection nel campo nome | Memorizzata come testo, tabella intatta | Superato |
 | Database irraggiungibile | Messaggio generico all'utente, dettaglio nel log, nessun dato tecnico esposto | Superato |
 | Area riservata: password errata | Messaggio generico, nessun accesso | Superato |
+| Area riservata: sesto tentativo dopo 5 errori | Bloccato, anche con la password giusta; accesso di nuovo possibile dopo 15 minuti | Superato |
+| Area riservata: 12 tentativi contemporanei | Non più di 5 verificati | Superato |
+| Area riservata: richiesta in HTTP, file della password mancante, impronta vuota, vecchia password, tabella `accessi` mancante | Nessun accesso | Superato |
 | Area riservata: `POST` di eliminazione senza sessione valida | Richiesta respinta, riga intatta | Superato |
 | Area riservata: `POST` privo di token anti-CSRF | Richiesta respinta, riga intatta | Superato |
 | Modifica con email non valida | Errore specifico, valori digitati riproposti nel modulo, nessuna scrittura | Superato |
@@ -493,10 +502,11 @@ Il sito è pensato per essere pubblicato sul dominio `www.algorastudio.it`. Su h
 
 1. Caricare i file del progetto nella cartella pubblica del dominio (tipicamente `public_html` o `httpdocs`), `video/` compresa. Non serve invece caricare i marchi sorgente in `img/marchi/` che il `LEGGIMI` dichiara non usati dalle pagine: sono 5,7 MB che nessuna pagina richiede.
 2. Creare il database dal pannello dell'hosting ed eseguirvi `crea_db.sql`.
-3. Creare l'utente del database con le stesse credenziali usate in locale (§5.5), così che `config-db.php` non debba essere modificato, e assegnargli i soli privilegi che il codice usa davvero: `SELECT`, `INSERT`, `UPDATE` e `DELETE` sulla tabella `contatti`. Gli ultimi due servono all'area riservata (§5.7): con i soli `INSERT` e `SELECT` il modulo pubblico funzionerebbe e il pannello no.
+3. Creare l'utente del database con le stesse credenziali usate in locale (§5.5), così che `config-db.php` non debba essere modificato, e assegnargli i soli privilegi che il codice usa davvero: `SELECT`, `INSERT`, `UPDATE` e `DELETE` sulle tabelle `contatti` e `accessi`. Gli ultimi due servono all'area riservata (§5.7): con i soli `INSERT` e `SELECT` il modulo pubblico funzionerebbe e il pannello no.
 4. Caricare a mano `config-db.php`, che non arriva dal repository perché ne è escluso (§5.5), e verificare che non sia raggiungibile dall'esterno.
 5. Copiare sul server `config-email.esempio.php` in `config-email.php`, riempirlo con i parametri della casella e inviare una richiesta di prova dal modulo (§5.8).
 6. Se la tabella `contatti` esisteva già, aggiungere la colonna `data_lettura` con il primo `ALTER TABLE` di `crea_db.sql`.
+7. Creare la tabella `accessi` con l'istruzione in `crea_db.sql`, se il database esisteva già, e `config-admin.php` con l'impronta di una password nuova (§5.7).
 
 ---
 
@@ -508,7 +518,7 @@ Per completezza si segnalano gli aspetti ancora aperti:
 * **Dati del titolare nell'informativa.** L'informativa privacy è completa nella struttura, ma la ragione sociale e l'indirizzo della sede del titolare sono segnaposto, resi graficamente evidenti nella pagina. Vanno compilati prima della pubblicazione: un'informativa pubblicata a metà è peggio di nessuna informativa.
 * **Protezione del modulo pubblico.** Il filtro antispam (§5.9) ferma i programmi generici, non uno scritto apposta per questo sito né chi compila il modulo a mano; non c'è un limite al numero di invii. Il token anti-CSRF di §5.7 non è stato esteso al modulo di contatto: richiederebbe una sessione, e quindi un cookie, per ogni visitatore, in cambio di poco, perché il modulo non agisce a nome di un utente riconosciuto.
 * **Credenziali già finite in un commit.** Il `.gitignore` e `config-db.esempio.php` descritti in §5.5 impediscono che accada di nuovo, ma non tolgono dalla storia di git ciò che vi è già entrato: la password del database resta leggibile nei commit precedenti, e il repository è pubblico. Il rischio effettivo è contenuto — la credenziale apre quel solo database, non è riutilizzata e il server MySQL non accetta connessioni dall'esterno — ma la via pulita per chiuderlo resta una sola, cambiare la password sull'hosting, e va fatta prima che una qualsiasi di quelle due condizioni cambi.
-* **Autenticazione dell'area riservata.** L'accesso a `archivio.php` poggia su un'unica password condivisa: non distingue chi entra e non frena i tentativi ripetuti. Mancano ancora HTTPS obbligatorio, limitazione dei tentativi e registro delle operazioni; con più persone servono anche utenze nominali. Manca inoltre una cancellazione programmata al termine del periodo di conservazione: oggi la cancellazione è un gesto manuale, per quanto ora possibile senza aprire phpMyAdmin.
+* **Autenticazione dell'area riservata.** L'accesso poggia su un'unica password (§5.7): con più persone servono utenze nominali e un registro delle operazioni, non solo degli accessi. Manca inoltre una cancellazione programmata al termine del periodo di conservazione: oggi la cancellazione è un gesto manuale, per quanto ora possibile senza aprire phpMyAdmin.
 
 ---
 
@@ -557,10 +567,10 @@ The site is built on **6 content pages**, served by PHP, plus **1 server-side sc
 | `archivio.php` | **Reserved area.** Password-protected service screen: list of requests, manual insertion, editing and deletion (§5.7). |
 | `config-db.esempio.php` | Template for the connection parameters. The real file, `config-db.php`, is not in the repository: it is created by copying this one (§5.5). |
 | `config-email.esempio.php` | Template for the settings of the mailbox that sends the alerts. `config-email.php` is not in the repository either (§5.8). |
-| `config-admin.php` | Hash of the reserved area password, isolated like the database parameters. |
-| `crea_db.sql` | DDL script creating the database and the table. |
+| `config-admin.esempio.php` | Template for the hash of the reserved area password. `config-admin.php` is not in the repository either (§5.7). |
+| `crea_db.sql` | DDL script creating the database and the tables. |
 | `lib/phpmailer/` | PHPMailer 7.5.0, LGPL 2.1 licence, copied unmodified: the project's only third-party library (§5.8). |
-| `style.css` | Single stylesheet for the whole site (580 lines). |
+| `style.css` | Single stylesheet for the whole site (583 lines). |
 | `main.js` | The lens: search trial on the home page, screenshots, band of years (159 lines). |
 | `robots.txt`, `sitemap.xml` | Directions for search engines. |
 | `fonts/` | The two typefaces in WOFF2 format (2 variable files, 79 KB in total) with their OFL licences. |
@@ -814,18 +824,24 @@ A third-party page cannot read that value, and therefore cannot build a valid re
 
 #### Authentication
 
-The file `config-admin.php` does not hold the password but its **hash**, computed with `password_hash()` and isolated from the application logic just like the database parameters:
+The file `config-admin.php` does not hold the password but its **hash**, computed with `password_hash()` and isolated from the application logic and excluded from the repository just like the database parameters (§5.5). The code below is reduced to the essentials:
 
 ```php
-if (password_verify($_POST['password'] ?? '', $cfgAdmin['password_hash'])) {
+if (password_verify($_POST['password'] ?? '', $cfg['password_hash'])) {
     session_regenerate_id(true);
     $_SESSION['archivio_admin'] = true;
 }
 ```
 
-The bcrypt algorithm is slow by design and applies a different *salt* on every call: two hashes of the same password differ from each other and cannot be looked up in a precomputed table. `session_regenerate_id(true)` replaces the session identifier at the moment privileges change, so that an identifier possibly imposed before login is worth nothing afterwards (*session fixation*). The error message is single and generic: a stranger is never told which half of the credentials they guessed right.
+The bcrypt algorithm is slow by design and applies a different *salt* on every call: two hashes of the same password differ from each other and cannot be looked up in a precomputed table. `session_regenerate_id(true)` replaces the session identifier at the moment privileges change, so that an identifier possibly imposed before login is worth nothing afterwards (*session fixation*). The project's initial password is in the history of the repository, which is public: the code rejects it even if its hash were still in use.
 
-The limits of the arrangement are stated in the comment at the head of the file: one shared password protects access but does not tell apart who logs in, nor does it slow down repeated attempts. Mandatory HTTPS, rate limiting on login attempts and an access log are still missing; with several people, named accounts are needed too.
+Around the password there are three more protections:
+
+* **Mandatory HTTPS.** A plain-text request is sent on to the `https://` address; only the local environment is exempt. The session cookie is `Secure`, `HttpOnly` and `SameSite=Lax`.
+* **Attempt lockout.** After 5 errors in 15 minutes from the same address the password is not even checked any more. The count lives in the `accessi` table and not in the session, because an attacker can discard the cookie on every request. Each attempt is recorded before the check, so that many simultaneous requests count one another too; for IPv6 addresses the `/64` network is considered. If the database does not answer, nobody gets in.
+* **Access log.** The screen lists the last ten attempts with date, outcome and address. Rows older than 90 days are deleted at the next attempt, as the privacy notice states.
+
+One limit remains: a single password does not tell apart who logs in. With several people, named accounts are needed.
 
 #### The delete confirmation is a page, not a dialog box
 
@@ -945,14 +961,14 @@ The notice in `privacy.php` documents the situation anyway, because the absence 
 
 1. Start the **Apache** and **MySQL/MariaDB** modules of your local environment (XAMPP, MAMP or WAMP).
 2. Copy the project folder into the directory served by the server (for example `C:\xampp\htdocs\algora_site` or `C:\wamp64\www\algora_site`).
-3. Open **phpMyAdmin** (`http://localhost/phpmyadmin`) and run the `crea_db.sql` script, which creates the `algorast_db` database and the `contatti` table.
+3. Open **phpMyAdmin** (`http://localhost/phpmyadmin`) and run the `crea_db.sql` script, which creates the `algorast_db` database and the `contatti` and `accessi` tables.
 4. Copy `config-db.esempio.php` to `config-db.php` and fill it in: the real file is not in the repository (§5.5). The project uses a dedicated MySQL user (`algorast_user`) with privileges limited to the `algorast_db` database, rather than the `root` user that XAMPP/MAMP/WAMP provide by default: if that user does not exist yet it must be created and associated with the database, otherwise inserting a contact fails with an access error. The credentials are deliberately the same as the hosting's, for the reason explained in §5.5: this way the file needs no editing at publication time.
 5. Open `http://localhost/algora_site/index.php`.
 6. To test the server-side part, open `http://localhost/algora_site/contatti.php`, fill in the form and submit it. Check that the confirmation page appears and that the row is present in the `contatti` table.
-7. To test the reserved area (§5.7), open `http://localhost/algora_site/archivio.php` — or follow the "Area riservata" link in the footer — and log in with the initial password `algora2025`, to be changed before publication. To replace it, regenerate the hash from the command line and update `config-admin.php`:
+7. To test the reserved area (§5.7), open `http://localhost/algora_site/archivio.php` — or follow the "Area riservata" link in the footer — and log in with the chosen password. First compute its hash from the command line and paste it into `config-admin.php`, copied from `config-admin.esempio.php`:
 
 ```
-php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
+php -r "echo password_hash(readline('Password: '), PASSWORD_DEFAULT), PHP_EOL;"
 ```
 
 ### 7.1 Test cases executed
@@ -969,6 +985,9 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 | SQL injection string in the name field | Stored as text, table intact | Passed |
 | Unreachable database | Generic message to the user, detail in the log, no technical data exposed | Passed |
 | Reserved area: wrong password | Generic message, no access | Passed |
+| Reserved area: sixth attempt after 5 errors | Blocked, even with the right password; access possible again after 15 minutes | Passed |
+| Reserved area: 12 simultaneous attempts | No more than 5 checked | Passed |
+| Reserved area: HTTP request, missing password file, empty hash, old password, missing `accessi` table | No access | Passed |
 | Reserved area: deletion `POST` without a valid session | Request rejected, row intact | Passed |
 | Reserved area: `POST` with no anti-CSRF token | Request rejected, row intact | Passed |
 | Editing with an invalid email | Specific error, typed values returned to the form, no write | Passed |
@@ -1007,10 +1026,11 @@ The site is meant to be published on the domain `www.algorastudio.it`. On shared
 
 1. Upload the project files into the domain's public folder (typically `public_html` or `httpdocs`), `video/` included. There is no need to upload the source logos in `img/marchi/` that the `LEGGIMI` file marks as unused by the pages: they are 5.7 MB no page ever requests.
 2. Create the database from the hosting control panel and run `crea_db.sql` on it.
-3. Create the database user with the same credentials used locally (§5.5), so that `config-db.php` needs no editing, and grant it only the privileges the code actually uses: `SELECT`, `INSERT`, `UPDATE` and `DELETE` on the `contatti` table. The last two are for the reserved area (§5.7): with `INSERT` and `SELECT` alone the public form would work and the panel would not.
+3. Create the database user with the same credentials used locally (§5.5), so that `config-db.php` needs no editing, and grant it only the privileges the code actually uses: `SELECT`, `INSERT`, `UPDATE` and `DELETE` on the `contatti` and `accessi` tables. The last two are for the reserved area (§5.7): with `INSERT` and `SELECT` alone the public form would work and the panel would not.
 4. Upload `config-db.php` by hand — it does not come from the repository, being excluded from it (§5.5) — and check that it is not reachable from outside.
 5. On the server, copy `config-email.esempio.php` to `config-email.php`, fill it in with the mailbox settings and send a test request from the form (§5.8).
 6. If the `contatti` table already existed, add the `data_lettura` column with the first `ALTER TABLE` in `crea_db.sql`.
+7. Create the `accessi` table with the statement in `crea_db.sql`, if the database already existed, and `config-admin.php` with the hash of a new password (§5.7).
 
 ---
 
@@ -1022,4 +1042,4 @@ For completeness, the points still open:
 * **Controller details in the privacy notice.** The privacy notice is structurally complete, but the controller's company name and registered office address are placeholders, made graphically obvious on the page. They must be filled in before publication: a half-published notice is worse than no notice at all.
 * **Protection of the public form.** The anti-spam filter (§5.9) stops generic programs, not one written specifically for this site nor someone filling in the form by hand; there is no limit on the number of submissions. The anti-CSRF token of §5.7 has not been extended to the contact form: it would require a session, and therefore a cookie, for every visitor, for little gain, because the form does not act on behalf of a recognised user.
 * **Credentials that already reached a commit.** The `.gitignore` and `config-db.esempio.php` described in §5.5 stop it happening again, but they do not remove from git's history what already entered it: the database password stays readable in earlier commits, and the repository is public. The actual risk is contained — the credential opens that one database, is not reused, and the MySQL server accepts no connections from outside — but there is still only one clean way to close it, changing the password on the hosting, and it should be done before either of those two conditions changes.
-* **Authentication of the reserved area.** Access to `archivio.php` rests on a single shared password: it does not tell apart who logs in, nor does it slow down repeated attempts. Mandatory HTTPS, rate limiting on login attempts and a log of the operations are still missing; with several people, named accounts are needed too. There is also no scheduled erasure at the end of the retention period: today erasure is a manual act, however much it is now possible without opening phpMyAdmin.
+* **Authentication of the reserved area.** Access rests on a single password (§5.7): with several people, named accounts are needed, along with a log of operations, not only of logins. There is also no scheduled erasure at the end of the retention period: today erasure is a manual act, however much it is now possible without opening phpMyAdmin.
