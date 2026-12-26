@@ -33,7 +33,9 @@ $e = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 <meta name="theme-color" content="#f9f6ef">
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<?php /* La data di modifica nell'indirizzo fa scaricare il file nuovo dopo ogni
+         aggiornamento: l'hosting lo fa tenere in memoria ai browser per 7 giorni. */ ?>
+<link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">
 <?php if (!empty($script)): ?>
-<script src="main.js" defer></script>
+<script src="main.js?v=<?= filemtime(__DIR__ . '/main.js') ?>" defer></script>
 <?php endif; ?>
