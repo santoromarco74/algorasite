@@ -6,7 +6,11 @@
  *
  *   1. calcolare l'impronta della password scelta, da riga di comando:
  *
- *      php -r "echo password_hash(readline('Password: '), PASSWORD_DEFAULT), PHP_EOL;"
+ *      php -r "echo password_hash('LA-TUA-PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"
+ *
+ *      (solo lettere non accentate, numeri e trattini: gli altri caratteri
+ *      possono essere alterati dal terminale, che conserva il comando
+ *      nella cronologia)
  *
  *   2. copiare questo file in config-admin.php
  *   3. incollare l'impronta al posto della stringa vuota qui sotto
