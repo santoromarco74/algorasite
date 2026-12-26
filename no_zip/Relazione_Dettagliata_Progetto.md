@@ -35,7 +35,7 @@ Il sito si articola su **6 pagine di contenuto**, servite da PHP, più **1 scrip
 | `caso-studio.php` | **Caso studio Archivio di Stato di Savona.** Risultati quantitativi (69 comuni, 12.000+ partite, 8.500+ possessori), confronto fra lavoro sulla carta e con Foliarium, sei fasi del progetto. |
 | `contatti.php` | **Contatti e demo.** Guida in quattro fasi, modulo di contatto con consenso al trattamento, domande frequenti. |
 | `privacy.php` | **Informativa privacy.** Dati raccolti, finalità, base giuridica, conservazione, diritti dell'interessato, sezione sui cookie. |
-| `head.php` | Include: contenuto di `<head>`, tranne `<title>`, che ogni pagina scrive da sé. Descrizione, indirizzo canonico e Open Graph arrivano da variabili della pagina; senza descrizione la pagina è marcata `noindex`. |
+| `head.php` | Include: contenuto di `<head>`, tranne `<title>`, che ogni pagina scrive da sé. Descrizione, indirizzo canonico e Open Graph arrivano da variabili della pagina; senza descrizione la pagina è marcata `noindex`. Agli indirizzi di `style.css` e `main.js` aggiunge la data di modifica, così dopo un aggiornamento i browser non usano la copia vecchia. |
 | `nav.php` | Include: logo e menu in alto, generato da un array PHP che marca automaticamente la pagina corrente. |
 | `footer.php` | Include: piè di pagina comune a tutte le pagine. |
 | `invia-contatto.php` | **Backend.** Riceve il POST del modulo, valida, inserisce nel database con istruzione preparata, manda l'avviso email, restituisce la pagina di esito. |
@@ -559,7 +559,7 @@ The site is built on **6 content pages**, served by PHP, plus **1 server-side sc
 | `caso-studio.php` | **Case study: State Archive of Savona.** Quantitative results (69 municipalities, 12,000+ land registry entries, 8,500+ owners), comparison between working on paper and with Foliarium, six project phases. |
 | `contatti.php` | **Contact and demo.** Four-step guide, contact form with consent to data processing, frequently asked questions. |
 | `privacy.php` | **Privacy notice.** Data collected, purposes, legal basis, retention, data subject rights, cookie section. |
-| `head.php` | Include: the content of `<head>`, except `<title>`, which each page writes itself. Description, canonical address and Open Graph come from page variables; with no description the page is marked `noindex`. |
+| `head.php` | Include: the content of `<head>`, except `<title>`, which each page writes itself. Description, canonical address and Open Graph come from page variables; with no description the page is marked `noindex`. It adds the modification date to the addresses of `style.css` and `main.js`, so that after an update browsers do not use the old copy. |
 | `nav.php` | Include: logo and menu at the top, generated from a PHP array that automatically marks the current page. |
 | `footer.php` | Include: footer shared by every page. |
 | `invia-contatto.php` | **Backend.** Receives the form POST, validates, inserts into the database with a prepared statement, sends the email alert, returns the outcome page. |
