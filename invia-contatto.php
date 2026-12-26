@@ -2,7 +2,7 @@
 /*
  * Elaborazione lato server del modulo di contatto.
  *
- * Flusso: verifica del metodo HTTP -> validazione -> inserimento con
+ * Flusso: verifica del metodo HTTP -> antispam e validazione -> inserimento con
  * istruzione preparata -> avviso email -> pagina di esito.
  *
  * Nota sulla sanitizzazione: i dati vengono salvati nel database cosi'
@@ -40,7 +40,21 @@ $email = filter_var($emailRaw, FILTER_VALIDATE_EMAIL);
 // quindi la verifica che conta e' questa.
 $consenso = isset($_POST['consenso']) && $_POST['consenso'] === '1';
 
-if ($nome === '' || $messaggio === '') {
+// Antispam senza CAPTCHA. I programmi automatici riempiono anche il campo
+// che le persone non vedono, oppure inviano senza aprire la pagina o un
+// istante dopo averla aperta. Una pagina senza orario vale come aperta ora.
+$trappola = $_POST['sito_web'] ?? '';
+$secondi  = time() - (int) ($_POST['aperto'] ?? time());
+$sospetta = $trappola !== '' || $secondi < 3;
+
+if ($sospetta) {
+    // Si dice apertamente che non e' partita: se il filtro sbagliasse, una
+    // persona saprebbe come rimediare. Nel log nessun dato personale.
+    error_log('[algora] richiesta fermata dal filtro antispam: '
+            . ($trappola !== '' ? 'campo trappola compilato' : 'invio troppo rapido'));
+    $errore = 'Il filtro antispam ha fermato l\'invio. Torna indietro con il browser, '
+            . 'attendi qualche secondo e riprova, oppure scrivici a info@algorastudio.it.';
+} elseif ($nome === '' || $messaggio === '') {
     $errore = 'Per favore compila tutti i campi obbligatori: nome, email e messaggio.';
 } elseif ($email === false) {
     $errore = 'L\'indirizzo email inserito non sembra valido. Controllalo e riprova.';

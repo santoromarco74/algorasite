@@ -48,6 +48,13 @@ $scelta = $_GET['tipo'] ?? '';
     </div>
 
     <form class="modulo riquadro" action="invia-contatto.php" method="POST" id="contactForm">
+      <?php /* Difesa dallo spam, verificata da invia-contatto.php: un campo
+               che le persone non vedono e l'ora di apertura della pagina. */ ?>
+      <input type="hidden" name="aperto" value="<?= time() ?>">
+      <div class="esca">
+        <label for="sito_web">Lascia vuoto questo campo</label>
+        <input type="text" id="sito_web" name="sito_web" tabindex="-1" autocomplete="off">
+      </div>
       <div class="campo">
         <label for="nome">Nome e cognome</label>
         <input type="text" id="nome" name="nome" autocomplete="name" required>

@@ -49,7 +49,7 @@ Il sito si articola su **6 pagine di contenuto**, servite da PHP, più **1 scrip
 | `config-admin.php` | Impronta della password dell'area riservata, isolata come i parametri del database. |
 | `crea_db.sql` | Script DDL di creazione di database e tabella. |
 | `lib/phpmailer/` | PHPMailer 7.5.0, licenza LGPL 2.1, copiata senza modifiche: l'unica libreria di terzi del progetto (§5.8). |
-| `style.css` | Foglio di stile unico dell'intero sito (579 righe). |
+| `style.css` | Foglio di stile unico dell'intero sito (580 righe). |
 | `main.js` | La lente: prova di ricerca nella home, schermate, fascia degli anni (159 righe). |
 | `robots.txt`, `sitemap.xml` | Indicazioni per i motori di ricerca. |
 | `fonts/` | I due caratteri tipografici in formato WOFF2 (2 file variabili, 79 KB in tutto) con le licenze OFL. |
@@ -350,6 +350,17 @@ I parametri della casella stanno in `config-email.php`, escluso dal versionament
 
 L'email è una seconda copia dei dati personali: l'informativa la dichiara, e la cancellazione al termine della conservazione riguarda anche la casella.
 
+### 5.9 Filtro antispam
+
+Il modulo è pubblico e ogni invio produce un'email: senza un filtro lo spam arriverebbe direttamente nella casella. `invia-contatto.php` controlla due segnali prima di salvare:
+
+* **Campo trappola.** Il modulo contiene un campo nascosto dal foglio di stile. Le persone non lo vedono, e nemmeno i lettori di schermo lo annunciano; molti programmi automatici compilano tutto ciò che trovano.
+* **Tempo di compilazione.** La pagina riporta l'ora in cui è stata aperta. Un invio entro 3 secondi, o privo di quell'ora, non viene da una persona che ha scritto un messaggio.
+
+Un invio fermato non viene salvato e non genera avvisi. La pagina di esito però lo dichiara e indica come riprovare o scrivere per email: scartare in silenzio farebbe credere partita una richiesta vera fermata per errore. Nel log resta solo il motivo, senza dati personali.
+
+Non è stato usato un CAPTCHA: quelli visuali sono un ostacolo di accessibilità, e i servizi di terzi reintrodurrebbero la dipendenza esterna eliminata in §3.2. Il filtro non usa cookie né JavaScript.
+
 ---
 
 ## 6. USABILITÀ E ACCESSIBILITÀ
@@ -455,6 +466,7 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 | Avviso email, porta 465 e porta 587 | Messaggio ricevuto dal server di prova, accenti corretti, `Reply-To` del visitatore | Superato |
 | Nome con a capo e `Bcc:` aggiunto | Nessun destinatario in più | Superato |
 | Avviso con file mancante, password errata, server spento o muto | Conferma al visitatore, richiesta salvata, motivo nel log | Superato |
+| Invio con campo trappola compilato, entro 3 secondi o senza orario | Errore specifico, nessun inserimento, nessuna email | Superato |
 | "Segna come letta" | Il segno "Nuova" scompare, il totale si aggiorna | Superato |
 | Area riservata su tabella senza `data_lettura` | Elenco visibile, senza segni | Superato |
 | Eliminazione di un numero inesistente | Messaggio specifico, nessuna riga toccata | Superato |
@@ -497,7 +509,7 @@ Per completezza si segnalano gli aspetti ancora aperti:
 
 * **Lingua dei contenuti multimediali.** Le cinque schermate e il filmato dimostrativo (§3.5) mostrano l'interfaccia in italiano, e la descrizione passo per passo che accompagna il filmato è scritta in italiano. Se il sito avrà una versione inglese, quei contenuti andranno rigirati oppure accompagnati da una nota: un filmato è l'unica parte del sito che una traduzione del testo non raggiunge.
 * **Dati del titolare nell'informativa.** L'informativa privacy è completa nella struttura, ma la ragione sociale e l'indirizzo della sede del titolare sono segnaposto, resi graficamente evidenti nella pagina. Vanno compilati prima della pubblicazione: un'informativa pubblicata a metà è peggio di nessuna informativa.
-* **Protezione del modulo pubblico.** Il token anti-CSRF descritto in §5.7 protegge l'area riservata, ma non è stato esteso al modulo di contatto, che resta privo anche di una misura anti-spam. Per un uso in produzione andrebbero aggiunti entrambi. Per la seconda è preferibile una tecnica passiva — campo esca più controllo sul tempo di compilazione — rispetto a un CAPTCHA: quelli visuali sono un ostacolo di accessibilità, e i servizi di terze parti reintrodurrebbero in pagina la dipendenza esterna eliminata in §3.2.
+* **Protezione del modulo pubblico.** Il filtro antispam (§5.9) ferma i programmi generici, non uno scritto apposta per questo sito né chi compila il modulo a mano; non c'è un limite al numero di invii. Il token anti-CSRF di §5.7 non è stato esteso al modulo di contatto: richiederebbe una sessione, e quindi un cookie, per ogni visitatore, in cambio di poco, perché il modulo non agisce a nome di un utente riconosciuto.
 * **Credenziali già finite in un commit.** Il `.gitignore` e `config-db.esempio.php` descritti in §5.5 impediscono che accada di nuovo, ma non tolgono dalla storia di git ciò che vi è già entrato: la password del database resta leggibile nei commit precedenti, e il repository è pubblico. Il rischio effettivo è contenuto — la credenziale apre quel solo database, non è riutilizzata e il server MySQL non accetta connessioni dall'esterno — ma la via pulita per chiuderlo resta una sola, cambiare la password sull'hosting, e va fatta prima che una qualsiasi di quelle due condizioni cambi.
 * **Autenticazione dell'area riservata.** L'accesso a `archivio.php` poggia su un'unica password condivisa: basta a proteggere un pannello dimostrativo, non un archivio in produzione, che richiederebbe utenze nominali, HTTPS obbligatorio, limitazione dei tentativi di accesso e registro delle operazioni eseguite. Manca inoltre una cancellazione programmata al termine del periodo di conservazione: oggi la cancellazione è un gesto manuale, per quanto ora possibile senza aprire phpMyAdmin.
 
@@ -554,7 +566,7 @@ The site is built on **6 content pages**, served by PHP, plus **1 server-side sc
 | `config-admin.php` | Hash of the reserved area password, isolated like the database parameters. |
 | `crea_db.sql` | DDL script creating the database and the table. |
 | `lib/phpmailer/` | PHPMailer 7.5.0, LGPL 2.1 licence, copied unmodified: the project's only third-party library (§5.8). |
-| `style.css` | Single stylesheet for the whole site (579 lines). |
+| `style.css` | Single stylesheet for the whole site (580 lines). |
 | `main.js` | The lens: search trial on the home page, screenshots, band of years (159 lines). |
 | `robots.txt`, `sitemap.xml` | Directions for search engines. |
 | `fonts/` | The two typefaces in WOFF2 format (2 variable files, 79 KB in total) with their OFL licences. |
@@ -855,6 +867,17 @@ The mailbox settings live in `config-email.php`, excluded from version control l
 
 The email is a second copy of the personal data: the privacy notice declares it, and deletion at the end of the retention period concerns the mailbox too.
 
+### 5.9 Anti-spam filter
+
+The form is public and every submission produces an email: without a filter, spam would go straight to the mailbox. `invia-contatto.php` checks two signals before saving:
+
+* **Honeypot field.** The form contains a field hidden by the stylesheet. People do not see it, nor do screen readers announce it; many automated programs fill in everything they find.
+* **Time taken.** The page carries the time at which it was opened. A submission within 3 seconds, or without that time, does not come from a person who has written a message.
+
+A stopped submission is not saved and triggers no alert. The outcome page does say so, however, and explains how to try again or write by email: discarding silently would make a genuine request stopped by mistake look sent. Only the reason stays in the log, with no personal data.
+
+No CAPTCHA was used: visual ones are an accessibility obstacle, and third-party services would reintroduce the external dependency removed in §3.2. The filter uses neither cookies nor JavaScript.
+
 ---
 
 ## 6. USABILITY AND ACCESSIBILITY
@@ -960,6 +983,7 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 | Email alert, port 465 and port 587 | Message received by the test server, accents correct, visitor's `Reply-To` | Passed |
 | Name with a line break and an added `Bcc:` | No extra recipient | Passed |
 | Alert with missing file, wrong password, server off or silent | Confirmation to the visitor, request saved, reason in the log | Passed |
+| Submission with the honeypot filled in, within 3 seconds or without the time | Specific error, no insertion, no email | Passed |
 | "Segna come letta" (mark as read) | The "Nuova" mark disappears, the total updates | Passed |
 | Reserved area on a table without `data_lettura` | List visible, without marks | Passed |
 | Deleting a non-existent number | Specific message, no row touched | Passed |
@@ -1002,6 +1026,6 @@ For completeness, the points still open:
 
 * **Language of the multimedia content.** The five screenshots and the demo video (§3.5) show the interface in Italian, and the step-by-step description accompanying the video is written in Italian. Should the site gain an English version, that material will have to be re-recorded or accompanied by a note: a video is the one part of a site that translating the text does not reach.
 * **Controller details in the privacy notice.** The privacy notice is structurally complete, but the controller's company name and registered office address are placeholders, made graphically obvious on the page. They must be filled in before publication: a half-published notice is worse than no notice at all.
-* **Protection of the public form.** The anti-CSRF token described in §5.7 protects the reserved area, but it has not been extended to the contact form, which also lacks an anti-spam measure. Both should be added for production use. For the latter a passive technique is preferable — a honeypot field plus a check on how long the form took to fill in — over a CAPTCHA: visual CAPTCHAs are an accessibility obstacle, and third-party services would reintroduce into the page the external dependency removed in §3.2.
+* **Protection of the public form.** The anti-spam filter (§5.9) stops generic programs, not one written specifically for this site nor someone filling in the form by hand; there is no limit on the number of submissions. The anti-CSRF token of §5.7 has not been extended to the contact form: it would require a session, and therefore a cookie, for every visitor, for little gain, because the form does not act on behalf of a recognised user.
 * **Credentials that already reached a commit.** The `.gitignore` and `config-db.esempio.php` described in §5.5 stop it happening again, but they do not remove from git's history what already entered it: the database password stays readable in earlier commits, and the repository is public. The actual risk is contained — the credential opens that one database, is not reused, and the MySQL server accepts no connections from outside — but there is still only one clean way to close it, changing the password on the hosting, and it should be done before either of those two conditions changes.
 * **Authentication of the reserved area.** Access to `archivio.php` rests on a single shared password: enough to protect a demonstration panel, not an archive in production, which would require named accounts, mandatory HTTPS, rate limiting on login attempts and a log of the operations performed. There is also no scheduled erasure at the end of the retention period: today erasure is a manual act, however much it is now possible without opening phpMyAdmin.
