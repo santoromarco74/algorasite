@@ -39,6 +39,7 @@
 session_start();
 
 $active   = '';   // di proposito: nel menu pubblico questa pagina non c'e'
+$titolo   = 'Archivio contatti — Algora Studio';   // senza $descrizione: noindex
 $cfgAdmin = require 'config-admin.php';
 
 // Categorie proposte nel modulo pubblico: qui servono per la stessa
@@ -360,23 +361,14 @@ function campiContatto(array $d, array $tipi): void
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Archivio contatti — Algora Studio</title>
-<?php /* Una pagina di servizio non ha ragione di comparire nei motori di ricerca. */ ?>
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="img/marchi/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/marchi/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#3a0f33">
-<link rel="stylesheet" href="style.css">
+<?php include_once 'head.php'; ?>
+<title><?= htmlspecialchars($titolo, ENT_QUOTES, 'UTF-8') ?></title>
 </head>
 <body>
 
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-<?php include 'nav.php'; ?>
+<?php include_once 'nav.php'; ?>
 
 <main id="contenuto">
 
@@ -575,6 +567,6 @@ function campiContatto(array $d, array $tipi): void
 
 </main>
 
-<?php include 'footer.php'; ?>
+<?php include_once 'footer.php'; ?>
 </body>
 </html>

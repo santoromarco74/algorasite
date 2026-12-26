@@ -1,45 +1,53 @@
 # Design
 
-Sistema visivo del sito, "Mappa e percorso". I valori vivono in `:root` di
+Sistema visivo del sito, "La lente". I valori vivono in `:root` di
 `style.css`: se questo file e il foglio di stile divergono, vale il foglio.
 
 ## Idea
 
-Foliarium segue una proprietà attraverso il catasto; il sito fa lo stesso. La
-home è una mappa catastale a tutto schermo e lo scorrimento percorre una linea
-in quattro tappe. Tono sobrio: niente gioco, niente decorazioni che non portino
-informazione.
+Una lente d'ingrandimento su un registro: ciò che è sfocato diventa leggibile
+nel punto in cui si guarda. È lo strumento di chi lavora in archivio e insieme
+quello che fa Foliarium. La home non descrive la ricerca, la fa provare. Tono
+da azienda: diretto, preciso, senza ornamenti.
 
 ## Colore
 
 | Ruolo | Valore |
 | :--- | :--- |
-| Demo, menu, inviti | melanzana `#3a0f33`, passaggio del mouse `#54204b` |
-| Foliarium | zafferano `#f7ac12` |
-| Savona | cielo `#a7d4ea` |
-| Studio | corallo `#f4806f` |
-| Pagine di servizio e pause | tinta `#f7f1f5` |
-| Testo | `#2b0a26`; bianco o `#f3e2ef` su melanzana |
+| Fondo delle pagine | carta `#f9f6ef` |
+| Fasce alternate | pergamena `#ede7d9` |
+| Lente, moduli, testo sullo scuro | avorio `#fffdf8` |
+| Testo, fasce scure, inviti | inchiostro `#1e150a`, secondario `#5a4530` |
+| Trovato, da premere | oro `#845c10` |
+| Accento sulle fasce scure | oro vivo `#c9942b` |
+| Errore, conferma | `#b3141f`, `#17663a` |
 
-Il testo non è mai grigio e supera 4,5:1 su ogni fondo.
+I toni vengono da "Archivio Caldo", la prima palette del sito. L'oro ha due
+valori perché quello vivo, su fondo chiaro, non arriva a 4,5:1: lì si usa solo
+quello scurito. Il testo supera 4,5:1 su ogni fondo.
 
-## Caratteri
+## Carattere
 
-Gloock 400 per `h1`, `h2`, cifre e prezzi. Figtree per tutto il resto, 18px su
-desktop e 17px su telefono; `h3` in Figtree 750.
+- Bodoni Moda 500 per titoli, nomi, cifre e motto, con corpo ottico fissato a
+  18: a corpi grandi le aste sottili sparirebbero su schermo.
+- Hanken Grotesk per tutto il resto, 19px su desktop e 18px su telefono.
 
 ## Struttura
 
-- Contenitore di 1240px, margine laterale di 20px, fasce a fondo pieno.
-- Punto di rottura principale a 861px, ripetuto in `main.js`.
-- Menu in basso, uguale ovunque; logo in alto a sinistra su targa bianca.
-- Raggi: 8px campi, 10px pulsanti, 18px schede.
+- Contenitore fino a 1600px, margine laterale fra 20 e 64px, fasce a fondo pieno.
+- Punto di rottura principale a 861px.
+- Menu in alto, fisso; su telefono pannello `popover` nativo.
+- Angoli vivi ovunque; il cerchio è riservato alla lente e a ciò che richiama.
 
 ## Regole
 
+- La lente serve a leggere: registro dei cognomi, schermate, anni del caso
+  studio. Non si usa come decorazione altrove.
+- A riposo la lente sta su un punto significativo, mai su uno spazio vuoto.
+- Nessuna informazione sta solo sotto la lente: la fascia sfocata è nascosta ai
+  lettori di schermo e gli stessi dati si leggono nel testo accanto.
+- Senza JavaScript i nomi sono nitidi e le schermate restano semplici immagini.
 - Nessuna etichetta sopra i titoli e nessuna numerazione decorativa.
-- `.tragitto` (linea con nodi) solo per passi che hanno davvero un ordine.
-- Prezzi e dati in righe con filetto, non in griglie di schede uguali.
-- Un solo momento animato: la mappa. Con movimento ridotto salta di tappa in
-  tappa.
+- `.tragitto` e `.fasi` solo per passi che hanno davvero un ordine.
+- I dati dimostrativi si dichiarano sempre come tali.
 - Nessuna risorsa da domini esterni.

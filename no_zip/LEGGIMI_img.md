@@ -2,19 +2,26 @@
 
 ## Schermate di Foliarium
 
-Schermate del gestionale, usate nel percorso della home e nella sezione
+Schermate del gestionale, usate nelle quattro tavole della home e nella sezione
 "Che cosa sa fare" di `foliarium.php`.
 
 | File | Cosa mostra |
 | :--- | :--- |
 | `foliarium-cruscotto.png` | Schermata iniziale: ricerca rapida, contatori dell'archivio, ultimi inserimenti, registro attività |
 | `foliarium-ricerca-partite.png` | Elenco delle partite con la scheda di dettaglio aperta |
-| `foliarium-albero-genealogico.png` | Albero delle variazioni di una partita e report testuale. Non usata dalle pagine: è la sorgente di due dettagli |
+| `foliarium-albero-genealogico.png` | Albero delle variazioni di una partita e report testuale. È anche la sorgente di due dettagli |
 | `foliarium-statistiche.png` | Grafici per comune, stato delle partite, variazioni per anno |
 | `foliarium-esportazione.png` | Esportazione e file risultante aperto nel foglio di calcolo |
 | `foliarium-dettaglio-partita.png` | Dettaglio di `foliarium-ricerca-partite.png`: la scheda della partita 3003 bis |
-| `foliarium-dettaglio-albero.png` | Dettaglio di `foliarium-albero-genealogico.png`: l'albero |
-| `foliarium-dettaglio-report.png` | Dettaglio di `foliarium-albero-genealogico.png`: il report testuale |
+| `foliarium-dettaglio-albero.png` | Dettaglio di `foliarium-albero-genealogico.png`: l'albero. Non usato dal layout attuale |
+| `foliarium-dettaglio-report.png` | Dettaglio di `foliarium-albero-genealogico.png`: il report testuale. Non usato dal layout attuale |
+
+### La lente
+
+Ogni schermata sta in un `<div class="zoom" data-x="…" data-y="…">`: i due
+valori, da 0 a 1, dicono dove si ferma la lente a riposo. Se cambi un'immagine,
+scegli un punto che mostri qualcosa. L'ingrandimento usa lo stesso file, quindi
+serve la schermata a piena risoluzione e non una versione ridotta.
 
 ### Provenienza dei dati
 
@@ -56,15 +63,11 @@ della schermata ma dice a chi non la vede **che cosa dimostra**: "schermata
 del software" non serve a nessuno. Gli `alt` attuali citano numeri e nomi
 visibili nelle immagini, quindi diventano falsi se le immagini cambiano.
 
-## Mappa della home
+## Anteprima social
 
-`mappa-percorso.svg` è un disegno originale, generato da
-`no_zip/genera-mappa.js`. È illustrativa: non riproduce un foglio catastale
-vero. Per cambiarla si modifica lo script e lo si rilancia dalla radice:
-
-```
-node no_zip/genera-mappa.js > img/mappa-percorso.svg
-```
+`anteprima-social.png` (1200×630) è l'immagine mostrata quando si condivide un
+collegamento al sito. Riprende titolo e registro dei cognomi della home: se
+cambiano, va rifatta.
 
 ## Fotogramma poster del filmato
 

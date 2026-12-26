@@ -71,7 +71,7 @@ Windows, Linux e macOS; Python 3.11+, PostgreSQL 15+, PyQt6.
 - **Confermato:** tutte le tecniche sono ammesse e benvenute. Il codice scritto
   a mano, senza framework né build, descrive il sito attuale e non è più un
   vincolo.
-- Situazione attuale: PHP con include, un solo CSS, un solo JavaScript (solo in home),
+- Situazione attuale: PHP con include, un solo CSS, un solo JavaScript (home, Foliarium, caso studio),
   MySQL/MariaDB, hosting condiviso VHosting (indicato in `privacy.php`). La
   compatibilità di nuovi strumenti con quell'hosting è **da verificare**.
 - **Confermato, vincolo fisso:** nessun tracciamento e nessun servizio esterno.
@@ -137,5 +137,5 @@ stampa, certificazioni, misure di tempo risparmiato oltre a quanto già scritto.
 
 La relazione (§6) dichiara per il sito attuale contrasto WCAG 2.1 AA, uso da
 tastiera, rispetto di `prefers-reduced-motion` e validazione W3C superata; non è
-stato riverificato qui. I distintivi W3C nel piè di pagina vanno tolti se le
-pagine smettono di superare la validazione.
+stato riverificato qui. I distintivi W3C non sono più nel piè di pagina: la
+validità resta un vincolo, non un argomento per i visitatori.

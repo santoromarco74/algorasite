@@ -7,7 +7,7 @@
 | `Logo_uff_Algora.jpg` | Marchio ufficiale Algora a colori, 2048×2048. Sorgente, non usato dalle pagine. |
 | `logo_foliarium1.png` | Marchio Foliarium a colori, 2816×1536. Sorgente, non ancora usato dalle pagine. |
 | `algora-marchio.svg` | **Variante monocromatica della "A"**, usata dal sito. |
-| `favicon-32.png`, `apple-touch-icon.png`, `icona-512.png` | Icone generate dalla variante monocromatica. |
+| `favicon-32.png`, `apple-touch-icon.png`, `icona-512.png` | Icone generate dalla variante monocromatica, avorio sul bronzo del sito. |
 
 La favicon vera e propria è `favicon.ico` nella radice del sito, dove i browser
 la cercano anche senza che sia dichiarata.
@@ -15,7 +15,7 @@ la cercano anche senza che sia dichiarata.
 ## Come è stata ricavata la variante monocromatica
 
 Il marchio ufficiale è blu navy e rame. Nessuno dei due colori appartiene alla
-palette del sito (melanzana, zafferano, corallo, cielo): inserito così
+palette del sito (carta, inchiostro bruno e oro): inserito così
 com'è nella barra di navigazione, sembrerebbe il marchio di un'altra azienda
 appoggiato sopra questo sito. La strada consueta in questi casi non è cambiare
 il marchio, ma affiancargli una variante monocromatica per gli usi in cui il
@@ -38,12 +38,12 @@ Il procedimento, riproducibile:
 
 ## Perché `currentColor` e non due file
 
-Il marchio compare nella targa in alto a sinistra e nel piè di pagina. L'SVG dichiara
+Il marchio compare nella barra in alto e nel piè di pagina. L'SVG dichiara
 `fill="currentColor"`: eredita il colore del testo che lo circonda, esattamente
 come fa il lettering accanto.
 
 Perché funzioni, l'elemento contenitore deve avere un colore dichiarato. Nella
-targa il marchio sta dentro un `<a>`, e senza una regola esplicita erediterebbe
+barra il marchio sta dentro un `<a>`, e senza una regola esplicita erediterebbe
 il **blu predefinito dei collegamenti** — proprio il colore che si voleva
 evitare. Per questo il foglio di stile dichiara `a { color: inherit; }`.
 

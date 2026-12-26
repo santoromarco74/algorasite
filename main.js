@@ -1,99 +1,159 @@
-/* Algora Studio — comportamenti client-side.
-   L'unico e' il percorso sulla mappa della home. Il menu e le domande
-   frequenti usano elementi nativi e non hanno bisogno di JavaScript. */
+/* Algora Studio — la lente d'ingrandimento.
+   Serve alla ricerca della home, alle schermate e alla fascia degli anni.
+   Menu e domande frequenti usano elementi nativi e non passano di qui.
+   Le lenti sono create da qui: senza JavaScript restano testo e immagini. */
 
-const scena = document.querySelector('.scena');
+const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (scena) {
-  const mappa     = scena.querySelector('svg');
-  const piano     = mappa.querySelector('.piano');
-  const linea     = mappa.querySelector('.via');
-  const cerchi    = [...mappa.querySelectorAll('circle')];
-  const toccate   = [...mappa.querySelectorAll('[data-t]')];
-  const etichette = [...scena.querySelectorAll('.etichetta')];
-  const sezioni   = [...document.querySelectorAll('.tappa')];
-  // [x, y, quota del percorso] di ogni tappa, scritti da no_zip/genera-mappa.js
-  const tappe     = JSON.parse(mappa.dataset.tappe);
-  const lunghezza = linea.getTotalLength();
-  const ridotto   = matchMedia('(prefers-reduced-motion: reduce)');
-
-  const limita = (v, min, max) => Math.max(min, Math.min(max, v));
-  const mescola = (a, b, t) => a + (b - a) * t;
-  const dolce = (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
-
-  // Posizione lungo il viaggio: 0 e' l'apertura, da 1 a 4 le tappe.
-  // Una tappa e' raggiunta quando la sua sezione sta al centro dello schermo.
-  function posizione(altezza) {
-    let p = 0;
-    sezioni.forEach((sezione, i) => {
-      const r = sezione.getBoundingClientRect();
-      const distanza = r.top + r.height / 2 - altezza / 2;
-      const passo = i ? r.height : (r.height + altezza) / 2;
-      p = Math.max(p, Math.min(i + 1, i + 1 - distanza / passo));
-    });
-    return limita(p, 0, tappe.length);
-  }
-
-  function disegna() {
-    const largo = scena.clientWidth, alto = scena.clientHeight;
-    const stretto = largo <= 860;
-    const base = Math.max(largo / 1440, alto / 860);
-    // Punto dello schermo su cui si centra la tappa: a destra della scheda
-    // su schermo largo, sopra la scheda su telefono.
-    const centroX = largo * (stretto ? .5 : .73);
-    const centroY = alto * (stretto ? .2 : .47);
-
-    const viste = [
-      { x: 1115, y: stretto ? 1010 : 680, k: base * (stretto ? .45 : .72), q: 1 },
-      ...tappe.map(([x, y, q]) => ({ x, y, k: base * (stretto ? 1 : 1.45), q })),
-    ];
-
-    const p = posizione(alto);
-    let i = Math.min(viste.length - 2, Math.floor(p));
-    let t = dolce(limita((p - i - .18) / .64, 0, 1));
-    if (ridotto.matches) {
-      // Movimento ridotto: si salta da una tappa all'altra, senza scorrere.
-      i = p < .5 ? 0 : Math.min(viste.length - 2, Math.round(p) - 1);
-      t = p < .5 ? 0 : 1;
-    }
-
-    const x = mescola(viste[i].x, viste[i + 1].x, t);
-    const y = mescola(viste[i].y, viste[i + 1].y, t);
-    const k = mescola(viste[i].k, viste[i + 1].k, t);
-    const q = mescola(viste[i].q, viste[i + 1].q, t);
-
-    piano.setAttribute('transform',
-      `translate(${centroX.toFixed(1)} ${centroY.toFixed(1)}) scale(${k.toFixed(4)}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})`);
-
-    // Linea e cerchi tengono lo stesso spessore a ogni ingrandimento.
-    const spessore = (stretto ? 4 : 5) / k;
-    linea.style.strokeWidth = spessore;
-    linea.style.strokeDasharray = lunghezza;
-    linea.style.strokeDashoffset = lunghezza * (1 - q);
-    cerchi.forEach((c) => {
-      c.setAttribute('r', 9 / k);
-      c.style.strokeWidth = spessore;
-    });
-    toccate.forEach((c) => c.classList.toggle('on', Number(c.dataset.t) <= q + .001));
-
-    // Vista d'insieme: tutte le etichette. In viaggio: solo quella raggiunta.
-    scena.classList.toggle('insieme', !stretto && i === 0 && t < .3);
-    etichette.forEach((e, n) => {
-      const ex = centroX + (tappe[n][0] - x) * k;
-      const ey = centroY + (tappe[n][1] - y) * k;
-      e.style.transform = `translate(${ex.toFixed(1)}px, ${ey.toFixed(1)}px) translate(-50%, -150%)`;
-      e.classList.toggle('on', Math.abs(q - tappe[n][2]) < .02);
-    });
-  }
-
-  let inAttesa = false;
-  const aggiorna = () => {
-    if (inAttesa) return;
-    inAttesa = true;
-    requestAnimationFrame(() => { inAttesa = false; disegna(); });
+// Porta la lente verso un punto con un moto morbido, e si ferma all'arrivo.
+function inseguitore(metti) {
+  let x, y, metaX, metaY, giro = 0;
+  const passo = () => {
+    x += (metaX - x) * .16;
+    y += (metaY - y) * .16;
+    const arrivata = Math.abs(metaX - x) + Math.abs(metaY - y) < .4;
+    if (arrivata) { x = metaX; y = metaY; }
+    metti(x, y);
+    giro = arrivata ? 0 : requestAnimationFrame(passo);
   };
-  addEventListener('scroll', aggiorna, { passive: true });
-  addEventListener('resize', aggiorna);
-  ridotto.addEventListener('change', aggiorna);
-  disegna();
+  return (versoX, versoY, subito = false) => {
+    metaX = versoX; metaY = versoY;
+    if (x === undefined || subito || fermo) { x = metaX; y = metaY; metti(x, y); }
+    else if (!giro) giro = requestAnimationFrame(passo);
+  };
 }
+
+// La lente segue puntatore e dito; quando escono torna al suo posto.
+function segui(elemento, vai, torna) {
+  const sposta = (evento) => {
+    const r = elemento.getBoundingClientRect();
+    vai(evento.clientX - r.left, evento.clientY - r.top);
+  };
+  elemento.addEventListener('pointermove', sposta);
+  elemento.addEventListener('pointerdown', sposta);
+  elemento.addEventListener('pointerleave', () => torna());
+}
+
+/* ── Registro: parole sfocate, nitide sotto la lente ─────────────────
+   Due elenchi identici sovrapposti: quello sotto e' sfocato, quello sopra
+   e' ritagliato a cerchio. Restituisce i comandi per spostare la lente. */
+function creaRegistro(registro) {
+  const sotto = registro.querySelector('ul');
+  const sopra = sotto.cloneNode(true);
+  const anello = document.createElement('span');
+  anello.className = 'anello';
+  sopra.className = 'nitido';
+  registro.append(sopra, anello);
+  registro.classList.add('viva');
+
+  const voci = [...sotto.children];
+  let corrente = Math.max(0, voci.findIndex((v) => v.classList.contains('si')));
+  const vai = inseguitore((x, y) => {
+    registro.style.setProperty('--x', `${x}px`);
+    registro.style.setProperty('--y', `${y}px`);
+  });
+  const mostra = (indice = corrente, subito = false) => {
+    corrente = indice;
+    const v = voci[indice];
+    vai(v.offsetLeft + v.offsetWidth / 2, v.offsetTop + v.offsetHeight / 2, subito);
+  };
+
+  segui(registro, vai, mostra);
+  new ResizeObserver(() => mostra(corrente, true)).observe(registro);
+  document.fonts.addEventListener('loadingdone', () => mostra(corrente, true));
+  return { voci, nitide: [...sopra.children], mostra };
+}
+
+const registro = document.querySelector('.registro');
+const comandi = registro && creaRegistro(registro);
+
+/* ── Prova di ricerca per somiglianza (home) ─────────────────────────
+   Stesso calcolo di somiglianza() in index.php: distanza di Levenshtein
+   rapportata alla lunghezza. Tutto avviene nel browser, non parte nulla. */
+const modulo = document.querySelector('.prova');
+
+if (modulo && comandi) {
+  const cognome = modulo.querySelector('#cognome');
+  const grafie  = modulo.querySelector('#grafie');
+  const soglia  = Number(modulo.dataset.soglia);
+  const nomi    = comandi.voci.map((v) => v.textContent);
+
+  // Minuscole e senza accenti.
+  const piano = (s) => s.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+  const distanza = (a, b) => {
+    let riga = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const nuova = [i];
+      for (let j = 1; j <= b.length; j++) {
+        nuova[j] = Math.min(riga[j] + 1, nuova[j - 1] + 1, riga[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      riga = nuova;
+    }
+    return riga[b.length];
+  };
+
+  const pulsante = ({ nome, indice, punti }) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = `${nome} ${punti}%`;
+    b.addEventListener('click', () => comandi.mostra(indice));
+    return b;
+  };
+
+  const aggiorna = () => {
+    const cercato = piano(cognome.value);
+    const elenco = nomi.map((nome, indice) => {
+      const n = piano(nome);
+      const punti = cercato === '' ? 0
+        : Math.round(100 * (1 - distanza(cercato, n) / Math.max(cercato.length, n.length)));
+      return { nome, indice, punti };
+    }).sort((a, b) => b.punti - a.punti);
+    const trovati = elenco.filter((v) => v.punti >= soglia);
+
+    comandi.nitide.forEach((v, i) => v.classList.toggle('si', trovati.some((t) => t.indice === i)));
+    if (trovati.length) grafie.replaceChildren(...trovati.map(pulsante));
+    else grafie.textContent = cercato === ''
+      ? 'Per esempio Parodi, Gaggero o Astengo.'
+      : 'Nessuna grafia simile: prova Parodi o Gaggero.';
+    // Verso il nome piu' vicino, anche se ancora incompleto.
+    if (elenco[0].punti >= 40) comandi.mostra(elenco[0].indice);
+  };
+
+  cognome.addEventListener('input', aggiorna);
+  modulo.addEventListener('submit', (evento) => evento.preventDefault());
+  aggiorna();   // il browser puo' aver ripristinato il valore del campo
+}
+
+/* ── Schermate sotto la lente ────────────────────────────────────────
+   data-x e data-y dicono dove sta la lente a riposo, da 0 a 1. */
+function mettiLente(riquadro) {
+  const foto = riquadro.querySelector('img');
+  const lente = document.createElement('span');
+  lente.className = 'lente';
+  lente.style.backgroundImage = `url("${foto.currentSrc || foto.src}")`;
+  riquadro.append(lente);
+  riquadro.classList.add('viva');
+
+  const vai = inseguitore((x, y) => {
+    const raggio = lente.clientWidth / 2;
+    // Non oltre il dettaglio che il file contiene davvero.
+    const forza = Math.min(2.2, Math.max(1.4, foto.naturalWidth / foto.offsetWidth * 1.3));
+    lente.style.setProperty('--x', `${x}px`);
+    lente.style.setProperty('--y', `${y}px`);
+    lente.style.backgroundSize = `${foto.offsetWidth * forza}px auto`;
+    lente.style.backgroundPosition = `${raggio - x * forza}px ${raggio - y * forza}px`;
+  });
+  const riposo = (subito = false) =>
+    vai(riquadro.offsetWidth * riquadro.dataset.x, riquadro.offsetHeight * riquadro.dataset.y, subito);
+
+  segui(riquadro, vai, riposo);
+  new ResizeObserver(() => riposo(true)).observe(riquadro);
+}
+
+// Le immagini arrivano solo quando servono: la lente aspetta la sua.
+document.querySelectorAll('.zoom').forEach((riquadro) => {
+  const foto = riquadro.querySelector('img');
+  if (foto.complete && foto.naturalWidth) mettiLente(riquadro);
+  else foto.addEventListener('load', () => mettiLente(riquadro), { once: true });
+});
