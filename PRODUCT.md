@@ -12,8 +12,7 @@ web
 
 ## Users
 
-**Confermato:** il sito ha ora uno scopo professionale, di lavoro. L'uso per il
-corso universitario è finito: il docente non è più un destinatario.
+**Confermato:** il sito ha ora uno scopo professionale, di lavoro.
 
 **Dal sito**, i destinatari sono enti e studi che possono chiedere una demo:
 
@@ -68,9 +67,8 @@ Windows, Linux e macOS; Python 3.11+, PostgreSQL 15+, PyQt6.
 
 **Vincoli tecnici del sito**
 
-- **Confermato:** tutte le tecniche sono ammesse e benvenute. Il codice scritto
-  a mano, senza framework né build, descrive il sito attuale e non è più un
-  vincolo.
+- **Confermato:** tutte le tecniche sono ammesse e benvenute. Oggi il codice è
+  scritto a mano, senza framework né build, ma non è un obbligo.
 - Situazione attuale: PHP con include, un solo CSS, un solo JavaScript (home, Foliarium, caso studio),
   MySQL/MariaDB, hosting condiviso VHosting (indicato in `privacy.php`). La
   compatibilità di nuovi strumenti con quell'hosting è **da verificare**.
