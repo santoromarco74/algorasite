@@ -60,7 +60,7 @@ function creaRegistro(registro) {
 
   segui(registro, vai, mostra);
   new ResizeObserver(() => mostra(corrente, true)).observe(registro);
-  document.fonts.ready.then(() => mostra(corrente, true));
+  document.fonts.addEventListener('loadingdone', () => mostra(corrente, true));
   return { voci, nitide: [...sopra.children], mostra };
 }
 
