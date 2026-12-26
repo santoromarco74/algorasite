@@ -309,7 +309,7 @@ if (password_verify($_POST['password'] ?? '', $cfg['password_hash'])) {
 }
 ```
 
-L'algoritmo bcrypt è lento per costruzione e applica un *sale* diverso a ogni chiamata: due impronte della stessa password sono diverse fra loro e non sono confrontabili con una tabella precalcolata. `session_regenerate_id(true)` sostituisce l'identificativo di sessione nel momento in cui cambiano i privilegi, così un identificativo eventualmente imposto prima dell'accesso non vale più nulla (*session fixation*). La password iniziale del progetto è nella storia del repository, che è pubblico: il codice la rifiuta anche se la sua impronta fosse ancora in uso.
+L'algoritmo bcrypt è lento per costruzione e applica un *sale* diverso a ogni chiamata: due impronte della stessa password sono diverse fra loro e non sono confrontabili con una tabella precalcolata. `session_regenerate_id(true)` sostituisce l'identificativo di sessione nel momento in cui cambiano i privilegi, così un identificativo eventualmente imposto prima dell'accesso non vale più nulla (*session fixation*). La password iniziale del progetto è nella storia del repository, che è pubblico: il codice la rifiuta anche se la sua impronta fosse ancora in uso. Rifiuta sempre anche la password vuota: il vuoto ha un'impronta valida come ogni altra stringa, e salvarla per errore aprirebbe l'area a chiunque.
 
 Attorno alla password ci sono altre tre protezioni:
 
@@ -444,7 +444,7 @@ L'informativa in `privacy.php` documenta comunque la situazione, perché l'assen
 7. Per collaudare l'area riservata (§5.7), aprire `http://localhost/algora_site/archivio.php` — o seguire il collegamento "Area riservata" nel piè di pagina — ed entrare con la password scelta. Prima si calcola la sua impronta da riga di comando e la si incolla in `config-admin.php`, copiato da `config-admin.esempio.php`:
 
 ```
-php -r "echo password_hash(readline('Password: '), PASSWORD_DEFAULT), PHP_EOL;"
+php -r "echo password_hash('LA-TUA-PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"
 ```
 
 ### 7.1 Casi di prova eseguiti
@@ -463,7 +463,7 @@ php -r "echo password_hash(readline('Password: '), PASSWORD_DEFAULT), PHP_EOL;"
 | Area riservata: password errata | Messaggio generico, nessun accesso | Superato |
 | Area riservata: sesto tentativo dopo 5 errori | Bloccato, anche con la password giusta; accesso di nuovo possibile dopo 15 minuti | Superato |
 | Area riservata: 12 tentativi contemporanei | Non più di 5 verificati | Superato |
-| Area riservata: richiesta in HTTP, file della password mancante, impronta vuota, vecchia password, tabella `accessi` mancante | Nessun accesso | Superato |
+| Area riservata: richiesta in HTTP, file della password mancante, impronta vuota, impronta di una password vuota, vecchia password, tabella `accessi` mancante | Nessun accesso | Superato |
 | Area riservata: `POST` di eliminazione senza sessione valida | Richiesta respinta, riga intatta | Superato |
 | Area riservata: `POST` privo di token anti-CSRF | Richiesta respinta, riga intatta | Superato |
 | Modifica con email non valida | Errore specifico, valori digitati riproposti nel modulo, nessuna scrittura | Superato |
@@ -833,7 +833,7 @@ if (password_verify($_POST['password'] ?? '', $cfg['password_hash'])) {
 }
 ```
 
-The bcrypt algorithm is slow by design and applies a different *salt* on every call: two hashes of the same password differ from each other and cannot be looked up in a precomputed table. `session_regenerate_id(true)` replaces the session identifier at the moment privileges change, so that an identifier possibly imposed before login is worth nothing afterwards (*session fixation*). The project's initial password is in the history of the repository, which is public: the code rejects it even if its hash were still in use.
+The bcrypt algorithm is slow by design and applies a different *salt* on every call: two hashes of the same password differ from each other and cannot be looked up in a precomputed table. `session_regenerate_id(true)` replaces the session identifier at the moment privileges change, so that an identifier possibly imposed before login is worth nothing afterwards (*session fixation*). The project's initial password is in the history of the repository, which is public: the code rejects it even if its hash were still in use. It always rejects the empty password too: an empty string has a valid hash like any other, and saving it by mistake would open the area to anyone.
 
 Around the password there are three more protections:
 
@@ -968,7 +968,7 @@ The notice in `privacy.php` documents the situation anyway, because the absence 
 7. To test the reserved area (§5.7), open `http://localhost/algora_site/archivio.php` — or follow the "Area riservata" link in the footer — and log in with the chosen password. First compute its hash from the command line and paste it into `config-admin.php`, copied from `config-admin.esempio.php`:
 
 ```
-php -r "echo password_hash(readline('Password: '), PASSWORD_DEFAULT), PHP_EOL;"
+php -r "echo password_hash('YOUR-PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"
 ```
 
 ### 7.1 Test cases executed
@@ -987,7 +987,7 @@ php -r "echo password_hash(readline('Password: '), PASSWORD_DEFAULT), PHP_EOL;"
 | Reserved area: wrong password | Generic message, no access | Passed |
 | Reserved area: sixth attempt after 5 errors | Blocked, even with the right password; access possible again after 15 minutes | Passed |
 | Reserved area: 12 simultaneous attempts | No more than 5 checked | Passed |
-| Reserved area: HTTP request, missing password file, empty hash, old password, missing `accessi` table | No access | Passed |
+| Reserved area: HTTP request, missing password file, empty hash, hash of an empty password, old password, missing `accessi` table | No access | Passed |
 | Reserved area: deletion `POST` without a valid session | Request rejected, row intact | Passed |
 | Reserved area: `POST` with no anti-CSRF token | Request rejected, row intact | Passed |
 | Editing with an invalid email | Specific error, typed values returned to the form, no write | Passed |

@@ -170,7 +170,9 @@ function accedi(string $password): string
         // Un tentativo respinto non si conta, o il blocco non finirebbe mai.
         $conn->query('DELETE FROM accessi WHERE id = ' . $id);
         $errore = 'Troppi tentativi errati: riprova fra ' . MINUTI_BLOCCO . ' minuti.';
-    } elseif (!password_verify($password, $cfg['password_hash'])) {
+    } elseif ($password === '' || !password_verify($password, $cfg['password_hash'])) {
+        // La password vuota si rifiuta sempre: anche il vuoto ha un'impronta
+        // valida, e incollarla per errore aprirebbe l'area a chiunque.
         // Il registro degli errori riceve una riga sola per blocco.
         if ($errori === MAX_ERRORI) {
             error_log('[algora] area riservata: accesso bloccato dopo ' . MAX_ERRORI . ' tentativi errati');
