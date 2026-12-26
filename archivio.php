@@ -183,6 +183,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $id = (int) ($_POST['id'] ?? 0);
+    $richiesta = 'Richiesta n. ' . $id;
 
     try {
         $conn = apriConnessione();
@@ -245,7 +246,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->close();
                 $conn->close();
 
-                rimanda('Richiesta n. ' . $id . ' aggiornata.');
+                rimanda($richiesta . ' aggiornata.');
 
             // ── DELETE ────────────────────────────────────────────────
             case 'elimina':
@@ -258,7 +259,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 rimanda(
                     $eliminate > 0
-                        ? 'Richiesta n. ' . $id . ' eliminata definitivamente.'
+                        ? $richiesta . ' eliminata definitivamente.'
                         : 'Nessuna richiesta con numero ' . $id . '.',
                     $eliminate > 0 ? 'ok' : 'errore'
                 );
@@ -274,7 +275,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->close();
                 $conn->close();
 
-                rimanda('Richiesta n. ' . $id . ' segnata come letta.');
+                rimanda($richiesta . ' segnata come letta.');
+                break;
 
             default:
                 $conn->close();

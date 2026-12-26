@@ -16,11 +16,15 @@ require_once __DIR__ . '/lib/phpmailer/SMTP.php';
 /** Manda l'avviso. Restituisce false, senza eccezioni, se non e' partito. */
 function avvisaRichiesta(int $id, string $nome, string $ente, string $email, string $tipo, string $messaggio): bool
 {
+    if (!is_file(__DIR__ . '/config-email.php')) {
+        error_log('[algora] avvisi email non attivi: copiare config-email.esempio.php in config-email.php');
+        return false;
+    }
+
     try {
-        if (!is_file(__DIR__ . '/config-email.php')) {
-            throw new RuntimeException('config-email.php assente: copiare config-email.esempio.php');
-        }
-        $cfg = require __DIR__ . '/config-email.php';
+        // static: require_once restituisce i parametri solo la prima volta.
+        static $cfg = null;
+        $cfg ??= require_once __DIR__ . '/config-email.php';
 
         $posta = new PHPMailer(true);
         $posta->isSMTP();
