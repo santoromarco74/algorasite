@@ -53,9 +53,12 @@ if (!$https && !$locale) {
 // Il cookie di sessione non e' leggibile da JavaScript, non parte da moduli
 // di altri siti e non viaggia mai in chiaro. I browser lo accettano anche da
 // localhost senza HTTPS, tranne Safari.
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => true]);
-ini_set('session.use_strict_mode', '1');
-session_start();
+session_start([
+    'cookie_secure'   => true,
+    'cookie_httponly' => true,
+    'cookie_samesite' => 'Lax',
+    'use_strict_mode' => true,
+]);
 
 $active   = '';   // di proposito: nel menu pubblico questa pagina non c'e'
 $titolo   = 'Archivio contatti — Algora Studio';   // senza $descrizione: noindex
