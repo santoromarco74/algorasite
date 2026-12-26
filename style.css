@@ -392,6 +392,7 @@ h3 { font-size: 21px; line-height: 1.3; font-weight: 600; }
 }
 /* Il campo sta in fondo alla cella: due etichette di altezza diversa
    non sfalsano i campi affiancati. */
+.esca { display: none; } /* campo trappola per i programmi di spam */
 .campo { display: flex; flex-direction: column; justify-content: flex-end; }
 .campo label { margin-bottom: 6px; font-weight: 600; }
 .campo input, .campo select, .campo textarea {
