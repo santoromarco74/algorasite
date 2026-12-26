@@ -51,8 +51,9 @@ if (!$https && !$locale) {
 }
 
 // Il cookie di sessione non e' leggibile da JavaScript, non parte da moduli
-// di altri siti e, in HTTPS, non viaggia mai in chiaro.
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => $https]);
+// di altri siti e non viaggia mai in chiaro. I browser lo accettano anche da
+// localhost senza HTTPS, tranne Safari.
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => true]);
 ini_set('session.use_strict_mode', '1');
 session_start();
 
