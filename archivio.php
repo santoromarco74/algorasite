@@ -29,17 +29,39 @@
  *    di invia-contatto.php: parametri separati dal comando SQL in
  *    ingresso, escaping una volta sola in uscita.
  *
- * Nota sull'autenticazione: una password unica condivisa, confrontata con
- * la sua impronta bcrypt, non distingue chi entra e non frena i
- * tentativi ripetuti. Mancano ancora HTTPS obbligatorio, limitazione dei
- * tentativi e registro degli accessi; con piu' persone, utenze nominali.
+ * Nota sull'autenticazione: una password unica, confrontata con la sua
+ * impronta, HTTPS obbligatorio, blocco dopo 5 errori in 15 minuti dallo
+ * stesso indirizzo e registro dei tentativi. La password unica non distingue
+ * chi entra: con piu' persone servono utenze nominali.
  */
 
-session_start();
+const MAX_ERRORI     = 5;
+const MINUTI_BLOCCO  = 15;
+const GIORNI_ACCESSI = 90;
+
+// Password e dati dei contatti non viaggiano in chiaro. In locale HTTPS di
+// solito non c'e', quindi li' non si pretende. L'indirizzo di arrivo e'
+// scritto per esteso: quello della richiesta lo decide chi la invia.
+$https  = ($_SERVER['HTTPS'] ?? 'off') !== 'off'
+       || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+$locale = preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $_SERVER['HTTP_HOST'] ?? '') === 1;
+if (!$https && !$locale) {
+    header('Location: https://algorastudio.it/archivio.php', true, 303);
+    exit;
+}
+
+// Il cookie di sessione non e' leggibile da JavaScript, non parte da moduli
+// di altri siti e non viaggia mai in chiaro. I browser lo accettano anche da
+// localhost senza HTTPS, tranne Safari.
+session_start([
+    'cookie_secure'   => true,
+    'cookie_httponly' => true,
+    'cookie_samesite' => 'Lax',
+    'use_strict_mode' => true,
+]);
 
 $active   = '';   // di proposito: nel menu pubblico questa pagina non c'e'
 $titolo   = 'Archivio contatti — Algora Studio';   // senza $descrizione: noindex
-$cfgAdmin = require 'config-admin.php';
 
 // Categorie proposte nel modulo pubblico: qui servono per la stessa
 // tendina, in modo che i valori salvati restino gli stessi.
@@ -101,6 +123,70 @@ function apriConnessione(): mysqli
     return $conn;
 }
 
+/**
+ * Indirizzo da cui arriva la richiesta. Di un IPv6 si tiene la rete (/64):
+ * chi ne ha una dispone di miliardi di indirizzi, e cambiandolo a ogni
+ * tentativo aggirerebbe il blocco.
+ */
+function indirizzo(): string
+{
+    $ip  = preg_replace('/^::ffff:(?=\d+\.)/i', '', $_SERVER['REMOTE_ADDR'] ?? '');
+    $bin = inet_pton($ip);
+
+    return $bin !== false && strlen($bin) === 16
+        ? inet_ntop(substr($bin, 0, 8) . str_repeat("\0", 8)) . '/64'
+        : $ip;
+}
+
+/** Verifica la password e registra il tentativo. Restituisce l'errore, o ''. */
+function accedi(string $password): string
+{
+    // Come config-db.php, non sta in repository: vedi config-admin.esempio.php.
+    if (!is_file(__DIR__ . '/config-admin.php')) {
+        return 'Accesso non configurato: sul server manca config-admin.php.';
+    }
+    $cfg  = require_once __DIR__ . '/config-admin.php';
+    $ip   = indirizzo();
+    $conn = apriConnessione();
+    $conn->query('DELETE FROM accessi WHERE momento < NOW() - INTERVAL ' . GIORNI_ACCESSI . ' DAY');
+
+    // Il tentativo si registra come errato prima di verificarlo: cosi' anche
+    // molte richieste nello stesso istante si contano a vicenda.
+    $stmt = $conn->prepare('INSERT INTO accessi (ip) VALUES (?)');
+    $stmt->bind_param('s', $ip);
+    $stmt->execute();
+    $id = $conn->insert_id;
+
+    $stmt = $conn->prepare(
+        'SELECT COUNT(*) FROM accessi
+          WHERE ip = ? AND riuscito = 0 AND momento > NOW() - INTERVAL ' . MINUTI_BLOCCO . ' MINUTE'
+    );
+    $stmt->bind_param('s', $ip);
+    $stmt->execute();
+    $errori = (int) $stmt->get_result()->fetch_row()[0];
+
+    $errore = '';
+    if ($errori > MAX_ERRORI) {
+        // Un tentativo respinto non si conta, o il blocco non finirebbe mai.
+        $conn->query('DELETE FROM accessi WHERE id = ' . $id);
+        $errore = 'Troppi tentativi errati: riprova fra ' . MINUTI_BLOCCO . ' minuti.';
+    } elseif (!password_verify($password, $cfg['password_hash'])) {
+        // Il registro degli errori riceve una riga sola per blocco.
+        if ($errori === MAX_ERRORI) {
+            error_log('[algora] area riservata: accesso bloccato dopo ' . MAX_ERRORI . ' tentativi errati');
+        }
+        $errore = 'Password non riconosciuta.';
+    } elseif ($password === 'algora2025') {
+        // E' nella storia del repository, che e' pubblico: non vale piu'.
+        $errore = 'Questa password è pubblica e non è più accettata: va sostituita in config-admin.php.';
+    } else {
+        $conn->query('UPDATE accessi SET riuscito = 1 WHERE id = ' . $id);
+    }
+    $conn->close();
+
+    return $errore;
+}
+
 /** Messaggio da mostrare dopo il redirect e ritorno alla pagina (303). */
 function rimanda(string $testo = '', string $tipo = 'ok', string $query = ''): never
 {
@@ -149,7 +235,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // ── Accesso ───────────────────────────────────────────────────────
     if ($azione === 'accedi') {
-        if (password_verify($_POST['password'] ?? '', $cfgAdmin['password_hash'])) {
+        try {
+            $password = $_POST['password'] ?? '';
+            $errore   = accedi(is_string($password) ? $password : '');
+        } catch (mysqli_sql_exception | RuntimeException $e) {
+            // Senza database non si contano i tentativi: non si entra.
+            error_log('[algora] archivio, accesso fallito: ' . $e->getMessage());
+            $errore = 'Accesso non disponibile: verifica il database e la tabella "accessi" (crea_db.sql).';
+        }
+
+        if ($errore === '') {
             // Rigenerare l'identificativo al cambio di privilegi impedisce
             // il "session fixation": un identificativo eventualmente
             // imposto prima dell'accesso non vale piu' nulla.
@@ -157,9 +252,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['archivio_admin'] = true;
             rimanda();
         }
-        // Messaggio unico e generico: non si conferma mai a un estraneo
-        // quale meta' della credenziale ha indovinato.
-        rimanda('Password non riconosciuta.', 'errore');
+        rimanda($errore, 'errore');
     }
 
     // Da qui in poi si scrive sull'archivio: servono sessione valida e token.
@@ -304,6 +397,7 @@ $contatti  = [];
 $scheda    = null;              // riga su cui si sta lavorando
 $erroreDb  = '';
 $nuove     = 0;
+$accessi   = [];
 
 if ($autenticato) {
     $azione = $_GET['azione'] ?? '';
@@ -333,6 +427,9 @@ if ($autenticato) {
             $contatti = $ris->fetch_all(MYSQLI_ASSOC);
             $ris->free();
             $nuove = count(array_filter($contatti, 'nuova'));
+
+            $accessi = $conn->query('SELECT momento, ip, riuscito FROM accessi ORDER BY id DESC LIMIT 10')
+                            ->fetch_all(MYSQLI_ASSOC);
         }
 
         $conn->close();
@@ -595,6 +692,23 @@ function campiContatto(array $d, array $tipi): void
       <?php campiContatto($bozza ?? $vuoto, $TIPI); ?>
       <div class="largo"><button type="submit" class="btn">Inserisci in archivio</button></div>
     </form>
+  </div>
+
+  <!-- ── REGISTRO ─────────────────────────────────────────────────── -->
+  <div class="riquadro ar-nuovo">
+    <h2>Ultimi accessi</h2>
+    <p>
+      Se non riconosci un accesso riuscito, cambia subito la password in <code>config-admin.php</code>.
+    </p>
+    <ul class="ar-accessi">
+      <?php foreach ($accessi as $a): ?>
+        <li>
+          <?= h(date('d/m/Y H:i', strtotime($a['momento']))) ?>,
+          <?php if ((int) $a['riuscito'] === 1): ?>riuscito<?php else: ?><strong class="rosso">respinto</strong><?php endif; ?>,
+          da <?= h($a['ip']) ?>
+        </li>
+      <?php endforeach; ?>
+    </ul>
   </div>
 
 <?php endif; ?>

@@ -6,6 +6,9 @@ config-db.php
 # Stessa ragione: contiene la password della casella che spedisce gli avvisi.
 config-email.php
 
+# Impronta della password dell'area riservata. Vedi config-admin.esempio.php.
+config-admin.php
+
 # Archivio compresso del sito: si rigenera dai file del progetto, non va versionato
 # (7,8 MB che diventerebbero obsoleti al primo commit successivo).
 santoro.marco.zip

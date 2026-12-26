@@ -25,6 +25,17 @@ CREATE TABLE IF NOT EXISTS contatti (
     data_lettura     DATETIME     DEFAULT NULL   -- vuota: richiesta ancora nuova
 ) ENGINE=InnoDB;
 
+-- Tentativi di accesso all'area riservata: servono a fermare chi prova
+-- password a ripetizione e a mostrare gli ultimi accessi. Le righe piu'
+-- vecchie di 90 giorni le cancella archivio.php.
+CREATE TABLE IF NOT EXISTS accessi (
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    momento  DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    ip       VARCHAR(45) NOT NULL,
+    riuscito TINYINT(1)  NOT NULL DEFAULT 0,
+    INDEX (ip, momento)
+) ENGINE=InnoDB;
+
 -- Aggiornamento di una tabella gia' esistente: aggiunge il segno di
 -- lettura usato dall'area riservata. Su una tabella appena creata da questo
 -- script la colonna c'e' gia': l'errore "Duplicate column" va ignorato.
