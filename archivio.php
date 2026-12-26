@@ -30,10 +30,9 @@
  *    ingresso, escaping una volta sola in uscita.
  *
  * Nota sull'autenticazione: una password unica condivisa, confrontata con
- * la sua impronta bcrypt, e' il minimo sindacale — sufficiente per un
- * pannello dimostrativo su una singola postazione, non per un archivio in
- * produzione, che richiederebbe utenze nominali, HTTPS obbligatorio,
- * limitazione dei tentativi e registro degli accessi.
+ * la sua impronta bcrypt, non distingue chi entra e non frena i
+ * tentativi ripetuti. Mancano ancora HTTPS obbligatorio, limitazione dei
+ * tentativi e registro degli accessi; con piu' persone, utenze nominali.
  */
 
 session_start();

@@ -2,11 +2,8 @@
 
 *Versione italiana — [English version ↓](#project-technical-report)*
 
-**Corso:** Web and Multimedia Technologies (Laurea Magistrale)
-**Docente:** Prof. Marco Porta — Università degli Studi di Pavia
-**Studente:** Marco Santoro
+**Autore:** Marco Santoro
 **Progetto:** Algora Studio — sito istituzionale e piattaforma di contatto
-**Anno Accademico:** 2025/2026
 
 ---
 
@@ -18,11 +15,11 @@ Il prodotto attorno a cui ruota la comunicazione del sito è **Foliarium**, un g
 
 ### Motivazione della scelta
 
-La maggior parte dei siti per software house si appoggia a template generici o a CMS che frammentano il controllo sul codice. Realizzare un portale ad hoc risponde all'obiettivo di dimostrare che la programmazione web nativa (**HTML5, CSS3, JavaScript Vanilla, PHP e MySQL/MariaDB**) permette di ottenere:
+La maggior parte dei siti per software house si appoggia a template generici o a CMS che frammentano il controllo sul codice. Per questo il sito è realizzato ad hoc: la programmazione web nativa (**HTML5, CSS3, JavaScript Vanilla, PHP e MySQL/MariaDB**) permette di ottenere:
 
 1. un'estetica caratterizzata ("La lente", §3.2) coerente con il dominio trattato;
 2. un carico di rete ridotto, con un solo foglio di stile e un solo file JavaScript;
-3. conformità alla validazione W3C e alle regole di base di usabilità e accessibilità viste a lezione.
+3. conformità alla validazione W3C e alle regole di usabilità e accessibilità WCAG AA.
 
 ---
 
@@ -87,13 +84,13 @@ Senza include, una modifica al menu andrebbe replicata a mano sugli otto file ch
 
 ### 3.1 Scrittura nativa e struttura semantica
 
-Il codice è scritto interamente a mano, senza editor WYSIWYG e senza framework CSS (Bootstrap, Tailwind). Ogni pagina usa i tag strutturali di HTML5: `<nav>` per la navigazione, `<main>` per il contenuto principale, `<header>` per le sezioni di apertura, `<section>` per i blocchi tematici, `<footer>` per la chiusura.
+Il codice è scritto a mano, senza framework CSS. Ogni pagina usa i tag strutturali di HTML5: `<nav>` per la navigazione, `<main>` per il contenuto principale, `<header>` per le sezioni di apertura, `<section>` per i blocchi tematici, `<footer>` per la chiusura.
 
 L'intero contenuto di ogni pagina è racchiuso in `<main id="contenuto">`: questo definisce il *landmark* principale e permette il funzionamento del collegamento di salto descritto in §6.
 
 ### 3.2 Design system "La lente"
 
-Il layout è stato rifatto a fine dicembre 2026, quando il sito è passato da progetto d'esame a sito aziendale. Sostituisce le vesti precedenti, "Archivio Caldo" e "Mappa e percorso". L'idea guida è una lente d'ingrandimento su un registro: ciò che è sfocato diventa leggibile nel punto in cui si guarda. È lo strumento di chi lavora in archivio, e insieme quello che fa Foliarium.
+Il layout è stato rifatto a fine dicembre 2026. Sostituisce le vesti precedenti, "Archivio Caldo" e "Mappa e percorso". L'idea guida è una lente d'ingrandimento su un registro: ciò che è sfocato diventa leggibile nel punto in cui si guarda. È lo strumento di chi lavora in archivio, e insieme quello che fa Foliarium.
 
 I valori sono raccolti in **variabili CSS** in `:root`:
 
@@ -314,7 +311,7 @@ if (password_verify($_POST['password'] ?? '', $cfgAdmin['password_hash'])) {
 
 L'algoritmo bcrypt è lento per costruzione e applica un *sale* diverso a ogni chiamata: due impronte della stessa password sono diverse fra loro e non sono confrontabili con una tabella precalcolata. `session_regenerate_id(true)` sostituisce l'identificativo di sessione nel momento in cui cambiano i privilegi, così un identificativo eventualmente imposto prima dell'accesso non vale più nulla (*session fixation*). Il messaggio di errore è unico e generico: a un estraneo non si conferma mai quale metà della credenziale ha indovinato.
 
-I limiti dell'impostazione sono dichiarati nel commento in testa al file: una password unica condivisa è sufficiente per un pannello dimostrativo su una singola postazione, mentre un archivio in produzione richiederebbe utenze nominali, HTTPS obbligatorio, limitazione dei tentativi di accesso e registro degli accessi.
+I limiti dell'impostazione sono dichiarati nel commento in testa al file: una password unica condivisa protegge l'accesso ma non distingue chi entra e non frena i tentativi ripetuti. Mancano ancora HTTPS obbligatorio, limitazione dei tentativi e registro degli accessi; con più persone servono anche utenze nominali.
 
 #### La conferma di eliminazione è una pagina, non una finestra di dialogo
 
@@ -438,7 +435,7 @@ L'informativa in `privacy.php` documenta comunque la situazione, perché l'assen
 4. Copiare `config-db.esempio.php` in `config-db.php` e riempirlo: il file vero non sta in repository (§5.5). Il progetto usa un utente MySQL dedicato (`algorast_user`) con privilegi limitati al database `algorast_db`, invece dell'utente `root` predefinito di XAMPP/MAMP/WAMP: se l'utente non esiste ancora va creato e associato al database, altrimenti l'inserimento dei contatti fallisce con un errore di accesso. Le credenziali sono deliberatamente le stesse dell'hosting, per la ragione spiegata in §5.5: così il file non va toccato al momento della pubblicazione.
 5. Aprire `http://localhost/algora_site/index.php`.
 6. Per collaudare la parte server-side, aprire `http://localhost/algora_site/contatti.php`, compilare il modulo e inviarlo. Va verificato che compaia la pagina di conferma e che la riga sia presente nella tabella `contatti`.
-7. Per collaudare l'area riservata (§5.7), aprire `http://localhost/algora_site/archivio.php` — o seguire il collegamento "Area riservata" nel piè di pagina — ed entrare con la password dimostrativa `algora2025`. Per sostituirla si rigenera l'impronta da riga di comando e si aggiorna `config-admin.php`:
+7. Per collaudare l'area riservata (§5.7), aprire `http://localhost/algora_site/archivio.php` — o seguire il collegamento "Area riservata" nel piè di pagina — ed entrare con la password iniziale `algora2025`, da cambiare prima della pubblicazione. Per sostituirla si rigenera l'impronta da riga di comando e si aggiorna `config-admin.php`:
 
 ```
 php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
@@ -511,7 +508,7 @@ Per completezza si segnalano gli aspetti ancora aperti:
 * **Dati del titolare nell'informativa.** L'informativa privacy è completa nella struttura, ma la ragione sociale e l'indirizzo della sede del titolare sono segnaposto, resi graficamente evidenti nella pagina. Vanno compilati prima della pubblicazione: un'informativa pubblicata a metà è peggio di nessuna informativa.
 * **Protezione del modulo pubblico.** Il filtro antispam (§5.9) ferma i programmi generici, non uno scritto apposta per questo sito né chi compila il modulo a mano; non c'è un limite al numero di invii. Il token anti-CSRF di §5.7 non è stato esteso al modulo di contatto: richiederebbe una sessione, e quindi un cookie, per ogni visitatore, in cambio di poco, perché il modulo non agisce a nome di un utente riconosciuto.
 * **Credenziali già finite in un commit.** Il `.gitignore` e `config-db.esempio.php` descritti in §5.5 impediscono che accada di nuovo, ma non tolgono dalla storia di git ciò che vi è già entrato: la password del database resta leggibile nei commit precedenti, e il repository è pubblico. Il rischio effettivo è contenuto — la credenziale apre quel solo database, non è riutilizzata e il server MySQL non accetta connessioni dall'esterno — ma la via pulita per chiuderlo resta una sola, cambiare la password sull'hosting, e va fatta prima che una qualsiasi di quelle due condizioni cambi.
-* **Autenticazione dell'area riservata.** L'accesso a `archivio.php` poggia su un'unica password condivisa: basta a proteggere un pannello dimostrativo, non un archivio in produzione, che richiederebbe utenze nominali, HTTPS obbligatorio, limitazione dei tentativi di accesso e registro delle operazioni eseguite. Manca inoltre una cancellazione programmata al termine del periodo di conservazione: oggi la cancellazione è un gesto manuale, per quanto ora possibile senza aprire phpMyAdmin.
+* **Autenticazione dell'area riservata.** L'accesso a `archivio.php` poggia su un'unica password condivisa: non distingue chi entra e non frena i tentativi ripetuti. Mancano ancora HTTPS obbligatorio, limitazione dei tentativi e registro delle operazioni; con più persone servono anche utenze nominali. Manca inoltre una cancellazione programmata al termine del periodo di conservazione: oggi la cancellazione è un gesto manuale, per quanto ora possibile senza aprire phpMyAdmin.
 
 ---
 
@@ -519,11 +516,8 @@ Per completezza si segnalano gli aspetti ancora aperti:
 
 *English version — [↑ Versione italiana](#relazione-tecnica-di-progetto)*
 
-**Course:** Web and Multimedia Technologies (Master's Degree)
-**Lecturer:** Prof. Marco Porta — University of Pavia
-**Student:** Marco Santoro
+**Author:** Marco Santoro
 **Project:** Algora Studio — corporate website and contact platform
-**Academic Year:** 2025/2026
 
 ---
 
@@ -535,11 +529,11 @@ The product the site's communication revolves around is **Foliarium**, a managem
 
 ### Rationale
 
-Most software-house websites rely on generic templates or on CMSs that fragment control over the code. Building a bespoke site serves the goal of demonstrating that native web programming (**HTML5, CSS3, Vanilla JavaScript, PHP and MySQL/MariaDB**) is enough to obtain:
+Most software-house websites rely on generic templates or on CMSs that fragment control over the code. This is why the site is bespoke: native web programming (**HTML5, CSS3, Vanilla JavaScript, PHP and MySQL/MariaDB**) makes it possible to obtain:
 
 1. a distinctive aesthetic ("The lens", §3.2) consistent with the subject matter;
 2. a light network payload, with a single stylesheet and a single JavaScript file;
-3. compliance with W3C validation and with the basic usability and accessibility rules covered in the course.
+3. compliance with W3C validation and with usability and WCAG AA accessibility rules.
 
 ---
 
@@ -604,13 +598,13 @@ Without includes, a change to the menu would have to be replicated by hand acros
 
 ### 3.1 Hand-written code and semantic structure
 
-The code is written entirely by hand, without WYSIWYG editors and without CSS frameworks (Bootstrap, Tailwind). Every page uses the structural tags of HTML5: `<nav>` for navigation, `<main>` for the main content, `<header>` for opening sections, `<section>` for thematic blocks, `<footer>` for the closing.
+The code is written by hand, without CSS frameworks. Every page uses the structural tags of HTML5: `<nav>` for navigation, `<main>` for the main content, `<header>` for opening sections, `<section>` for thematic blocks, `<footer>` for the closing.
 
 The entire content of each page is wrapped in `<main id="contenuto">`: this defines the main *landmark* and makes the skip link described in §6 work.
 
 ### 3.2 "The lens" design system
 
-The layout was redone in late December 2026, when the site moved from exam project to company website. It replaces the previous looks, "Warm Archive" and "Map and route". The guiding idea is a magnifying glass over a register: what is blurred becomes legible at the point one looks at. It is the tool of those who work in archives, and at the same time what Foliarium does.
+The layout was redone in late December 2026. It replaces the previous looks, "Warm Archive" and "Map and route". The guiding idea is a magnifying glass over a register: what is blurred becomes legible at the point one looks at. It is the tool of those who work in archives, and at the same time what Foliarium does.
 
 The values are collected as **CSS variables** in `:root`:
 
@@ -831,7 +825,7 @@ if (password_verify($_POST['password'] ?? '', $cfgAdmin['password_hash'])) {
 
 The bcrypt algorithm is slow by design and applies a different *salt* on every call: two hashes of the same password differ from each other and cannot be looked up in a precomputed table. `session_regenerate_id(true)` replaces the session identifier at the moment privileges change, so that an identifier possibly imposed before login is worth nothing afterwards (*session fixation*). The error message is single and generic: a stranger is never told which half of the credentials they guessed right.
 
-The limits of the arrangement are stated in the comment at the head of the file: one shared password is enough for a demonstration panel on a single workstation, whereas an archive in production would call for named accounts, mandatory HTTPS, rate limiting on login attempts and an access log.
+The limits of the arrangement are stated in the comment at the head of the file: one shared password protects access but does not tell apart who logs in, nor does it slow down repeated attempts. Mandatory HTTPS, rate limiting on login attempts and an access log are still missing; with several people, named accounts are needed too.
 
 #### The delete confirmation is a page, not a dialog box
 
@@ -955,7 +949,7 @@ The notice in `privacy.php` documents the situation anyway, because the absence 
 4. Copy `config-db.esempio.php` to `config-db.php` and fill it in: the real file is not in the repository (§5.5). The project uses a dedicated MySQL user (`algorast_user`) with privileges limited to the `algorast_db` database, rather than the `root` user that XAMPP/MAMP/WAMP provide by default: if that user does not exist yet it must be created and associated with the database, otherwise inserting a contact fails with an access error. The credentials are deliberately the same as the hosting's, for the reason explained in §5.5: this way the file needs no editing at publication time.
 5. Open `http://localhost/algora_site/index.php`.
 6. To test the server-side part, open `http://localhost/algora_site/contatti.php`, fill in the form and submit it. Check that the confirmation page appears and that the row is present in the `contatti` table.
-7. To test the reserved area (§5.7), open `http://localhost/algora_site/archivio.php` — or follow the "Area riservata" link in the footer — and log in with the demonstration password `algora2025`. To replace it, regenerate the hash from the command line and update `config-admin.php`:
+7. To test the reserved area (§5.7), open `http://localhost/algora_site/archivio.php` — or follow the "Area riservata" link in the footer — and log in with the initial password `algora2025`, to be changed before publication. To replace it, regenerate the hash from the command line and update `config-admin.php`:
 
 ```
 php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
@@ -1028,4 +1022,4 @@ For completeness, the points still open:
 * **Controller details in the privacy notice.** The privacy notice is structurally complete, but the controller's company name and registered office address are placeholders, made graphically obvious on the page. They must be filled in before publication: a half-published notice is worse than no notice at all.
 * **Protection of the public form.** The anti-spam filter (§5.9) stops generic programs, not one written specifically for this site nor someone filling in the form by hand; there is no limit on the number of submissions. The anti-CSRF token of §5.7 has not been extended to the contact form: it would require a session, and therefore a cookie, for every visitor, for little gain, because the form does not act on behalf of a recognised user.
 * **Credentials that already reached a commit.** The `.gitignore` and `config-db.esempio.php` described in §5.5 stop it happening again, but they do not remove from git's history what already entered it: the database password stays readable in earlier commits, and the repository is public. The actual risk is contained — the credential opens that one database, is not reused, and the MySQL server accepts no connections from outside — but there is still only one clean way to close it, changing the password on the hosting, and it should be done before either of those two conditions changes.
-* **Authentication of the reserved area.** Access to `archivio.php` rests on a single shared password: enough to protect a demonstration panel, not an archive in production, which would require named accounts, mandatory HTTPS, rate limiting on login attempts and a log of the operations performed. There is also no scheduled erasure at the end of the retention period: today erasure is a manual act, however much it is now possible without opening phpMyAdmin.
+* **Authentication of the reserved area.** Access to `archivio.php` rests on a single shared password: it does not tell apart who logs in, nor does it slow down repeated attempts. Mandatory HTTPS, rate limiting on login attempts and a log of the operations are still missing; with several people, named accounts are needed too. There is also no scheduled erasure at the end of the retention period: today erasure is a manual act, however much it is now possible without opening phpMyAdmin.

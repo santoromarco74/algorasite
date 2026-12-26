@@ -18,7 +18,8 @@
  *
  *   php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
  *
- * L'impronta qui sotto corrisponde alla password dimostrativa "algora2025".
+ * L'impronta qui sotto corrisponde alla password iniziale "algora2025", da
+ * cambiare prima della pubblicazione.
  */
 
 return [
