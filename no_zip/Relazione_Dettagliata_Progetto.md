@@ -41,12 +41,15 @@ Il sito si articola su **6 pagine di contenuto**, servite da PHP, più **1 scrip
 | `head.php` | Include: contenuto di `<head>`, tranne `<title>`, che ogni pagina scrive da sé. Descrizione, indirizzo canonico e Open Graph arrivano da variabili della pagina; senza descrizione la pagina è marcata `noindex`. |
 | `nav.php` | Include: logo e menu in alto, generato da un array PHP che marca automaticamente la pagina corrente. |
 | `footer.php` | Include: piè di pagina comune a tutte le pagine. |
-| `invia-contatto.php` | **Backend.** Riceve il POST del modulo, valida, inserisce nel database con istruzione preparata, restituisce la pagina di esito. |
+| `invia-contatto.php` | **Backend.** Riceve il POST del modulo, valida, inserisce nel database con istruzione preparata, manda l'avviso email, restituisce la pagina di esito. |
+| `avviso-email.php` | Funzione che spedisce l'avviso di una nuova richiesta (§5.8). |
 | `archivio.php` | **Area riservata.** Schermata di servizio protetta da password: elenco delle richieste, inserimento manuale, modifica ed eliminazione (§5.7). |
 | `config-db.esempio.php` | Modello dei parametri di connessione. Il file vero, `config-db.php`, non sta in repository: va creato copiando questo (§5.5). |
+| `config-email.esempio.php` | Modello dei parametri della casella che spedisce gli avvisi. Anche `config-email.php` non sta in repository (§5.8). |
 | `config-admin.php` | Impronta della password dell'area riservata, isolata come i parametri del database. |
 | `crea_db.sql` | Script DDL di creazione di database e tabella. |
-| `style.css` | Foglio di stile unico dell'intero sito (573 righe). |
+| `lib/phpmailer/` | PHPMailer 7.5.0, licenza LGPL 2.1, copiata senza modifiche: l'unica libreria di terzi del progetto (§5.8). |
+| `style.css` | Foglio di stile unico dell'intero sito (579 righe). |
 | `main.js` | La lente: prova di ricerca nella home, schermate, fascia degli anni (159 righe). |
 | `robots.txt`, `sitemap.xml` | Indicazioni per i motori di ricerca. |
 | `fonts/` | I due caratteri tipografici in formato WOFF2 (2 file variabili, 79 KB in tutto) con le licenze OFL. |
@@ -176,7 +179,8 @@ CREATE TABLE IF NOT EXISTS contatti (
     messaggio        TEXT         NOT NULL,
     consenso_privacy TINYINT(1)   NOT NULL DEFAULT 0,
     data_consenso    DATETIME     DEFAULT NULL,
-    data_invio       DATETIME     DEFAULT CURRENT_TIMESTAMP
+    data_invio       DATETIME     DEFAULT CURRENT_TIMESTAMP,
+    data_lettura     DATETIME     DEFAULT NULL
 ) ENGINE=InnoDB;
 ```
 
@@ -267,6 +271,8 @@ Ridurre la visibilità ha però un effetto reale e misurabile su un archivio esp
 | Modifica (*Update*) | `UPDATE` | `POST` con `azione=aggiorna` |
 | Eliminazione (*Delete*) | `DELETE` | `POST` con `azione=elimina` |
 
+Una quinta azione, `azione=letta`, è una modifica ridotta a un solo campo: scrive `data_lettura`. Finché quella colonna è vuota la richiesta compare nell'elenco come "Nuova", e il totale delle nuove è in testa alla pagina.
+
 #### Un solo file, tre viste
 
 Elenco, modifica e conferma di eliminazione sono rami della stessa pagina, non file distinti: la sequenza **richiesta → azione → risposta** resta leggibile dall'alto in basso, come in `invia-contatto.php`. In testa allo script stanno le azioni che scrivono, subito sotto le interrogazioni di lettura, e solo in fondo il markup. Nessuna riga di HTML viene prodotta prima che si sappia come è andata l'operazione: è la condizione perché il redirect del punto successivo possa funzionare, dato che le intestazioni HTTP vanno inviate prima del corpo della risposta.
@@ -329,6 +335,20 @@ UPDATE contatti
 #### Continuità con il resto del progetto
 
 Ogni interrogazione passa da un'istruzione preparata e ogni dato stampato a video passa da `htmlspecialchars()`: le stesse due regole di §5.3 e §5.4, applicate qui a un numero molto maggiore di valori in uscita. La schermata riusa i componenti già definiti nel foglio di stile e, su schermo stretto, la tabella non si comprime ma scorre orizzontalmente dentro un contenitore dichiarato `role="region"` e focalizzabile da tastiera, che si può quindi scorrere anche senza mouse; il messaggio di esito è marcato `role="status"`, perché venga annunciato dai lettori di schermo senza sottrarre il focus. La pagina porta infine `<meta name="robots" content="noindex, nofollow">`: una schermata di servizio non ha ragione di comparire nei motori di ricerca.
+
+### 5.8 Avviso email delle nuove richieste
+
+Una richiesta salvata nel database e mai letta equivale a una richiesta persa. Dopo l'inserimento `invia-contatto.php` chiama quindi `avviso-email.php`, che manda alla casella dello studio il testo completo della richiesta.
+
+* **Il database resta l'archivio.** L'email parte solo a salvataggio avvenuto. Se non parte, il visitatore vede comunque la conferma, il motivo finisce nel log del server e la richiesta è fra le nuove dell'area riservata.
+* **SMTP autenticato.** Il messaggio passa da una casella del dominio, con connessione cifrata, e non dalla funzione `mail()` di PHP, i cui messaggi finiscono più facilmente nello spam. Il protocollo è affidato a PHPMailer, che si occupa anche di codificare le intestazioni.
+* **Mittente e risposta.** Il mittente è la casella del sito; l'indirizzo del visitatore sta in `Reply-To`. Spedire a nome suo farebbe fallire i controlli antispam del suo dominio.
+* **Attesa limitata.** L'invio avviene mentre il visitatore aspetta la pagina: le attese di rete sono limitate a 8 secondi ciascuna.
+* **Solo testo semplice.** Ciò che il visitatore scrive non viene mai interpretato come HTML dal programma di posta.
+
+I parametri della casella stanno in `config-email.php`, escluso dal versionamento come `config-db.php` (§5.5). Finché il file manca il modulo funziona senza avvisi, e l'area riservata lo segnala.
+
+L'email è una seconda copia dei dati personali: l'informativa la dichiara, e la cancellazione al termine della conservazione riguarda anche la casella.
 
 ---
 
@@ -432,6 +452,11 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 | Modifica con email non valida | Errore specifico, valori digitati riproposti nel modulo, nessuna scrittura | Superato |
 | Doppio salvataggio con consenso già presente | `data_consenso` invariata | Superato |
 | Revoca del consenso in modifica | `consenso_privacy` a `0` e `data_consenso` azzerata | Superato |
+| Avviso email, porta 465 e porta 587 | Messaggio ricevuto dal server di prova, accenti corretti, `Reply-To` del visitatore | Superato |
+| Nome con a capo e `Bcc:` aggiunto | Nessun destinatario in più | Superato |
+| Avviso con file mancante, password errata, server spento o muto | Conferma al visitatore, richiesta salvata, motivo nel log | Superato |
+| "Segna come letta" | Il segno "Nuova" scompare, il totale si aggiorna | Superato |
+| Area riservata su tabella senza `data_lettura` | Elenco visibile, senza segni | Superato |
 | Eliminazione di un numero inesistente | Messaggio specifico, nessuna riga toccata | Superato |
 | Nome contenente `<b>` e apostrofo, mostrato in elenco | Stampato come testo, non interpretato dal browser | Superato |
 | Caricamento della scheda prodotto con `preload="none"` | Nessuna richiesta al filmato nel registro del server | Superato |
@@ -461,6 +486,8 @@ Il sito è pensato per essere pubblicato sul dominio `www.algorastudio.it`. Su h
 2. Creare il database dal pannello dell'hosting ed eseguirvi `crea_db.sql`.
 3. Creare l'utente del database con le stesse credenziali usate in locale (§5.5), così che `config-db.php` non debba essere modificato, e assegnargli i soli privilegi che il codice usa davvero: `SELECT`, `INSERT`, `UPDATE` e `DELETE` sulla tabella `contatti`. Gli ultimi due servono all'area riservata (§5.7): con i soli `INSERT` e `SELECT` il modulo pubblico funzionerebbe e il pannello no.
 4. Caricare a mano `config-db.php`, che non arriva dal repository perché ne è escluso (§5.5), e verificare che non sia raggiungibile dall'esterno.
+5. Copiare sul server `config-email.esempio.php` in `config-email.php`, riempirlo con i parametri della casella e inviare una richiesta di prova dal modulo (§5.8).
+6. Se la tabella `contatti` esisteva già, aggiungere la colonna `data_lettura` con il primo `ALTER TABLE` di `crea_db.sql`.
 
 ---
 
@@ -519,12 +546,15 @@ The site is built on **6 content pages**, served by PHP, plus **1 server-side sc
 | `head.php` | Include: the content of `<head>`, except `<title>`, which each page writes itself. Description, canonical address and Open Graph come from page variables; with no description the page is marked `noindex`. |
 | `nav.php` | Include: logo and menu at the top, generated from a PHP array that automatically marks the current page. |
 | `footer.php` | Include: footer shared by every page. |
-| `invia-contatto.php` | **Backend.** Receives the form POST, validates, inserts into the database with a prepared statement, returns the outcome page. |
+| `invia-contatto.php` | **Backend.** Receives the form POST, validates, inserts into the database with a prepared statement, sends the email alert, returns the outcome page. |
+| `avviso-email.php` | Function that sends the alert for a new request (§5.8). |
 | `archivio.php` | **Reserved area.** Password-protected service screen: list of requests, manual insertion, editing and deletion (§5.7). |
 | `config-db.esempio.php` | Template for the connection parameters. The real file, `config-db.php`, is not in the repository: it is created by copying this one (§5.5). |
+| `config-email.esempio.php` | Template for the settings of the mailbox that sends the alerts. `config-email.php` is not in the repository either (§5.8). |
 | `config-admin.php` | Hash of the reserved area password, isolated like the database parameters. |
 | `crea_db.sql` | DDL script creating the database and the table. |
-| `style.css` | Single stylesheet for the whole site (573 lines). |
+| `lib/phpmailer/` | PHPMailer 7.5.0, LGPL 2.1 licence, copied unmodified: the project's only third-party library (§5.8). |
+| `style.css` | Single stylesheet for the whole site (579 lines). |
 | `main.js` | The lens: search trial on the home page, screenshots, band of years (159 lines). |
 | `robots.txt`, `sitemap.xml` | Directions for search engines. |
 | `fonts/` | The two typefaces in WOFF2 format (2 variable files, 79 KB in total) with their OFL licences. |
@@ -654,7 +684,8 @@ CREATE TABLE IF NOT EXISTS contatti (
     messaggio        TEXT         NOT NULL,
     consenso_privacy TINYINT(1)   NOT NULL DEFAULT 0,
     data_consenso    DATETIME     DEFAULT NULL,
-    data_invio       DATETIME     DEFAULT CURRENT_TIMESTAMP
+    data_invio       DATETIME     DEFAULT CURRENT_TIMESTAMP,
+    data_lettura     DATETIME     DEFAULT NULL
 ) ENGINE=InnoDB;
 ```
 
@@ -745,6 +776,8 @@ Reducing visibility does however have a real and measurable effect on an archive
 | Update | `UPDATE` | `POST` with `azione=aggiorna` |
 | Delete | `DELETE` | `POST` with `azione=elimina` |
 
+A fifth action, `azione=letta`, is an update reduced to a single field: it writes `data_lettura`. As long as that column is empty the request appears in the list as "Nuova" (new), and the number of new ones is at the top of the page.
+
 #### One file, three views
 
 List, edit and delete confirmation are branches of the same page, not separate files: the **request → action → response** sequence stays readable from top to bottom, as in `invia-contatto.php`. The actions that write sit at the head of the script, the read queries just below, and only at the bottom the markup. No line of HTML is produced before the outcome of the operation is known: that is the precondition for the redirect described next, since HTTP headers must be sent before the response body.
@@ -807,6 +840,20 @@ UPDATE contatti
 #### Continuity with the rest of the project
 
 Every query goes through a prepared statement and every value printed on screen goes through `htmlspecialchars()`: the same two rules as §5.3 and §5.4, applied here to a far larger number of output values. The screen reuses the components already defined in the stylesheet and, on narrow screens, the table does not compress but scrolls horizontally inside a container declared `role="region"` and focusable from the keyboard, so it can be scrolled without a mouse; the outcome message is marked `role="status"`, so that screen readers announce it without stealing focus. Finally the page carries `<meta name="robots" content="noindex, nofollow">`: a service screen has no reason to appear in search engines.
+
+### 5.8 Email alert for new requests
+
+A request saved in the database and never read amounts to a lost request. After the insertion `invia-contatto.php` therefore calls `avviso-email.php`, which sends the full text of the request to the studio's mailbox.
+
+* **The database remains the archive.** The email leaves only once saving is done. If it does not leave, the visitor still sees the confirmation, the reason goes to the server log and the request is among the new ones in the reserved area.
+* **Authenticated SMTP.** The message goes through a mailbox of the domain, over an encrypted connection, and not through PHP's `mail()` function, whose messages end up in spam more easily. The protocol is left to PHPMailer, which also takes care of encoding the headers.
+* **Sender and reply.** The sender is the site's mailbox; the visitor's address is in `Reply-To`. Sending in their name would make their domain's anti-spam checks fail.
+* **Limited wait.** Sending happens while the visitor waits for the page: network waits are limited to 8 seconds each.
+* **Plain text only.** What the visitor writes is never interpreted as HTML by the mail client.
+
+The mailbox settings live in `config-email.php`, excluded from version control like `config-db.php` (§5.5). As long as the file is missing the form works without alerts, and the reserved area says so.
+
+The email is a second copy of the personal data: the privacy notice declares it, and deletion at the end of the retention period concerns the mailbox too.
 
 ---
 
@@ -910,6 +957,11 @@ php -r 'echo password_hash("nuova-password", PASSWORD_DEFAULT), "\n";'
 | Editing with an invalid email | Specific error, typed values returned to the form, no write | Passed |
 | Saving twice with consent already given | `data_consenso` unchanged | Passed |
 | Withdrawing consent while editing | `consenso_privacy` set to `0` and `data_consenso` cleared | Passed |
+| Email alert, port 465 and port 587 | Message received by the test server, accents correct, visitor's `Reply-To` | Passed |
+| Name with a line break and an added `Bcc:` | No extra recipient | Passed |
+| Alert with missing file, wrong password, server off or silent | Confirmation to the visitor, request saved, reason in the log | Passed |
+| "Segna come letta" (mark as read) | The "Nuova" mark disappears, the total updates | Passed |
+| Reserved area on a table without `data_lettura` | List visible, without marks | Passed |
 | Deleting a non-existent number | Specific message, no row touched | Passed |
 | Name containing `<b>` and an apostrophe, shown in the list | Printed as text, not interpreted by the browser | Passed |
 | Loading the product page with `preload="none"` | No request for the video in the server log | Passed |
@@ -939,6 +991,8 @@ The site is meant to be published on the domain `www.algorastudio.it`. On shared
 2. Create the database from the hosting control panel and run `crea_db.sql` on it.
 3. Create the database user with the same credentials used locally (§5.5), so that `config-db.php` needs no editing, and grant it only the privileges the code actually uses: `SELECT`, `INSERT`, `UPDATE` and `DELETE` on the `contatti` table. The last two are for the reserved area (§5.7): with `INSERT` and `SELECT` alone the public form would work and the panel would not.
 4. Upload `config-db.php` by hand — it does not come from the repository, being excluded from it (§5.5) — and check that it is not reachable from outside.
+5. On the server, copy `config-email.esempio.php` to `config-email.php`, fill it in with the mailbox settings and send a test request from the form (§5.8).
+6. If the `contatti` table already existed, add the `data_lettura` column with the first `ALTER TABLE` in `crea_db.sql`.
 
 ---
 

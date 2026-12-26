@@ -73,6 +73,15 @@ function h(?string $s): string
     return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 }
 
+/**
+ * Vero se nessuno ha ancora segnato la richiesta come letta. Su un database
+ * non ancora aggiornato la colonna manca, e l'elenco funziona lo stesso.
+ */
+function nuova(array $c): bool
+{
+    return array_key_exists('data_lettura', $c) && $c['data_lettura'] === null;
+}
+
 /** Connessione al database, con gli stessi parametri del modulo pubblico. */
 function apriConnessione(): mysqli
 {
@@ -174,6 +183,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $id = (int) ($_POST['id'] ?? 0);
+    $richiesta = 'Richiesta n. ' . $id;
 
     try {
         $conn = apriConnessione();
@@ -236,7 +246,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->close();
                 $conn->close();
 
-                rimanda('Richiesta n. ' . $id . ' aggiornata.');
+                rimanda($richiesta . ' aggiornata.');
 
             // ── DELETE ────────────────────────────────────────────────
             case 'elimina':
@@ -249,10 +259,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 rimanda(
                     $eliminate > 0
-                        ? 'Richiesta n. ' . $id . ' eliminata definitivamente.'
+                        ? $richiesta . ' eliminata definitivamente.'
                         : 'Nessuna richiesta con numero ' . $id . '.',
                     $eliminate > 0 ? 'ok' : 'errore'
                 );
+
+            // ── LETTURA ───────────────────────────────────────────────
+            case 'letta':
+                $stmt = $conn->prepare(
+                    'UPDATE contatti SET data_lettura = NOW()
+                      WHERE id = ? AND data_lettura IS NULL'
+                );
+                $stmt->bind_param('i', $id);
+                $stmt->execute();
+                $stmt->close();
+                $conn->close();
+
+                rimanda($richiesta . ' segnata come letta.');
+                break;
 
             default:
                 $conn->close();
@@ -280,6 +304,7 @@ $vista     = 'elenco';
 $contatti  = [];
 $scheda    = null;              // riga su cui si sta lavorando
 $erroreDb  = '';
+$nuove     = 0;
 
 if ($autenticato) {
     $azione = $_GET['azione'] ?? '';
@@ -308,6 +333,7 @@ if ($autenticato) {
             $ris = $conn->query('SELECT * FROM contatti ORDER BY data_invio DESC, id DESC');
             $contatti = $ris->fetch_all(MYSQLI_ASSOC);
             $ris->free();
+            $nuove = count(array_filter($contatti, 'nuova'));
         }
 
         $conn->close();
@@ -472,8 +498,12 @@ function campiContatto(array $d, array $tipi): void
       <h1>Archivio contatti</h1>
       <p>
         <?= count($contatti) ?>
-        <?= count($contatti) === 1 ? 'richiesta registrata' : 'richieste registrate' ?>.
+        <?= count($contatti) === 1 ? 'richiesta registrata' : 'richieste registrate' ?><?php
+          if ($nuove > 0): ?>, <strong><?= $nuove ?> <?= $nuove === 1 ? 'nuova' : 'nuove' ?></strong><?php endif; ?>.
       </p>
+      <?php if (!is_file(__DIR__ . '/config-email.php')): ?>
+        <p>Gli avvisi email non sono attivi: sul server manca <code>config-email.php</code>.</p>
+      <?php endif; ?>
     </div>
     <form method="POST" action="archivio.php">
       <input type="hidden" name="azione" value="esci">
@@ -506,8 +536,8 @@ function campiContatto(array $d, array $tipi): void
         </thead>
         <tbody>
         <?php foreach ($contatti as $c): ?>
-          <tr>
-            <td><?= (int) $c['id'] ?></td>
+          <tr<?= nuova($c) ? ' class="nuova"' : '' ?>>
+            <td><?= (int) $c['id'] ?><?php if (nuova($c)): ?> <small>Nuova</small><?php endif; ?></td>
             <td><?= h(date('d/m/Y H:i', strtotime($c['data_invio']))) ?></td>
             <td><?= h($c['nome']) ?></td>
             <td><?= $c['ente'] !== '' && $c['ente'] !== null ? h($c['ente']) : '—' ?></td>
@@ -534,6 +564,14 @@ function campiContatto(array $d, array $tipi): void
             <td>
               <a href="archivio.php?azione=modifica&amp;id=<?= (int) $c['id'] ?>">Modifica</a>
               <a href="archivio.php?azione=elimina&amp;id=<?= (int) $c['id'] ?>" class="rosso">Elimina</a>
+              <?php if (nuova($c)): ?>
+                <form method="POST" action="archivio.php">
+                  <input type="hidden" name="azione" value="letta">
+                  <input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
+                  <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
+                  <button type="submit">Segna come letta</button>
+                </form>
+              <?php endif; ?>
             </td>
           </tr>
         <?php endforeach; ?>

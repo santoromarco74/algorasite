@@ -3,6 +3,9 @@
 # Vedi config-db.esempio.php e la sezione 5.5 della relazione.
 config-db.php
 
+# Stessa ragione: contiene la password della casella che spedisce gli avvisi.
+config-email.php
+
 # Archivio di consegna: si rigenera dai file del progetto, non va versionato
 # (7,8 MB che diventerebbero obsoleti al primo commit successivo).
 santoro.marco.zip
